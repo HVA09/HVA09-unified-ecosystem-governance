@@ -45,6 +45,8 @@
 
 28. [سجل المراجعات الأمنية والهندسية لـ AI Chat App — الجولات 233–256](docs/AI_CHAT_APP_SECURITY_ENGINEERING_AUDIT_REGISTER_AR.md)
 
+29. [مصالحة الترقيم والتوثيق 1–256 — الحالة والفجوات](docs/NUMBERED_SERIES_RECONCILIATION_1_256_AR.md)
+
 ## المنتجات
 
 - [Lumen](https://github.com/HVA09/lumen-learning-platform)
