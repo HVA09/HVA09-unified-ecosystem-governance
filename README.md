@@ -43,6 +43,8 @@
 - التكامل بين المنتجات: عقود API موثقة وإصدارات واضحة.
 - هذا المستودع: حوكمة مشتركة، سجلات وفهرس ولقطات أرشيفية.
 
+28. [سجل المراجعات الأمنية والهندسية لـ AI Chat App — الجولات 233–256](docs/AI_CHAT_APP_SECURITY_ENGINEERING_AUDIT_REGISTER_AR.md)
+
 ## المنتجات
 
 - [Lumen](https://github.com/HVA09/lumen-learning-platform)
