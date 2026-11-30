@@ -250,3 +250,16 @@
 - **Issue #779 و#781:** سجلان تجميعيان للأمن والاعتمادية والتحقق من Findings؛ لا يثبتان وحدهما أرقام الجولات الفردية.
 
 هذه المراجع توسع قائمة مصادر المهام التي يجب reconciliate مع السجل المركزي وPRs/commits الحالية، لكنها لا تسد فجوات التاريخ 1–263. لا تعتبر البنود المذكورة أعلاه عيوباً حالية أو مغلقة دون تحقق حديث.
+
+
+### 10.9 استعادة مصادر دورة حياة حذف الملفات والتخزين — 2026-11-30
+
+تم استرجاع نصوص Issues ذات الصلة مباشرة من GitHub، وهي أدلة أصلية على نطاق العمل ومتطلبات القبول (لكنها لا تثبت رقم جولة تدقيق بعينه):
+
+- **Issue #753 — deletion lifecycle / cleanup outbox:** يشترط deletion_pending وcleanup intent ذرياً، تأجيل الحذف الخارجي إلى بعد Commit، الاحتفاظ بالروابط/المقاطع/metadata حتى تأكيد الحذف، retry/idempotency، واختبارات rollback والتزامن والفشل. يمنع حذفاً خارجياً قبل تثبيت intent ولا يسمح بحذف فعلي مستضاف.
+- **Issue #754 — deletion lifecycle عبر downloads وRAG وindexing وagent tools:** يشترط منع القراءة الجديدة عند deletion_pending، وإعادة التحقق بعد انتظار embedding/provider، تنسيق القراء الموجودين مع cleanup، واستبعاد السجلات غير المؤهلة من سياقات RAG والتنزيل. هذه متطلبات issue وليست شهادة تنفيذ.
+- **Issue #764 — durable cleanup intent/outbox:** يثبت الحاجة إلى intent دائم عند فشل حفظ attachment أو فشل الحذف المباشر، مع immutable target/idempotency/retries، fencing وownership validation، ورفض age-only deletion أو bucket-wide scan أو reconciler قبل إثبات worker-stop/fencing. يتطلب اختبارات DB concurrency وstorage failure وcommitted attachments protection.
+
+هذه المصادر تتداخل موضوعياً مع مسار التخزين والcleanup المسجل في PR #811 الجاري، لكن لا نعتبرها جولات تاريخية ولا نعد البنود Findings منفصلة تلقائياً. يجب deduplicate بحسب السبب الجذري والاختبار والمرجع.
+
+**حد التنفيذ:** استرجاع النصوص وتوثيقها فقط؛ لا تنفيذ migrations مستضافة، ولا حذف ملفات حقيقية، ولا تشغيل workers/cleanup/reconciler، ولا نشر.
