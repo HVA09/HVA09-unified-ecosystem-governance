@@ -263,3 +263,19 @@
 هذه المصادر تتداخل موضوعياً مع مسار التخزين والcleanup المسجل في PR #811 الجاري، لكن لا نعتبرها جولات تاريخية ولا نعد البنود Findings منفصلة تلقائياً. يجب deduplicate بحسب السبب الجذري والاختبار والمرجع.
 
 **حد التنفيذ:** استرجاع النصوص وتوثيقها فقط؛ لا تنفيذ migrations مستضافة، ولا حذف ملفات حقيقية، ولا تشغيل workers/cleanup/reconciler، ولا نشر.
+
+
+### 10.10 مراجعة PR #767 بوصفه مصدر Acceptance Gates — 2026-11-30
+
+تم استرجاع بيانات PR #767 مباشرة. PR مفتوح وDraft وغير مدمج، وHEAD المعروض في وصفه `54c5ad9d019216ee0e793ca8dcd871c73f259018` مع CI وPlaywright وCodeQL ناجحين بحسب توثيق PR بتاريخ 2026-11-29. النجاح المذكور لا يغلق بوابات القبول المتبقية ولا يثبت صلاحية تشغيل runtime.
+
+المتبقي كما وصفه PR:
+- #761: ingress وprocessing ownership؛ مسارات legacy upload وproject archive ما زالت بحاجة إلى lease/lifecycle lock قبل كتابة managed objects، مع إثبات hard deadline وstorage/provider cancellation وprocess containment.
+- #764: fencing/serialization للحذف المادي؛ حدود attachment finalization وcleanup، project preview artifacts والنشر قبل تسجيل metadata، وحذف/انتهاء project مباشرة دون barrier أو intent دائم عند النشر الجزئي.
+- #752: تصنيف legacy storage identity، configuration-change وretirement acceptance.
+- #753/#754/#755: تغطية recovery والسباقات في delete-before-finalize، image-index lifecycle، وcleanup lease/reclaim.
+- Independent scope/security review لا يزال مطلوباً.
+
+قيود PR #767: worker registration وbroker consumers وdispatcher وscheduler وreconciler وcleanup runtime تبقى inactive؛ لا نشر أو عمليات hosted DB/storage أو حذف destructive أو migration مستضافة، ولا merge حتى إغلاق بوابات القبول بالأدلة.
+
+هذه حالة PR/acceptance gate وليست إثباتاً لرقم جولة تدقيق محدد، ولا تُحتسب كـFindings إضافية منفصلة دون deduplication.
