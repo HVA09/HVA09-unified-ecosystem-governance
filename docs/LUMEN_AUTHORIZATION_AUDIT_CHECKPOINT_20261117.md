@@ -54,4 +54,4 @@ All paths below were read from Lumen main on 17 November 2026:
 - Obtain an explicit curriculum-content ownership decision before implementing any ownership migration or CRUD behavior change.
 - Re-run required CI on the exact resulting Lumen PR head and record the source SHA and workflow run IDs.
 
-**Disposition:** Keep LUM-010 / S1-02 **In Progress**. This checkpoint records positive evidence and remaining gaps; it does not close the task.
+**Disposition:** Cancelled / Superseded by user decision (DEC-018) on 2026-12-05; no follow-up or remediation is planned. This checkpoint records positive evidence and remaining gaps; it does not close the task.

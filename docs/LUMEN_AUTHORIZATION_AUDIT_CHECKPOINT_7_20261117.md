@@ -53,12 +53,12 @@ Read-only source review of Lumen `main` at `fe3a87591a6a6c5f909b0dba162cdd8b4ba4
 
 ## Decisions and remaining gates
 
-1. Treat LUM-011 as a P1 recovery gate: add uploads-volume backup/restore and a combined PostgreSQL + uploads recovery drill.
-2. Harden restore symlink/path handling (LUM-012) before delegating restore execution to less-trusted operators.
-3. Explicitly decide whether local backup storage must be encrypted (LUM-013) based on the production host threat model; Restic offsite encryption alone is not local encryption.
-4. Keep the earlier LUM-010 content-ownership and global-leaderboard privacy decisions open; do not change policy/schema until product-owner approval.
+1. LUM-011 is Cancelled by DEC-018; the backup/restore gap remains a historical finding only, with no remediation or recovery drill planned.
+2. LUM-012 is Cancelled by DEC-018; the symlink/path observation is retained for audit only.
+3. LUM-013 is Cancelled by DEC-018; no encryption-policy decision or implementation is planned for the cancelled project.
+4. LUM-010 is Cancelled by DEC-018; the content-ownership and leaderboard-privacy questions are historical only.
 5. Run the backup/restore, file isolation, LTI, webhook, and worker tests in CI on the exact current commit; then perform a disposable staging restore drill. This audit did not run tests or access production.
-6. Keep product changes out of the governance repository. Implement any approved remediation as small, isolated PRs in the Lumen repository.
+6. No product remediation is authorized or planned after DEC-018; do not open or resume project PRs.
 
 ## Evidence reviewed
 

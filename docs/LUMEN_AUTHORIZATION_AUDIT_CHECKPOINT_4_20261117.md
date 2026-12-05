@@ -53,4 +53,4 @@ Tests in `backend/tests/test_billing.py` cover disabled webhook routes, invalid 
 - Code and test definitions were inspected; no backend tests were executed in this pass.
 - No real Stripe/PayPal account, provider dashboard, payment event, production subscription, or production database was accessed.
 - No application code, schema, migration, secrets, runtime configuration, infrastructure, or deployment was changed.
-- LUM-010 / S1-02 remains In Progress because content ownership, leaderboard privacy and remaining cross-user test coverage are still open.
+- LUM-010 / S1-02 was Cancelled by DEC-018 on 2026-12-05; the remaining content-ownership, leaderboard-privacy and cross-user coverage findings are historical only.

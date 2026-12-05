@@ -83,7 +83,7 @@ Recommended future hardening: make file cleanup an idempotent post-commit operat
 - This is source/test-code review; test suites were not executed in this pass.
 - No live API probing, database access, production inspection, deployment change, or penetration test occurred.
 - No Lumen application code, schema, migration, secrets, infrastructure, or production settings were changed.
-- LUM-010 / S1-02 remains In Progress. This checkpoint does not close the broader route inventory or unresolved product-policy decisions.
+- LUM-010 / S1-02 was Cancelled by DEC-018 on 2026-12-05; the broader route inventory and product-policy findings are historical only.
 
 ## Source paths reviewed
 
