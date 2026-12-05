@@ -1,3 +1,5 @@
+> **أرشيف تاريخي غير قابل للتنفيذ — DEC-018 وDEC-019 (2026-12-05):** خطة الخمس مراحل/50 حزمة مستبدلة بالكامل. أُلغي Lumen وERP؛ كل مهامهما غير المكتملة Cancelled، والمكتمل محفوظ تاريخياً فقط. لا تُستخدم أي تبعية أو مرحلة في هذا الملف كعمل نشط.
+
 > **أرشيف تاريخي غير قابل للتنفيذ — 2026-12-05 (DEC-018):** هذه الخطة ذات الخمس مراحل/50 حزمة مستبدلة بالكامل. أُلغي المشروع التعليمي نهائياً؛ جميع مهام مرحلته غير المكتملة Cancelled، والمكتمل منها محفوظ كدليل تاريخي فقط. لا تُستخدم أي فقرة أو تبعية أو إشارة إلى Lumen أدناه كعمل نشط أو مسار مستقل أو اعتماد أو تكامل أو موافقة مستقبلية. لا تحويل إلى 40 مهمة ولا نقل لأي مهمة إلى المسارات الأخرى.
 
 ---
@@ -82,16 +84,16 @@
 
 | المعرّف | حزمة العمل | الحالة الأولية | الاعتماديات / معيار القبول |
 |---|---|---|---|
-| S3-01 | حفظ النسخة الأصلية وخط الأساس القابل للاستعادة | Ready / Verify | SHA-256 للأرشيف، dependencies، اختبارات نظيفة، مؤشرات مالية/مخزون، نسخة احتياطية مستعادة؛ لا تعديل للأصل. |
-| S3-02 | Stage25C على نسخة SQLite v8 فعلية مستعادة | Ready — DEFER-COMPUTER | Runbook وruntime preflight جاهزان؛ تؤجل الاستعادة والفحوص المحلية فقط حتى يتوفر كمبيوتر المستخدم ونسخة SQLite v8 المستقلة. عند الاستئناف: preflight فعلي ثم تقرير blockers/reconciliation/rollback. لا ETL/dual-write/PostgreSQL cutover، وتبقى `TENANT_DATA_SCOPING_ENABLED=False` قبل القبول. مرجع سجل المنتج: ERP-002. |
-| S3-03 | مصفوفة التفويض وعضويات الشركة والسياق الموقّع | In Progress / Gated | membership/roles/suspension/expiry/replay/tampering؛ لا اعتبار GUC العميل هوية موثوقة. |
-| S3-04 | تدقيق عزل CRUD والمراجع والمسارات المخصصة | In Progress | اختبارات شركتين تمنع list/get/update/delete/reference/IDOR المتبادل عبر resources وcallbacks. |
-| S3-05 | عزل الخدمات التشغيلية والمخزون والمبيعات والمشتريات والإعدادات | Ready after audit | company context في callbacks وinventory/accounting/settings/sequences/POS/purchasing؛ rollback واختبارات شركتين. |
-| S3-06 | سلامة المالية والضرائب والأصول والمدفوعات والتسوية | Ready after data baseline | company-scoped journals/periods/payments/tax/assets/currencies؛ تسوية Trial Balance وP&L والميزانية والتدفق والمخزون. |
-| S3-07 | التقارير والاستيراد والتصدير والتدقيق والمهام الخلفية | Audit / In Progress | مراجعة Stage14 ثم HTTP tests فعلية للـdashboard/import/export/sequences/audit/webhooks/jobs. |
-| S3-08 | الملفات الخاصة والفحص والحصص والنسخ الذري | Ready | quarantine وAV قبل التنزيل، tenant quotas/retention، atomic DB+file backup/restore وorphan dry-run. |
-| S3-09 | PostgreSQL schema وETL وRLS والقيود المركبة | Deferred until preflight | Disposable PG فقط؛ migrations/ledger وcomposite FK/unique وETL/reconciliation/rollback؛ لا dual-write ولا app cutover. |
-| S3-10 | بوابة إطلاق تعدد الشركات وحزم القطاعات | Feature gate closed | لا تفعيل `TENANT_DATA_SCOPING_ENABLED` قبل اكتمال isolation/restore/security؛ Industry Packs اختيارية ولا ادعاء امتثال دون مراجعة. **مرجع سجل المنتج: ERP-004؛ يبقى العلم False.** |
+| S3-01 | حفظ النسخة الأصلية وخط الأساس القابل للاستعادة | Cancelled — DEC-019 | SHA-256 للأرشيف، dependencies، اختبارات نظيفة، مؤشرات مالية/مخزون، نسخة احتياطية مستعادة؛ لا تعديل للأصل. |
+| S3-02 | Stage25C على نسخة SQLite v8 فعلية مستعادة | Cancelled — DEC-019 | Runbook وruntime preflight جاهزان؛ تؤجل الاستعادة والفحوص المحلية فقط حتى يتوفر كمبيوتر المستخدم ونسخة SQLite v8 المستقلة. عند الاستئناف: preflight فعلي ثم تقرير blockers/reconciliation/rollback. لا ETL/dual-write/PostgreSQL cutover، وتبقى `TENANT_DATA_SCOPING_ENABLED=False` قبل القبول. مرجع سجل المنتج: ERP-002. |
+| S3-03 | مصفوفة التفويض وعضويات الشركة والسياق الموقّع | Cancelled — DEC-019 | membership/roles/suspension/expiry/replay/tampering؛ لا اعتبار GUC العميل هوية موثوقة. |
+| S3-04 | تدقيق عزل CRUD والمراجع والمسارات المخصصة | Cancelled — DEC-019 | اختبارات شركتين تمنع list/get/update/delete/reference/IDOR المتبادل عبر resources وcallbacks. |
+| S3-05 | عزل الخدمات التشغيلية والمخزون والمبيعات والمشتريات والإعدادات | Cancelled — DEC-019 | company context في callbacks وinventory/accounting/settings/sequences/POS/purchasing؛ rollback واختبارات شركتين. |
+| S3-06 | سلامة المالية والضرائب والأصول والمدفوعات والتسوية | Cancelled — DEC-019 | company-scoped journals/periods/payments/tax/assets/currencies؛ تسوية Trial Balance وP&L والميزانية والتدفق والمخزون. |
+| S3-07 | التقارير والاستيراد والتصدير والتدقيق والمهام الخلفية | Cancelled — DEC-019 | مراجعة Stage14 ثم HTTP tests فعلية للـdashboard/import/export/sequences/audit/webhooks/jobs. |
+| S3-08 | الملفات الخاصة والفحص والحصص والنسخ الذري | Cancelled — DEC-019 | quarantine وAV قبل التنزيل، tenant quotas/retention، atomic DB+file backup/restore وorphan dry-run. |
+| S3-09 | PostgreSQL schema وETL وRLS والقيود المركبة | Cancelled — DEC-019 | Disposable PG فقط؛ migrations/ledger وcomposite FK/unique وETL/reconciliation/rollback؛ لا dual-write ولا app cutover. |
+| S3-10 | بوابة إطلاق تعدد الشركات وحزم القطاعات | Cancelled — DEC-019 | لا تفعيل `TENANT_DATA_SCOPING_ENABLED` قبل اكتمال isolation/restore/security؛ Industry Packs اختيارية ولا ادعاء امتثال دون مراجعة. **مرجع سجل المنتج: ERP-004؛ يبقى العلم False.** |
 
 ## المرحلة الرابعة — AI Core: 10 مهام
 
@@ -169,9 +171,9 @@
 | S2-02 | CHAT-005 | قبول الهاتف وRTL؛ يتطلب اختباراً يدوياً منفصلاً. |
 | S2-06 | CHAT-010، CORE-005 | دورة المرفقات/RAG والاحتفاظ؛ PR #725 يحتاج اعتماد سياسة المالك. |
 | S2-08 | CHAT-007، CHAT-008، CHAT-009 | ثلاثة إصلاحات محددة مدمجة؛ لا يعني ذلك إغلاق تدقيق Workspace الأوسع. |
-| S3-02 | ERP-002 | نفس بوابة Stage25C؛ التحضير جاهز، والتنفيذ المحلي مؤجل فقط (`DEFER-COMPUTER`). |
-| S3-03، S3-04، S3-10 | ERP-004، ERP-005 | ارتباط بحدود multi-company وسياق الشركة؛ لا تفعيل أو cutover قبل البوابات. |
-| S3-09 | ERP-003 | نفس تجربة PostgreSQL disposable وETL/RLS/reconciliation؛ ERP-003 هو سجل التنفيذ الحي. لا تكرر قاعدة الاختبار أو ETL؛ وثّق فقط أي composite constraints إضافية غير مغطاة كجزء فرعي من المهمة. |
+| S3-02 | ERP-002 | Cancelled — DEC-019 |
+| S3-03، S3-04، S3-10 | ERP-004، ERP-005 | Cancelled — DEC-019 |
+| S3-09 | ERP-003 | Cancelled — DEC-019 |
 | S4-01 | CORE-001 | سجل جرد القدرات ومنع التكرار. |
 | S4-02 | CORE-003 | متطلبات الوكلاء المتخصصين. |
 | S4-03 | CORE-002 | تقييم نماذج/runtime مفتوحة الأوزان ومتطلبات الموارد؛ CORE-002 هو سجل التنفيذ القائم، ويُحدّث بدلاً من إنشاء مهمة مكررة. |
