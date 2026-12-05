@@ -80,7 +80,7 @@
 | S2-09 | Developer API وSDKs وWebhooks P | Audit / Ready | توافق API v1 مع Python/JS SDK، versioning وrequest IDs وrate limits وretry/webhooks/OAuth. |
 | S2-10 | الأمن والخصوصية والاعتمادية والتوثيق والإصدار Q–T | Parallel audit | IDOR/BOLA والأسرار والاحتفاظ والحذف والمراقبة والحوادث والنسخ والrollback وREADME والترخيص؛ release بعد قبول وCI/Smoke. |
 
-## المرحلة الثالثة — ERP Global Pro: 10 مهام
+## المرحلة الثالثة التاريخية الملغاة — ERP Global Pro: 10 مهام (DEC-019؛ لا تنفيذ)
 
 | المعرّف | حزمة العمل | الحالة الأولية | الاعتماديات / معيار القبول |
 |---|---|---|---|

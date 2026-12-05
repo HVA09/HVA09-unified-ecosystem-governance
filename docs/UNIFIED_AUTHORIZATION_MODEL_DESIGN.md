@@ -48,7 +48,7 @@
 - `can_read_project`, `can_edit_project`, `can_manage_project` تحدد نطاق المشروع؛ أدوات الملفات تعيد فحص ACL عند التنفيذ.
 - global MCP مقيد حالياً لـapplication admins؛ هذه قاعدة connector عامة وليست دوراً ينتقل إلى المنتجات الأخرى.
 
-### 2.3 ERP Global Pro
+### 2.3 ERP Global Pro — نموذج تاريخي ملغى بموجب DEC-019
 
 **المصدر:** main `7bb01d23328a68aae67c659fd6c32b6db033637d`.
 
@@ -84,7 +84,7 @@
 | Class | صف Lumen | teacher owner/admin لإدارة الصف؛ الطالب عبر enrollment؛ لا تسرب بيانات زملاء الصف |
 | Workspace | Workspace AI Chat | membership + workspace permission؛ لا يكفي امتلاك user token فقط |
 | Project | Workspace Project | owner أو ProjectMember ACL أو `projects.manage`؛ لا ترث صلاحية Workspace تلقائياً دون سياسة المنتج |
-| Company | ERP records | active membership + company context + resource permission؛ لا تُفتح عمليات multi-company حالياً |
+| Company | ERP records (historical only; cancelled DEC-019) | active membership + company context + resource permission؛ لا تُفتح عمليات multi-company حالياً |
 | Platform-admin | إعدادات النظام/الموصلات العامة | صلاحية محلية للتطبيق؛ لا تمتد عبر المنتجات |
 
 ## 5. خوارزمية قرار مقترحة
@@ -157,7 +157,7 @@
 | نفس الرقم في قاعدتين مختلفتين | لا تطابق تلقائي بسبب اختلاف issuer/namespace |
 | عضو workspace بلا project membership | لا وصول project إلا وفق ACL صريح أو projects.manage |
 | Lumen student خارج enrollment | لا بيانات صف أو تقدم طالب آخر |
-| ERP membership revoked أو suspended company | deny في الطلب التالي |
+| ERP membership revoked أو suspended company (historical only; no active tenant) | deny في الطلب التالي |
 | service scope صحيح مع user permission مفقود | deny |
 | user permission صحيح لكن service audience خطأ | deny |
 | T3 action دون approval reference | approval_required/deny، لا تنفيذ |

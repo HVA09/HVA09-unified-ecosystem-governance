@@ -31,7 +31,7 @@
 
 | العقد | المالك المقترح | المستهلك المحتمل | شرط الاعتماد |
 |---|---|---|---|
-| Model/Agent API | AI Core بعد إنشائه | AI Chat App وERP وفق قرارات كل مسار | إصدار واضح، scopes، timeout/fallback، عدم اعتماد المنتج على توافر النواة |
+| Model/Agent API | AI Core بعد إنشائه | AI Chat App فقط؛ ERP ملغى بموجب DEC-019 | إصدار واضح، scopes، timeout/fallback، عدم اعتماد المنتج على توافر النواة |
 | Learning API / LMS integration | Lumen | تكامل LMS أو تطبيق مصرح | LTI/AGS وواجهات التعليم الخاصة بـLumen؛ لا يملك AI Core هذه البيانات |
 | historical ERP company context — cancelled by DEC-019 / business API | ERP | واجهة أو موصل مصرح | signed membership context وRLS/tenant isolation؛ لا استخدام مباشر لقاعدة ERP |
 | Workspace/Tool contract | المنتج المالك للأداة، مع adapter محتمل | AI Core أو وكلاء المنتجات | tool registry وpermission check وموافقة بشرية للأفعال الحساسة |

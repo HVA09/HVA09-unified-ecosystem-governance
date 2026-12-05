@@ -27,7 +27,7 @@
 
 1. [Historical only — cancelled by DEC-018] كانت سجلات المشروع التعليمي تتضمن حسابات وصفوفاً ومقررات وتقدماً وواجبات ودرجات وملفات طلاب؛ لا تُعامل كبيانات أو تدفقات نشطة في تصميم المنظومة.
 2. AI Chat App يملك المستخدمين والمحادثات والرسائل والذاكرة والملفات والمشاريع ومساحات العمل وأدواتها.
-3. ERP يملك الشركات والعضويات والمالية والمخزون والموارد والوثائق؛ ولا يفتح بيانات multi-company حتى اجتياز release gates.
+3. [Historical only — cancelled by DEC-019] كان ERP يملك الشركات والعضويات والمالية والمخزون والموارد والوثائق؛ لا توجد بيانات أو تدفقات أو release gates نشطة.
 4. AI Core لا يملك نسخة أعمال من هذه البيانات؛ يتعامل مع payload مؤقت ومصرح به عبر عقد.
 5. Unified Ecosystem يحتفظ ببيانات الحوكمة ومراجع العقود وحالات الفحص، ولا يخزن محتوى المستخدم أو الملف أو prompt.
 6. أي snapshot أو logs مركزية تخزن الحد الأدنى من metadata وتخضع لسياسة منفصلة.
@@ -55,8 +55,8 @@
 | AI Chat App | الرسائل والمحادثات والذاكرة الشخصية | Confidential | AI Chat App |
 | AI Chat App | ملفات المشاريع وRAG chunks/embeddings | ترث أعلى تصنيف للمصدر، والافتراضي Confidential | AI Chat App |
 | AI Chat App | MCP/OAuth/API credentials وsecrets | Secret | AI Chat App |
-| ERP | فواتير وقيود محاسبية ورواتب ومخزون وبيانات الشريك/العميل | Restricted أو Confidential وفق الحقل | ERP |
-| ERP | ملفات الشركة والعقود والتقارير المصدرة | Confidential أو Restricted وفق المحتوى | ERP |
+| ERP (Historical only — cancelled DEC-019) | فواتير وقيود محاسبية ورواتب ومخزون وبيانات الشريك/العميل | Restricted أو Confidential وفق الحقل | ERP (Historical only — cancelled DEC-019) |
+| ERP (Historical only — cancelled DEC-019) | ملفات الشركة والعقود والتقارير المصدرة | Confidential أو Restricted وفق المحتوى | ERP (Historical only — cancelled DEC-019) |
 | Unified Ecosystem | IDs opaque وروابط PR/commit وحالات CI | Internal | الحوكمة |
 | Unified Ecosystem | prompts أو نصوص ملفات أو بيانات حساب حقيقية | ممنوع تخزينها مركزياً افتراضياً | مالك المصدر |
 
@@ -142,7 +142,7 @@
 - تغيير role أو سحب membership/share يمنع retrieval التالي.
 - project/file delete يزيل الوصول ويعالج chunks/cache ولا يوسع scope بصمت.
 - لا توجد مشاركة أو تدفقات بيانات تعليمية نشطة؛ الإشارة هنا تاريخية ولا تنشئ مستهلكاً أو تكاملاً.
-- ERP company A لا يمكن أن تقرأ بيانات company B أو ترسلها إلى AI service، وتظل عمليات multi-company blocked حتى gates.
+- كانت هذه قاعدة عزل تاريخية لبيانات ERP؛ لا توجد عمليات multi-company أو مشاركة أو gates مستقبلية بعد DEC-019.
 - backups/export/restore تحافظ على التصنيف والحدود والسياسات.
 - مخرجات الأدوات غير الموثوقة لا تتجاوز صلاحيات النظام.
 
@@ -163,7 +163,7 @@
 - مدة retention لدى كل external provider لم تُثبت في هذا الجرد.
 - لم يُحسم أسلوب التشفير/إقامة البيانات لكل قطاع أو بلد.
 - أُلغي نطاق معالجة البيانات التعليمية بموجب DEC-018؛ لا توجد موافقة أو معالجة مستقبلية.
-- ERP multi-company محجوب، ولا تُنقل بياناته إلى AI Core.
+- أُلغي نطاق ERP؛ لا تُنقل بياناته أو أي بيانات تاريخية إلى AI Core.
 - AI Chat App Issue #724 تحتاج قراراً واضحاً حول سلوك حذف المشروع واتساع scope.
 
 ## 13. المراجع

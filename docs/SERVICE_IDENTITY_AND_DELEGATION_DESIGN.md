@@ -38,7 +38,7 @@
 لكل منتج مستهلك معرف خدمة مستقل، مثلاً:
 - `retired-educational-adapter`
 - `ai-chat-adapter`
-- `retired-retired-erp-adapter`
+- `retired-erp-adapter`
 - `ai-core-gateway` عند إنشائه
 
 سجل الهوية المقترح:
