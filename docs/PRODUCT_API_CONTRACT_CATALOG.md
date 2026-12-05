@@ -1,3 +1,7 @@
+> **أرشيف تاريخي — DEC-018 (2026-12-05):** أُلغي المشروع التعليمي نهائياً. هذه الوثيقة محفوظة للتدقيق فقط؛ لا تمثل مشروعاً نشطاً أو مهمة أو تبعية أو تكاملاً أو جهة موافقة مستقبلية. لا يُنفذ أي إجراء وارد فيها ولا يُعدّل مستودع المشروع أو بياناته.
+
+---
+
 # كتالوج عقود API بين المنتجات
 
 - **المعرف:** S5-02 ضمن خطة الخمسين مهمة.
@@ -8,13 +12,13 @@
 
 ## 1. الهدف والنطاق
 
-توحيد طريقة توثيق العقود وتطورها بين Lumen وAI Chat App وERP وAI Core عند إنشائه، مع بقاء التطبيقات مستقلة في النشر والبيانات والهوية. لا تفرض هذه الوثيقة API Gateway مركزياً، ولا SSO شاملاً، ولا مشاركة جلسات أو مفاتيح سرية.
+توحيد طريقة توثيق العقود وتطورها بين AI Chat App وERP وAI Core عند إنشائه، مع بقاء التطبيقات مستقلة في النشر والبيانات والهوية. لا تفرض هذه الوثيقة API Gateway مركزياً، ولا SSO شاملاً، ولا مشاركة جلسات أو مفاتيح سرية.
 
 ## 2. سجل العقود المرشحة
 
 | العقد | المنتج المالك | المستهلك المحتمل | البيانات المسموح بها مبدئياً | حالة العقد |
 |---|---|---|---|---|
-| Learning / LMS API | Lumen | تطبيق تعليمي أو موصل LMS مصرح | بيانات تعليمية لازمة للمهمة وبحسب تفويض Lumen | Candidate — يلزم جرد endpoints |
+| Learning / LMS API | المشروع التعليمي الملغى | لا مستهلك أو موصل نشط | لا بيانات أو تفويض أو عقد صالح بعد DEC-018 | Cancelled — Historical only |
 | AI Conversation / Agent API | AI Chat App | AI Core adapter أو تطبيق مصرح | سياق محادثة/وكيل وفق صلاحية المنتج؛ لا تصدير افتراضي | Candidate — المنتج يحتفظ بملكية الجلسات |
 | ERP Company / Business API | ERP | موصل أو واجهة مصرح بها | بيانات شركة بعد تحقق عضوية موثوق وعزل tenant | Candidate — محجوب حتى اجتياز preflight والعزل |
 | Model / Agent API | AI Core بعد إنشائه | AI Chat App وربما منتجات أخرى | طلب ومخرجات محددة النطاق؛ لا مصدر بيانات أعمال | Proposed — لا يوجد مستودع أو endpoint معتمد |
@@ -65,7 +69,7 @@
 - يحدد scope الفعل والموارد والنطاق، ولا يكفي امتلاك token صالح.
 - يتحقق المنتج المالك من user membership أو workspace/company ownership على الخادم.
 - لا يقبل `user_id` أو `workspace_id` أو `company_id` الوارد من العميل كدليل تفويض.
-- تبقى جلسات Lumen وAI Chat App وERP مستقلة. لا SSO شامل ضمن هذه المهمة.
+- المشروع التعليمي الملغى لا يملك جلسات أو هوية نشطة؛ تبقى جلسات AI Chat App وERP مستقلة. لا SSO شامل ضمن هذه المهمة.
 - لا يمرر AI Core بيانات شركة أو طالب أو محادثة إلى نموذج/أداة إلا عبر إذن محدد ومنتج مالك موثوق.
 
 مرجع تصنيف البيانات وتدفقها والاحتفاظ والحذف: `DATA_CLASSIFICATION_AND_RETENTION_DESIGN.md`؛ التصنيفات المقترحة غير مطبقة بعد ويجب اعتمادها من مالكي المنتجات.
@@ -153,7 +157,7 @@
 
 الحالة التالية دليل على وجود مسارات داخلية في المنتجات، وليست بعد عقود service-to-service معتمدة. لم تُجر أي اتصالات بين الخدمات ولم تُنقل بيانات.
 
-### 12.1 Lumen — audit snapshot main `fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8` (17 نوفمبر 2026)
+### 12.1 Lumen — audit snapshot main (Historical only; cancelled by DEC-018) `fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8` (17 نوفمبر 2026)
 
 | مجموعة الواجهة | دليل المصدر | مالك البيانات | الحالة |
 |---|---|---|---|
@@ -187,12 +191,12 @@
 
 ### 12.4 قواعد تحويل واجهة منتج إلى عقد service-to-service
 
-1. لا تستخدم جلسة متصفح Lumen أو AI Chat App كـservice credential، ولا ترسل ERP bearer JWT إلى منتج آخر.
+1. لا تستخدم جلسة متصفح AI Chat App كـservice credential، ولا ترسل ERP bearer JWT إلى منتج آخر.
 2. يجب إصدار service principal مستقل لكل consumer مع issuer/audience/scopes/expiry/revocation، وربطه بهوية المستخدم/الغرض عند الحاجة دون نسخ session token.
 3. لا تعتبر user_id أو student_id أو class_id أو company_id أو workspace_id قابلاً للنقل بين قواعد المنتجات؛ استخدم mapping موثقاً بمعرفات namespace أو issuer + subject.
 4. لكل طلب يتحقق المالك من resource ownership والعضوية الحالية؛ service token يثبت هوية المستهلك ولا يثبت تلقائياً حق الوصول إلى بيانات مستخدم أو طالب أو شركة.
 5. ERP API لا يتيح cross-company business operations في الوضع الحالي. أي AI action على سجلات ERP يجب أن يفشل مغلقاً إلى حين إتمام release gate، حتى لو نجح توثيق المستخدم.
-6. أي Lumen content/grade/student data يجب أن يبقى تحت تفويض Lumen؛ لا يسجل prompt أو grade أو محتوى ملف في logs مشتركة.
+6. أي إشارة إلى content/grade/student data في الأقسام التالية تاريخية فقط؛ لا يوجد تفويض أو تكامل تعليمي نشط؛ لا يسجل prompt أو grade أو محتوى ملف في logs مشتركة.
 7. لا endpoint candidate يعد جاهزاً حتى يوجد OpenAPI/JSON Schema، owner، version، consumer/provider tests، negative authorization tests، idempotency/failure model وrollback.
 
 **تقدم S5-02:** تم جرد مجموعات الواجهات الفعلية وحدود auth/tenant/role في المنتجات الثلاثة على مستوى المصدر. تبقى مطابقة signatures وschemas لجميع endpoints، تصنيف البيانات، decision on identity mapping، وبناء consumer/provider contract tests؛ لذلك المهمة لا تزال In Progress.

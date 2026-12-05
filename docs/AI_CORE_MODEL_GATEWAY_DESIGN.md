@@ -1,9 +1,13 @@
+> **أرشيف تاريخي — DEC-018 (2026-12-05):** أُلغي المشروع التعليمي نهائياً. هذه الوثيقة محفوظة للتدقيق فقط؛ لا تمثل مشروعاً نشطاً أو مهمة أو تبعية أو تكاملاً أو جهة موافقة مستقبلية. لا يُنفذ أي إجراء وارد فيها ولا يُعدّل مستودع المشروع أو بياناته.
+
+---
+
 # تصميم Model Gateway وكتالوج النماذج — AI Core
 
 - **المعرف:** S4-04 ضمن خارطة المراحل الخمس.
 - **الحالة:** Design baseline documented — لا خدمة أو API Gateway منفذة.
 - **التاريخ:** 2026-11-17.
-- **المبدأ:** إعادة استخدام طبقة مزودي AI الموجودة في AI Chat App كمرجع تطبيقي، دون نسخ Runtime أو جعله اعتماداً إلزامياً لـLumen أو ERP.
+- **المبدأ:** إعادة استخدام طبقة مزودي AI الموجودة في AI Chat App كمرجع تطبيقي، دون نسخ Runtime أو جعله اعتماداً إلزامياً لـERP.
 - **قرار النموذج:** لا يوجد نموذج محدد أو benchmark مقبول في هذه الوثيقة.
 
 ## 1. الهدف وحدود المسؤولية
@@ -56,7 +60,7 @@
 ## 3. الطبقات المقترحة
 
 ```text
-Product Adapter (Lumen / AI Chat App / ERP)
+Product Adapter (AI Chat App / ERP)
   ├─ authenticates end user in its own product
   ├─ enforces resource ownership + product quotas
   ├─ constructs minimum required context
@@ -195,12 +199,12 @@ Approved Provider Endpoint / Isolated Local Runtime
 
 ## 6. Service identity والتفويض
 
-1. لكل منتج service principal مستقل، مثل `lumen-adapter` و`ai-chat-adapter` و`erp-adapter`، مع issuer/audience/scopes قصيرة العمر وإلغاء قابل للتحقق.
+1. لكل منتج service principal مستقل، مثل `ai-chat-adapter` و`erp-adapter`، مع issuer/audience/scopes قصيرة العمر وإلغاء قابل للتحقق.
 2. credential الخاص بالمستهلك يثبت هوية الخدمة فقط؛ لا يمنحها حق الوصول إلى أي student/project/company record تلقائياً.
 3. المنتج المالك يتحقق من المستخدم والموارد قبل طلب الاستدلال، ويمرر أقل سياق ممكن. عند الحاجة إلى delegated actor، يُمرر عبر claims موقعة من issuer معروف، لا عبر `user_id` في JSON.
 4. scopes تكون على العمليات مثل `model.generate` و`model.stream` و`model.vision` و`model.tools.propose`؛ لا تمنح scope التنفيذ `tools.execute`.
 5. ERP لا يرسل سجلات تجارية/مالية إلى Gateway حتى إغلاق Stage25C وtenant isolation وrestore/rollback gates؛ يبقى `TENANT_DATA_SCOPING_ENABLED=False`.
-6. Lumen لا يرسل بيانات طالب/درجات/محتوى مقرر إلا بموافقة سياسة Lumen وتصنيف البيانات والغرض والتفويض؛ لا تستخدم صلاحية admin للمنصة كاعتماد خدمة.
+6. لا توجد بيانات طالب/درجات أو محتوى تعليمي في نطاق المنظومة النشط بعد DEC-018؛ لا تنشأ هوية أو موافقة أو تفويض للمشروع الملغى.
 7. AI Chat App يحتفظ بالجلسة وWorkspace quota وملكية الملفات وAgent execution؛ لا تتحول service identity إلى بديل عن user authorization.
 
 ## 7. Routing وRetries وFallback
@@ -257,7 +261,7 @@ Approved Provider Endpoint / Isolated Local Runtime
 | G2 — catalog | إعداد model aliases وcapability/consumer/data policy دون كشف provider secrets | model authorization tests + admin-only configuration |
 | G3 — optional Gateway | تنفيذ adapter داخلي اختياري أو خدمة مستقلة صغيرة داخل AI Core بعد إثبات حاجة الفصل | staging/disposable tests، CI/CodeQL، failure isolation |
 | G4 — consumer pilot | تجربة مستهلك واحد بعد اعتماد service principal والبيانات والcontract tests | opt-in rollback؛ المنتج يعمل دون Gateway |
-| G5 — expansion | إضافة Lumen أو ERP فقط بموافقة المالك وبعد data/tenant gates | provider/consumer tests وفحوص الخصوصية والعزل والفشل |
+| G5 — expansion | إضافة قدرات ERP فقط بموافقة المالك وبعد data/tenant gates؛ المشروع التعليمي ملغى وغير قابل للإضافة | provider/consumer tests وفحوص الخصوصية والعزل والفشل |
 
 ## 11. اختبارات القبول الإلزامية
 
