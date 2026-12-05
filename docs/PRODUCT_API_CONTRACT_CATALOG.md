@@ -1,4 +1,6 @@
-> **أرشيف تاريخي — DEC-018 (2026-12-05):** أُلغي المشروع التعليمي نهائياً. هذه الوثيقة محفوظة للتدقيق فقط؛ لا تمثل مشروعاً نشطاً أو مهمة أو تبعية أو تكاملاً أو جهة موافقة مستقبلية. لا يُنفذ أي إجراء وارد فيها ولا يُعدّل مستودع المشروع أو بياناته.
+> **تحديث حاكم — DEC-018 وDEC-019 (2026-12-05):** أُلغي Lumen وERP نهائياً. أي ظهور لهما في هذه الوثيقة تاريخي/أرشيفي فقط؛ لا مشروع نشط أو مسار أو تبعية أو عقد أو هوية أو جهة موافقة أو متابعة مستقبلية. لا تُنفذ أي توصية قديمة تخصهما ولا يُعدّل مستودعاهما أو بياناتهما.
+
+---
 
 ---
 
@@ -20,7 +22,7 @@
 |---|---|---|---|---|
 | Learning / LMS API | المشروع التعليمي الملغى | لا مستهلك أو موصل نشط | لا بيانات أو تفويض أو عقد صالح بعد DEC-018 | Cancelled — Historical only |
 | AI Conversation / Agent API | AI Chat App | AI Core adapter أو تطبيق مصرح | سياق محادثة/وكيل وفق صلاحية المنتج؛ لا تصدير افتراضي | Candidate — المنتج يحتفظ بملكية الجلسات |
-| ERP Company / Business API | ERP | موصل أو واجهة مصرح بها | بيانات شركة بعد تحقق عضوية موثوق وعزل tenant | Candidate — محجوب حتى اجتياز preflight والعزل |
+| ERP Company / Business API | ERP (cancelled DEC-019) | موصل أو واجهة مصرح بها | بيانات شركة بعد تحقق عضوية موثوق وعزل tenant | Candidate — محجوب حتى اجتياز preflight والعزل |
 | Model / Agent API | AI Core بعد إنشائه | AI Chat App وربما منتجات أخرى | طلب ومخرجات محددة النطاق؛ لا مصدر بيانات أعمال | Proposed — لا يوجد مستودع أو endpoint معتمد |
 | Tool / Workspace Adapter | المنتج المالك للأداة | AI Core أو وكيل منتج | أفعال محددة وفق scopes وموافقة | Candidate — يتطلب مراجعة tool registry |
 | Events / Webhooks | كل منتج مصدر | مستهلك مصرح ومشترك | أصغر payload ممكن ومعرفات مرجعية | Candidate — لا production subscriptions |
@@ -453,7 +455,7 @@ These routes establish that Lumen already owns the learning-path and progress se
 
 | البند | العقد المثبت على main |
 |---|---|
-| Contract ID | `ERP-COMPANY-CONTEXT-001` (existing interactive auth flow / external integration blocked) |
+| Contract ID | `ERP-COMPANY-CONTEXT-001 (Cancelled — DEC-019)` (existing interactive auth flow / external integration blocked) |
 | Owner | ERP Global Pro — Authentication / Tenant Context |
 | Base route group | `/api/auth` |
 | Routes | `GET /api/auth/setup-status`, `POST /api/auth/setup`, `POST /api/auth/login`, `GET /api/auth/me`, `GET /api/auth/companies`, `POST /api/auth/switch-company`, `POST /api/auth/change-password` |

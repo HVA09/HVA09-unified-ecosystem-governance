@@ -1,4 +1,6 @@
-> **أرشيف تاريخي — DEC-018 (2026-12-05):** أُلغي المشروع التعليمي نهائياً. هذه الوثيقة محفوظة للتدقيق فقط؛ لا تمثل مشروعاً نشطاً أو مهمة أو تبعية أو تكاملاً أو جهة موافقة مستقبلية. لا يُنفذ أي إجراء وارد فيها ولا يُعدّل مستودع المشروع أو بياناته.
+> **تحديث حاكم — DEC-018 وDEC-019 (2026-12-05):** أُلغي Lumen وERP نهائياً. أي ظهور لهما في هذه الوثيقة تاريخي/أرشيفي فقط؛ لا مشروع نشط أو مسار أو تبعية أو عقد أو هوية أو جهة موافقة أو متابعة مستقبلية. لا تُنفذ أي توصية قديمة تخصهما ولا يُعدّل مستودعاهما أو بياناتهما.
+
+---
 
 ---
 
@@ -150,7 +152,7 @@
 |---|---|
 | Lumen teacher token إلى AI Chat workspace API | deny ما لم يوجد service identity وdelegation صالحان منفصلان |
 | AI Chat personal API key إلى ERP | deny كاعتماد خدمة؛ المفتاح لا يمثل service principal |
-| ERP user JWT إلى Lumen | deny كهوية عبر منتج؛ JWT لا يُعاد تفسيره خارج ERP |
+| ERP user JWT إلى المشروع التعليمي الملغى | deny كهوية عبر منتج؛ JWT لا يُعاد تفسيره خارج ERP |
 | تبديل user_id أو company_id أو workspace_id في body | لا يغيّر principal أو النطاق؛ server-side lookup يحسم |
 | نفس الرقم في قاعدتين مختلفتين | لا تطابق تلقائي بسبب اختلاف issuer/namespace |
 | عضو workspace بلا project membership | لا وصول project إلا وفق ACL صريح أو projects.manage |
@@ -167,7 +169,7 @@
 - لا دمج RBAC catalogs بين المنتجات أو نقل user/company IDs.
 - لا token issuer أو signing keys أو service principals فعلية.
 - لا تجاوز ERP `TENANT_DATA_SCOPING_ENABLED=False`.
-- لا منح AI Core وصولاً مباشراً إلى قواعد Lumen أو AI Chat App أو ERP.
+- لا منح AI Core وصولاً مباشراً إلى قواعد بيانات المشاريع الملغاة؛ يقتصر النطاق النشط على AI Chat App.
 - لا تفعيل أدوات T2/T3 أو MCP خارجي عبر منتجات أخرى.
 
 ## 12. بوابات إتمام S5-04

@@ -14,7 +14,7 @@
 |---|---|---|---|---|
 | المشروع التعليمي الملغى — Historical only | مستودع محفوظ لأغراض التدقيق فقط | سجلات التعليم التاريخية؛ لا ملكية أو خدمات أو مسؤوليات نشطة | لا مصدر بيانات نشط في المنظومة | لا API أو تكامل أو مالك أو موافقة مستقبلية بموجب DEC-018 |
 | AI Chat App | `HVA09/ai-chat-app` | المحادثات والرسائل والملفات والذاكرة والأدوات والوكلاء وMCP وWorkspace وProject Builder وDeveloper API | قاعدة وخدمات AI Chat App | يحتفظ بإدارة الجلسات ومفاتيح API وملكية المحادثة؛ لا يشارك بيانات أو أدوات دون تفويض |
-| ERP Global Pro | `HVA09/erp-global-pro` | الشركات والعضويات والعمليات والمالية والمخزون والموارد والملفات والتقارير | SQLite v8 حالياً؛ PostgreSQL هو هدف الترحيل بعد البوابات فقط | `TENANT_DATA_SCOPING_ENABLED=False`؛ لا تشغيل متعدد الشركات أو cutover قبل إثبات العزل والاستعادة |
+| ERP (مشروع ملغى — سجل تاريخي) — cancelled DEC-019 | أرشيف المستودع فقط | بيانات/وظائف مؤسسية تاريخية | لا مصدر بيانات نشط في المنظومة | لا تشغيل أو تكامل أو ملكية أو موافقة مستقبلية؛ لا تعديل على المستودع أو البيانات |
 | AI Core | مستودع مستقل لم يُعتمد أو يُنشأ بعد | النماذج والـModel Gateway ووكلاء متخصصة وخدمات تقييم عند اعتمادها | لا مصدر بيانات أعمال خاص به؛ يستهلك سياقاً مصرحاً عبر عقود | لا يكرر وظائف AI Chat App؛ لا يصبح اعتماداً تشغيلياً إلزامياً للمنتجات |
 | Unified Ecosystem | `HVA09/HVA09-unified-ecosystem-governance` | خارطة الطريق والقرارات والعقود المشتركة وسجل المخاطر والتوافق | وثائق الحوكمة والعقود هنا | لا كود منتجات ولا قواعد بيانات ولا أسرار تشغيل؛ لا يتحول إلى نقطة فشل واحدة |
 
@@ -33,7 +33,7 @@
 |---|---|---|---|
 | Model/Agent API | AI Core بعد إنشائه | AI Chat App وERP وفق قرارات كل مسار | إصدار واضح، scopes، timeout/fallback، عدم اعتماد المنتج على توافر النواة |
 | Learning API / LMS integration | Lumen | تكامل LMS أو تطبيق مصرح | LTI/AGS وواجهات التعليم الخاصة بـLumen؛ لا يملك AI Core هذه البيانات |
-| ERP company context / business API | ERP | واجهة أو موصل مصرح | signed membership context وRLS/tenant isolation؛ لا استخدام مباشر لقاعدة ERP |
+| historical ERP company context — cancelled by DEC-019 / business API | ERP | واجهة أو موصل مصرح | signed membership context وRLS/tenant isolation؛ لا استخدام مباشر لقاعدة ERP |
 | Workspace/Tool contract | المنتج المالك للأداة، مع adapter محتمل | AI Core أو وكلاء المنتجات | tool registry وpermission check وموافقة بشرية للأفعال الحساسة |
 | Webhook/Event contract | المنتج المصدر | مستهلك مصرح | توقيع، إصدار، idempotency، retries، DLQ، وحدود بيانات |
 | Audit/Telemetry contract | كل منتج يحتفظ بسجله؛ منصة المراقبة تستهلك الحد الأدنى | حوكمة وتشغيل | correlation IDs وسياسة retention ومنع تسريب المحتوى الحساس |
