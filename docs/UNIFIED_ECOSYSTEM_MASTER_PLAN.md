@@ -94,7 +94,7 @@
 - خارطتا `AI_PLATFORM_ROADMAP_AR.md` و`POST_RELEASE_ROADMAP_H_TO_T_AR.md` تحتويان نقاط تحقق قديمة مقارنةً بحالة نوفمبر؛ تُستخدمان كسجل اتجاه وتاريخ، لا كمصدر وحيد لقائمة العمل الحالية.
 - قبل تصميم AI Core، يجب جرد القدرات الموجودة بالفعل في AI Chat App، خصوصاً Agent Runtime وMCP وTool Registry/Permissions وJobs/Scheduling وWorkspace وProject Builder وKnowledge/RAG وDeveloper APIs.
 
-### 4.3 ERP
+### 4.3 ERP — سجل تاريخي ملغى بموجب DEC-019 (لا تنفيذ)
 
 - المستودع: `HVA09/erp-global-pro`
 - `main` عند `946b8c3bfa684143f233df519f075253a15ca621` (Commit بتاريخ 15 نوفمبر 2026).

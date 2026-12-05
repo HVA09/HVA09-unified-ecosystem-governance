@@ -22,7 +22,7 @@
 |---|---|---|---|---|
 | Learning / LMS API | المشروع التعليمي الملغى | لا مستهلك أو موصل نشط | لا بيانات أو تفويض أو عقد صالح بعد DEC-018 | Cancelled — Historical only |
 | AI Conversation / Agent API | AI Chat App | AI Core adapter أو تطبيق مصرح | سياق محادثة/وكيل وفق صلاحية المنتج؛ لا تصدير افتراضي | Candidate — المنتج يحتفظ بملكية الجلسات |
-| ERP Company / Business API | ERP (cancelled DEC-019) | موصل أو واجهة مصرح بها | بيانات شركة بعد تحقق عضوية موثوق وعزل tenant | Candidate — محجوب حتى اجتياز preflight والعزل |
+| ERP Company / Business API — Cancelled DEC-019 | أرشيف عقد ERP فقط | لا مستهلك أو موصل نشط | لا بيانات أو تفويض أو عقد صالح بعد الإلغاء | Cancelled — Historical only |
 | Model / Agent API | AI Core بعد إنشائه | AI Chat App وربما منتجات أخرى | طلب ومخرجات محددة النطاق؛ لا مصدر بيانات أعمال | Proposed — لا يوجد مستودع أو endpoint معتمد |
 | Tool / Workspace Adapter | المنتج المالك للأداة | AI Core أو وكيل منتج | أفعال محددة وفق scopes وموافقة | Candidate — يتطلب مراجعة tool registry |
 | Events / Webhooks | كل منتج مصدر | مستهلك مصرح ومشترك | أصغر payload ممكن ومعرفات مرجعية | Candidate — لا production subscriptions |
@@ -174,7 +174,7 @@
 
 **PR #154 gate:** Draft/Open/Unmerged، HEAD `6c93b49c976245b778800ed63046a2aef321fbb9`. المقارنة التاريخية في لقطة 17 نوفمبر كانت 46 ahead / 7 behind Lumen main `fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8`. عند نقطة تحقق 18 نوفمبر، سجل المهام الحي يقارن الفرع مع Lumen main `5774c8575bf62a3894a0eb957b77745181ff71e1` ويظهر 46 ahead / 8 behind؛ استخدم المقارنة الأحدث عند تخطيط المزامنة. CI run 43779761820 نجح على الرأس القديم، لكنه لا يثبت قبول Moodle/Canvas Sandbox أو الخصوصية والساعة؛ لا يعتمد AGS candidate كعقد production حتى إغلاق تلك البوابات.
 
-### 12.2 ERP Global Pro — audit snapshot main `7bb01d23328a68aae67c659fd6c32b6db033637d` (17 نوفمبر 2026)
+### 12.2 ERP Global Pro — audit snapshot main (Historical only; cancelled by DEC-019) `7bb01d23328a68aae67c659fd6c32b6db033637d` (17 نوفمبر 2026)
 
 | مجموعة الواجهة | دليل المصدر | مالك البيانات | الحالة |
 |---|---|---|---|
@@ -279,7 +279,7 @@
 - SDKs الرسمية Python وJavaScript تستعمل `POST /v1/chat`، لكنها لا تثبت وجود contract بين المنتجات الثلاثة تلقائياً؛ يلزم service identity وconsumer scope خاص.
 - لا يُفوض MCP application-global إلا لمسار admin الحالي، ولا تُعتبر allowlist العامة بديلاً عن resource ACL.
 
-### 13.3 ERP Global Pro — Flask
+### 13.3 ERP Global Pro — Flask (Historical only; cancelled by DEC-019)
 
 **المصدر:** main `7bb01d23328a68aae67c659fd6c32b6db033637d`.
 
@@ -449,14 +449,14 @@ These routes establish that Lumen already owns the learning-path and progress se
 - [dependencies.py](https://github.com/HVA09/lumen-learning-platform/blob/fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8/backend/app/dependencies.py)
 
 **حالة العقد:** route/schema map مثبت للمسارات المذكورة فقط. ليس OpenAPI external contract ولا permission grant ولا integration. تبقى service identity, delegation, student-consent/data-retention, consumer/provider tests وموافقة Lumen prerequisites.
-## 16. بطاقة سياق الشركة وتبديلها — ERP Global Pro — 2026-11-17
+## 16. بطاقة سياق الشركة وتبديلها — ERP Global Pro (Cancelled — DEC-019; historical only)
 
 **مرجع المصدر:** ERP main `7bb01d23328a68aae67c659fd6c32b6db033637d`؛ `backend/erp/api/auth.py` و`backend/erp/security.py` و`backend/erp/services/tenancy.py` و`backend/erp/config.py` و`backend/erp/__init__.py`.
 
 | البند | العقد المثبت على main |
 |---|---|
 | Contract ID | `ERP-COMPANY-CONTEXT-001 (Cancelled — DEC-019)` (existing interactive auth flow / external integration blocked) |
-| Owner | ERP Global Pro — Authentication / Tenant Context |
+| Historical owner | ERP Global Pro — Authentication / Tenant Context؛ لا مالك أو جهة موافقة حالية |
 | Base route group | `/api/auth` |
 | Routes | `GET /api/auth/setup-status`, `POST /api/auth/setup`, `POST /api/auth/login`, `GET /api/auth/me`, `GET /api/auth/companies`, `POST /api/auth/switch-company`, `POST /api/auth/change-password` |
 | Auth | Bearer JWT for authenticated routes; `/setup-status`, first-run `/setup`, and `/login` are public bootstrap/auth routes |

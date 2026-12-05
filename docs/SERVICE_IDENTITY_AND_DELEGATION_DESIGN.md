@@ -27,7 +27,7 @@
 |---|---|---|
 | المشروع التعليمي الملغى (سجل تاريخي) | Bearer access token أو browser session cookie؛ CSRF لطلبات cookie غير الآمنة؛ أدوار user/teacher/admin | لا توجد هوية أو صلاحية أو service principal نشطة بعد DEC-018 |
 | AI Chat App | جلسات المستخدم وJWT، API keys لواجهة Developer API، OAuth connections لموصلات المستخدم | Developer API key المرتبط بمستخدم ليس بديلاً عن هوية خدمة بين المنتجات، ولا يمنح وصولاً تلقائياً إلى بيانات منتج آخر |
-| ERP Global Pro | JWT مع claims مرتبطة بالشركة/العضوية `cid/mid` بعد التحقق من membership؛ الدور والصلاحيات مرتبطان بعضوية الشركة | لا يوجد حتى الآن service identity مشترك؛ لا يرسل JWT المستخدم إلى منتج آخر |
+| ERP Global Pro — cancelled DEC-019 (historical only) | JWT مع claims مرتبطة بالشركة/العضوية `cid/mid` في التصميم التاريخي | لا هوية أو service principal أو صلاحيات أو تكامل نشط بعد DEC-019 |
 
 هذه الآليات تظل محلية لكل منتج. لا مشاركة لمفاتيح توقيع الجلسات أو Cookies أو refresh tokens.
 
@@ -38,7 +38,7 @@
 لكل منتج مستهلك معرف خدمة مستقل، مثلاً:
 - `retired-educational-adapter`
 - `ai-chat-adapter`
-- `retired-erp-adapter`
+- `retired-retired-erp-adapter`
 - `ai-core-gateway` عند إنشائه
 
 سجل الهوية المقترح:
@@ -205,7 +205,7 @@ JWT Claims Payload:
 - scopes candidate: `chat.invoke`, `agent.job.create`, `workspace.resource.read.limited`. لا تعطِ `tools.execute.*` أو MCP server access عام أو صلاحيات إدارة المستخدم.
 - إذا لم يتوفر delegated subject موثوق أو لم تثبت ملكية المحادثة/Workspace/Project، يفشل الطلب مغلقاً. لا يُنشأ conversation تحت مالك الخدمة إلا لسيناريو machine-owned صريح ومراجع.
 
-### 12.3 ERP Global Pro — ERP-COMPANY-CONTEXT-001
+### 12.3 ERP Global Pro — ERP-COMPANY-CONTEXT-001 (Cancelled — DEC-019; historical only)
 
 المسارات الحالية: `/api/auth/login`, `/api/auth/companies`, `/api/auth/switch-company`, ثم business APIs تحت `/api/...`.
 
