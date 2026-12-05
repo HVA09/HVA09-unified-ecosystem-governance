@@ -97,7 +97,7 @@
 
 | المعرّف | حزمة العمل | الحالة الأولية | الاعتماديات / معيار القبول |
 |---|---|---|---|
-| S4-01 | جرد قدرات AI الحالية ومنع التكرار | **In Progress — AI Chat authorization fixes merged; Lumen/ERP service-boundary audit recorded** | `AI_CORE_CAPABILITY_INVENTORY.md` يوثق AI Chat App على main `26976f74b73b3f3f4ab3dd7001e945ff85d85b78` مع دمج #721/#722/#723 وفحوص CI/CodeQL الناجحة. مراجع Lumen `fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8` وERP `7bb01d23328a68aae67c659fd6c32b6db033637d` هي رؤوس تاريخية عند إعداد الجرد، وليست رؤوس main الحالية عند نقطة التحقق 18 نوفمبر (`5774c8575bf62a3894a0eb957b77745181ff71e1` و`577c105d81bd7b7c926965c0ed7c94379c1cb695`). لم يُعد تدقيق حدود الخدمة بالكامل على هذين الرأسين الأحدث؛ يلزم تحديث التدقيق قبل اعتبار التغطية حديثة. يبقى تدقيق service/route الكامل والاختبارات وعقود إعادة الاستخدام قبل إغلاق CORE-001؛ لا إنشاء بدائل AI runtime. |
+| S4-01 | جرد قدرات AI الحالية ومنع التكرار | **In Progress — AI Chat authorization fixes merged; ERP boundary audit recorded (legacy educational references are historical only)** | `AI_CORE_CAPABILITY_INVENTORY.md` يوثق AI Chat App على main `26976f74b73b3f3f4ab3dd7001e945ff85d85b78` مع دمج #721/#722/#723 وفحوص CI/CodeQL الناجحة. مراجع Lumen `fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8` وERP `7bb01d23328a68aae67c659fd6c32b6db033637d` هي رؤوس تاريخية عند إعداد الجرد، وليست رؤوس main الحالية عند نقطة التحقق 18 نوفمبر (`5774c8575bf62a3894a0eb957b77745181ff71e1` و`577c105d81bd7b7c926965c0ed7c94379c1cb695`). لم يُعد تدقيق حدود الخدمة بالكامل على هذين الرأسين الأحدث؛ يلزم تحديث التدقيق قبل اعتبار التغطية حديثة. يبقى تدقيق service/route الكامل والاختبارات وعقود إعادة الاستخدام قبل إغلاق CORE-001؛ لا إنشاء بدائل AI runtime. |
 | S4-02 | حالات الاستخدام ومتطلبات الوكلاء المتخصصين | **In Progress — requirements baseline documented** | `docs/AI_CORE_SPECIALIZED_AGENT_REQUIREMENTS.md` يحدد ملفات وكلاء البرمجة وLinux والشبكات وCloud/DevOps والأمن، وتحليل الملفات المشترك، وعقود المدخلات/المخرجات والحدود والاختبارات؛ تبقى مراجعة المتطلبات وربطها بعقود الأدوات والـbenchmark. |
 | S4-03 | تقييم نماذج مفتوحة الأوزان منخفضة التكلفة | Design / No paid GPU | مقارنة الجودة والسياق والخصوصية والسرعة والترخيص والعتاد؛ benchmark على موارد متاحة قبل الاختيار. |
 | S4-04 | عقد Model Gateway وسجل النماذج والمزودين | **In Progress — design baseline documented** | `AI_CORE_MODEL_GATEWAY_DESIGN.md` يحدد scope وحدود reuse من Provider Factory الحالية، Model Registry/capabilities، service identity، request/response/stream contracts، routing/fallback/limits/cost/privacy/tests؛ لا نموذج مختار ولا Gateway service/API منفذ، ويتطلب S4-01/S5-03/S5-05 قبل pilot. |
@@ -113,9 +113,9 @@
 | المعرّف | حزمة العمل | الحالة الأولية | الاعتماديات / معيار القبول |
 |---|---|---|---|
 | S5-01 | سجل ملكية المنتجات ومصادر الحقيقة وحدود البيانات | **Done — architecture register** | `docs/PRODUCT_OWNERSHIP_AND_INTERFACE_CATALOG.md` يوثق المالك والمستودع ومصدر بيانات كل منتج وحدود الهوية والبيانات وعقود التكامل المرشحة؛ التنفيذ البرمجي للعقود يبقى ضمن S5-02 وما بعدها. |
-| S5-02 | كتالوج عقود API وإصداراتها | **In Progress — route groups and three grounded API contract cards documented** | `PRODUCT_API_CONTRACT_CATALOG.md` يضيف `AIC-DEV-CHAT-001` لـDeveloper API v1، و`LUM-LEARN-001` لمسارات curriculum وبيانات التعلم الشخصية، و`ERP-COMPANY-CONTEXT-001` لتبديل الشركة والتحقق من membership. يميز developer API key الشخصية، Lumen student progress، وERP JWT التفاعلي عن service identity. عقد ERP موجود لكنه Blocked للتكامل متعدد الشركات؛ المتبقي schemas لبقية endpoints وservice delegation/scopes وprovider/consumer tests وstaging acceptance. |
+| S5-02 | كتالوج عقود API وإصداراتها | **In Progress — route groups and three grounded API contract cards documented** | `PRODUCT_API_CONTRACT_CATALOG.md` يضيف `AIC-DEV-CHAT-001` لـDeveloper API v1، وبطاقة التعلم السابقة (ملغاة بموجب DEC-018) لمسارات curriculum وبيانات التعلم الشخصية، و`ERP-COMPANY-CONTEXT-001` لتبديل الشركة والتحقق من membership. يميز developer API key الشخصية، Lumen student progress، وERP JWT التفاعلي عن service identity. عقد ERP موجود لكنه Blocked للتكامل متعدد الشركات؛ المتبقي schemas لبقية endpoints وservice delegation/scopes وprovider/consumer tests وstaging acceptance. |
 | S5-03 | هوية الخدمات والثقة بين المنتجات | **In Progress — delegation flows mapped to three verified product contracts** | `SERVICE_IDENTITY_AND_DELEGATION_DESIGN.md` يربط `LUM-LEARN-001` و`AIC-DEV-CHAT-001` و`ERP-COMPANY-CONTEXT-001` بتدفقات service principal + delegated subject، ويحدد scopes candidate ومصادر الثقة والـowner checks. لا استخدام لمفتاح AI Chat الشخصي أو JWT ERP التفاعلي كاعتماد خدمة؛ اختيار private_key_jwt مقابل mTLS والـverifier/contract tests ما زال مفتوحاً. |
-| S5-04 | نموذج التفويض RBAC/ABAC ونطاق الموارد | **In Progress — cross-product authorization model documented** | `UNIFIED_AUTHORIZATION_MODEL_DESIGN.md` maps Lumen user/teacher/admin + class ownership, AI Chat workspace custom RBAC + project viewer/editor/manager ACL, and ERP membership-scoped roles with a global role catalog. Defines actor/action/resource/tenant/purpose, intersected scopes, PEP ownership, T0–T3 approval gates and negative IDOR/revocation tests. No shared policy engine or global admin role is implemented. |
+| S5-04 | نموذج التفويض RBAC/ABAC ونطاق الموارد | **In Progress — cross-product authorization model documented** | `UNIFIED_AUTHORIZATION_MODEL_DESIGN.md` كان النموذج التاريخي يضم أدوار المشروع التعليمي إلى جانب AI Chat وERP؛ هذا الربط ملغى بموجب DEC-018، ويقتصر التصميم النشط على AI Chat وERP. Defines actor/action/resource/tenant/purpose, intersected scopes, PEP ownership, T0–T3 approval gates and negative IDOR/revocation tests. No shared policy engine or global admin role is implemented. |
 | S5-05 | تصنيف البيانات وتدفقها والاحتفاظ والخصوصية | **In Progress — classification/retention design baseline documented** | `DATA_CLASSIFICATION_AND_RETENTION_DESIGN.md` يقترح Public/Internal/Confidential/Restricted/Secret/Unknown، data-flow purpose, model/provider policy, retention/deletion propagation, logging minimization واختبارات deny/IDOR. لا policy engine أو classification labels مطبقة بعد؛ تحتاج مراجعة مالكي البيانات والقطاع/البلد قبل الاعتماد. |
 | S5-06 | بوابة التكامل وموصلات الأحداث وWebhooks | Design / contract required | event/webhook contracts وsignature/idempotency/retries/DLQ/allowlists/rate limits؛ لا production integration قبل الاختبار. |
 | S5-07 | تنسيق workflows والمهام العابرة للمنتجات | Design / gated | orchestration boundary وcompensation/idempotency/timeouts؛ تعطل المنسق لا يوقف التطبيقات. |
@@ -126,7 +126,7 @@
 ## 4. طريقة تشغيل الموجة
 
 ### موجة A — تبدأ بالتوازي
-- **Lumen:** تدقيق قبول الهاتف، مصفوفة الأدوار، عزل المختبر وLTI دون تعديل PR #154 عشوائياً.
+- **[تاريخي/ملغى بموجب DEC-018]** تدقيق قبول الهاتف ومصفوفة الأدوار وعزل المختبر وLTI؛ لا متابعة.
 - **AI Chat App:** إعادة التحقق من H/I والهاتف والـPRs والإعدادات الحية.
 - **ERP:** حفظ خط الأساس وتجهيز نسخة SQLite v8 المستعادة لـStage25C؛ القراءة فقط حتى اكتمال النسخة.
 - **AI Core:** جرد القدرات الحالية واستخلاص المتطلبات دون موارد مدفوعة.
@@ -144,7 +144,7 @@
 
 ## 6. المراجع المصدرية
 
-- **Lumen:** `PROJECT_STATUS.md`، `PROJECT_CHARTER.md`، `ARCHITECTURE_PLAN.md`، `CONTINUITY.md`، PR #154، Issues #134/#150.
+- **[أرشيف تاريخي/ملغى بموجب DEC-018]** وثائق الحالة والميثاق والمعمارية والاستمرارية وPR #154 وIssues #134/#150؛ لا مصدر لأي عمل مستقبلي.
 - **AI Chat App:** `AI_PLATFORM_ROADMAP_AR.md`، `POST_RELEASE_ROADMAP_H_TO_T_AR.md`، `PR-665_SPLIT_TRACKER_AR.md`، Issues #683 و#674؛ راجع main الحي قبل أي تعديل.
 - **ERP:** `ERP_IMPLEMENTATION_BACKLOG.md`، `ERP_GLOBAL_PRO_CONTINUITY_AR.md`، `ERP_MULTI_TENANT_ARCHITECTURE.md`، Stage25C runbook.
 - **AI Core / Unified Ecosystem:** `AI_CORE_CAPABILITY_INVENTORY.md` و`PRODUCT_OWNERSHIP_AND_INTERFACE_CATALOG.md` و`UNIFIED_ENGINEERING_STANDARDS.md` و`DECISION_REGISTER.md` و`CONFLICTS_AND_RECONCILIATION.md`؛ إنشاء مستودعات مستقلة بعد اعتماد التصميم والحدود فقط.
@@ -156,15 +156,15 @@
 
 معرّفات `S1–S5` هي معرفات حزم برنامج الخمسين، ومعرّفات `LUM/CHAT/ERP/CORE/ECO` هي سجلات متابعة مرتبطة بالمستودعات والحوكمة. الربط أدناه **مرجعي وليس إنشاءً لمهام إضافية**. عند وجود تطابق أو تداخل، يُحدّث سجل المشروع المحلي ويظل هو مرجع حالة التنفيذ؛ لا يُنشأ PR ثانٍ لنفس التغيير.
 
-| حزم البرنامج | معرفات السجل المرتبطة | قاعدة منع التكرار |
+| حزم البرنامج | معرفات السجل المرتبطة | الحالة بعد DEC-018 |
 |---|---|---|
-| S1-01 | LUM-006 | Done — historical only |
-| S1-02 | LUM-008، LUM-009، LUM-010 | Done — historical only |
-| S1-05 | LUM-009 | Cancelled — DEC-018 |
-| S1-08 | LUM-001 | Cancelled — DEC-018 |
-| S1-09 | LUM-007 | Cancelled — DEC-018 |
-| S1-07 | LUM-011 | Cancelled — DEC-018 |
-| S1-10 | LUM-002، LUM-003 | Cancelled — DEC-018 |
+| S1-01 | LUM-006 | Done — historical only؛ دليل سابق محفوظ ولا متابعة بعد الإلغاء. |
+| S1-02 | LUM-008، LUM-009، LUM-010 | Cancelled — DEC-018؛ LUM-008/009 إنجازات تاريخية، وLUM-010 أُلغيت قبل إكمالها. |
+| S1-05 | LUM-009 | Cancelled — DEC-018؛ إنجاز LUM-009 الجزئي محفوظ تاريخياً، وأُوقف نطاق المرحلة الأوسع. |
+| S1-08 | LUM-001 | Cancelled — DEC-018؛ المراجعة السابقة دليل تاريخي ولا قبول جهاز لاحق. |
+| S1-09 | LUM-007 | Cancelled — DEC-018؛ لا استكمال لقبول المختبر أو الموارد. |
+| S1-07 | LUM-011 | Cancelled — DEC-018؛ لا تمرين backup/restore أو متابعة للملفات. |
+| S1-10 | LUM-002، LUM-003 | Cancelled — DEC-018؛ لا LTI أو AGS أو Sandbox أو تكامل خارجي. |
 | S2-01 | CHAT-005، CHAT-006 | مسارات UX والاستقرار وQueuePool؛ لا تكرر إصلاحاً مدمجاً من #687/#664/#676. |
 | S2-02 | CHAT-005 | قبول الهاتف وRTL؛ يتطلب اختباراً يدوياً منفصلاً. |
 | S2-06 | CHAT-010، CORE-005 | دورة المرفقات/RAG والاحتفاظ؛ PR #725 يحتاج اعتماد سياسة المالك. |
