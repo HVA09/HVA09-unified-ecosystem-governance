@@ -6,10 +6,10 @@
 
 # تصميم Model Gateway وكتالوج النماذج — AI Core
 
-- **المعرف:** S4-04 ضمن خارطة المراحل الخمس.
-- **الحالة:** Design baseline documented — لا خدمة أو API Gateway منفذة.
+- **المعرف التاريخي:** S4-04 ضمن خارطة المراحل الخمس الملغاة؛ لا يمثل تكليفاً نشطاً.
+- **الحالة:** ملاحظات تصميم تاريخية؛ لا خدمة أو API Gateway منفذة أو معتمدة.
 - **التاريخ:** 2026-11-17.
-- **المبدأ:** إعادة استخدام طبقة مزودي AI الموجودة في AI Chat App كمرجع تطبيقي، دون نسخ Runtime أو جعله اعتماداً إلزامياً لـERP.
+- **المبدأ:** إعادة استخدام طبقة مزودي AI الموجودة في AI Chat App كمرجع تطبيقي، دون نسخ Runtime أو جعله اعتماداً إلزامياً لأي منتج.
 - **قرار النموذج:** لا يوجد نموذج محدد أو benchmark مقبول في هذه الوثيقة.
 
 ## 1. الهدف وحدود المسؤولية
@@ -201,11 +201,11 @@ Approved Provider Endpoint / Isolated Local Runtime
 
 ## 6. Service identity والتفويض
 
-1. لكل منتج service principal مستقل، مثل `ai-chat-adapter` و`erp-adapter`، مع issuer/audience/scopes قصيرة العمر وإلغاء قابل للتحقق.
+1. أي service principal مقترح لواجهات AI Chat App يقتصر على مستهلك مصرح ونطاق ضيق؛ أمثلة ERP القديمة في النسخ السابقة تاريخية وملغاة.
 2. credential الخاص بالمستهلك يثبت هوية الخدمة فقط؛ لا يمنحها حق الوصول إلى أي student/project/company record تلقائياً.
 3. المنتج المالك يتحقق من المستخدم والموارد قبل طلب الاستدلال، ويمرر أقل سياق ممكن. عند الحاجة إلى delegated actor، يُمرر عبر claims موقعة من issuer معروف، لا عبر `user_id` في JSON.
 4. scopes تكون على العمليات مثل `model.generate` و`model.stream` و`model.vision` و`model.tools.propose`؛ لا تمنح scope التنفيذ `tools.execute`.
-5. ERP لا يرسل سجلات تجارية/مالية إلى Gateway حتى إغلاق Stage25C وtenant isolation وrestore/rollback gates؛ يبقى `TENANT_DATA_SCOPING_ENABLED=False`.
+5. [قيد تاريخي ملغى] كانت بيانات ERP محكومة ببوابات Stage25C وtenant isolation؛ أُلغي ERP بموجب DEC-019 ولا توجد بوابة أو تكامل أو إرسال بيانات له.
 6. لا توجد بيانات طالب/درجات أو محتوى تعليمي في نطاق المنظومة النشط بعد DEC-018؛ لا تنشأ هوية أو موافقة أو تفويض للمشروع الملغى.
 7. AI Chat App يحتفظ بالجلسة وWorkspace quota وملكية الملفات وAgent execution؛ لا تتحول service identity إلى بديل عن user authorization.
 
@@ -263,7 +263,7 @@ Approved Provider Endpoint / Isolated Local Runtime
 | G2 — catalog | إعداد model aliases وcapability/consumer/data policy دون كشف provider secrets | model authorization tests + admin-only configuration |
 | G3 — optional Gateway | تنفيذ adapter داخلي اختياري أو خدمة مستقلة صغيرة داخل AI Core بعد إثبات حاجة الفصل | staging/disposable tests، CI/CodeQL، failure isolation |
 | G4 — consumer pilot | تجربة مستهلك واحد بعد اعتماد service principal والبيانات والcontract tests | opt-in rollback؛ المنتج يعمل دون Gateway |
-| G5 — expansion | إضافة قدرات ERP فقط بموافقة المالك وبعد data/tenant gates؛ المشروع التعليمي ملغى وغير قابل للإضافة | provider/consumer tests وفحوص الخصوصية والعزل والفشل |
+| G5 — expansion | أي توسع محتمل يقتصر على نطاق CHAT/CORE/GOV ويحتاج قراراً مستقلاً؛ لا إضافة ERP أو Lumen الملغيين | اختبارات provider/consumer وفحوص الخصوصية والعزل والفشل |
 
 ## 11. اختبارات القبول الإلزامية
 
@@ -281,8 +281,8 @@ Approved Provider Endpoint / Isolated Local Runtime
 
 1. لم يُحسم اختيار نموذج مفتوح الأوزان أو مزود مستضاف؛ ذلك S4-03 وليس S4-04.
 2. لم يُحسم هل Gateway مكتبة داخل AI Core أو خدمة منفصلة؛ لا تنشئ service deployment قبل قياس الحاجة.
-3. لم تُعتمد service principals أو issuer/audience أو key rotation؛ يتطلب ذلك S5-03.
-4. لم تُعتمد data classification/residency لكل provider؛ يتطلب ذلك S5-05 وموافقة مالكي المنتجات.
+3. لم تُعتمد service principals أو issuer/audience أو key rotation في التصميم التاريخي؛ لا تنشئ إحالة S5-03 تكليفاً حالياً.
+4. لم تُعتمد data classification/residency لكل provider في التصميم التاريخي؛ إحالة S5-05 قديمة وغير نافذة.
 5. capability parity بين Anthropic/OpenAI-compatible/Gemini غير مثبت لكل tool/vision/structured operation.
 6. تكلفة بعض النماذج قد تبقى مجهولة؛ لا تسعير تقديري.
 7. لا توجد consumer/provider contract tests بين المنتجات حتى الآن.
