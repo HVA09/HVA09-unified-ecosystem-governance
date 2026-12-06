@@ -4,7 +4,7 @@
 
 # سجل ملكية المنتجات وحدود التكامل
 
-- **الحالة:** سجل ملكية وواجهات أولي — S5-01.
+- **الحالة:** أرشيف تاريخي لسجل ملكية وواجهات أولي — S5-01؛ لا يحدد ملكية أو تكاملاً نشطاً بعد DEC-018/DEC-019.
 - **المرجع:** المخطط المعماري الرئيسي و`UNIFIED_ENGINEERING_STANDARDS.md` وسجل القرارات.
 - **قاعدة الحوكمة:** منظومة واحدة في الرؤية والتنسيق؛ منتجات مستقلة تشغيلياً، والتكامل عبر عقود صريحة.
 
@@ -32,7 +32,7 @@
 | العقد | المالك المقترح | المستهلك المحتمل | شرط الاعتماد |
 |---|---|---|---|
 | Model/Agent API | AI Core بعد إنشائه | AI Chat App فقط؛ ERP ملغى بموجب DEC-019 | إصدار واضح، scopes، timeout/fallback، عدم اعتماد المنتج على توافر النواة |
-| Learning API / LMS integration | Lumen | تكامل LMS أو تطبيق مصرح | LTI/AGS وواجهات التعليم الخاصة بـLumen؛ لا يملك AI Core هذه البيانات |
+| Learning API / LMS integration (cancelled — DEC-018) | لا مالك نشط؛ Lumen تاريخي فقط | لا مستهلك أو موصل نشط | لا عقد أو API أو تكامل صالح بعد الإلغاء |
 | historical ERP company context — cancelled by DEC-019 / business API | ERP | واجهة أو موصل مصرح | signed membership context وRLS/tenant isolation؛ لا استخدام مباشر لقاعدة ERP |
 | Workspace/Tool contract | المنتج المالك للأداة، مع adapter محتمل | AI Core أو وكلاء المنتجات | tool registry وpermission check وموافقة بشرية للأفعال الحساسة |
 | Webhook/Event contract | المنتج المصدر | مستهلك مصرح | توقيع، إصدار، idempotency، retries، DLQ، وحدود بيانات |
@@ -45,7 +45,7 @@
 - المشروع التعليمي الملغى لا يملك جلسات أو هوية أو حدود تكامل نشطة في المنظومة.
 - لا SSO شامل ولا مشاركة session secrets ولا مفاتيح توقيع بين المنتجات في هذه المرحلة.
 - أي اتصال خدمة-إلى-خدمة يحتاج هوية مستهلك، audience، scopes، انتهاء صلاحية، تدوير مفاتيح، سجل تدقيق، وخطة إلغاء.
-- ERP يتطلب تحقق عضوية شركة وسياقاً موثوقاً؛ المفتاح `TENANT_DATA_SCOPING_ENABLED` يبقى مغلقاً إلى أن تجتاز بوابات الإصدار.
+- [قيد تاريخي ملغى] كان ERP يتطلب تحقق عضوية شركة وسياقاً موثوقاً؛ لا بوابة إصدار أو عمل متعدد الشركات بعد DEC-019.
 - أدوات الوكلاء يجب أن تعمل بأقل صلاحية، وتطلب موافقة بشرية عند الأفعال المالية أو الإنتاجية أو الحساسة بحسب الخطر.
 
 ## 5. الفشل والتعافي
@@ -73,9 +73,9 @@
 
 | المنتج | واجهة التنفيذ المرصودة | هوية/نطاق التفويض المرصود | حد إعادة الاستخدام |
 |---|---|---|---|
-| Lumen | FastAPI routers مستقلة للمصادقة، المقررات، الاختبارات، المحتوى، الصفوف، SRS، الواجبات، التقارير، LTI، الملفات والإدارة | Bearer أو session cookie مع CSRF لطلبات cookie غير الآمنة؛ الأدوار User/Teacher/Admin؛ الصفوف مملوكة للمعلم والطلاب عبر enrollment؛ ملفات المستخدم مملوكة لـuser_id | لا يوجد إثبات لواجهة Agent Runtime/Model Gateway عامة في المسارات التي تمت مراجعتها. لا تُسحب بيانات طالب أو درجات أو محتوى مقرر إلى AI Core إلا عبر API يقرّه Lumen وبأقل scope. |
+| Lumen (historical snapshot only) | FastAPI routers مستقلة للمصادقة، المقررات، الاختبارات، المحتوى، الصفوف، SRS، الواجبات، التقارير، LTI، الملفات والإدارة | Bearer أو session cookie مع CSRF لطلبات cookie غير الآمنة؛ الأدوار User/Teacher/Admin؛ الصفوف مملوكة للمعلم والطلاب عبر enrollment؛ ملفات المستخدم مملوكة لـuser_id | لا يوجد API أو موافقة Lumen نشطة؛ هذا وصف تدقيقي تاريخي فقط ولا يجيز سحب بيانات أو إنشاء تكامل |
 | AI Chat App | Agent Runtime / Tool Registry / MCP / Agent Jobs / RAG / Workspace & Project ACL | ملكية المحادثة/المشروع ومساحات العمل مع RBAC؛ global MCP محصور في application admins حتى إضافة connector grants | المصدر الحالي لإعادة استخدام Runtime والأدوات؛ كل handler يعيد التحقق من صلاحية المورد، ولا تكفي صلاحية الأداة العامة. |
-| ERP | Flask app factory، generic CRUD Resources، /api/auth، تقارير وبيانات واستيراد/تصدير وملفات | JWT يحمل cid/mid بعد التحقق من membership، ويضبط g.company؛ صلاحيات role مرتبطة بالعضوية؛ CRUD والملفات وبعض custom APIs scoped إلى company_id | التطبيق ما زال SQLite v8 وTENANT_DATA_SCOPING_ENABLED=False؛ حاجز التشغيل يرفض العمليات عند وجود أكثر من شركة. لا يستهلكه AI Core قبل Stage25C والعزل الكامل. |
+| ERP (historical snapshot only) | Flask app factory، generic CRUD Resources، /api/auth، تقارير وبيانات واستيراد/تصدير وملفات | JWT يحمل cid/mid بعد التحقق من membership، ويضبط g.company؛ صلاحيات role مرتبطة بالعضوية؛ CRUD والملفات وبعض custom APIs scoped إلى company_id | سجل تاريخي فقط؛ لا تشغيل أو تكامل أو استهلاك AI Core بعد DEC-019؛ لا Stage25C أو multi-company work |
 
 ### توضيح حالة LTI
 
@@ -86,5 +86,5 @@
 1. معرفات users وstudents وcompanies محلية لكل منتج؛ لا تفترض تطابق الأرقام ولا تمررها كـprincipal identity.
 2. هوية الخدمة المستقبلية تحتاج issuer وaudience وscope وانتهاء صلاحية وإلغاء، مع token/service principal منفصل عن جلسة المستخدم.
 3. المنتج المالك وحده يحدد إن كان المستهلك يستطيع قراءة مورد أو تنفيذ فعل؛ أي company/user/resource ID في الطلب ليس authorization proof.
-4. لا direct database access بين AI Chat App وERP.
-5. لا يشارك ERP بيانات الشركة مع AI Core قبل فتح multi-company release gate رسمياً؛ ولا تتجاوز حالة TENANT_DATA_SCOPING_ENABLED=False.
+4. [قاعدة تاريخية] لم يكن مسموحاً بالوصول المباشر إلى قاعدة ERP؛ لا تنشئ هذه الوثيقة أي اتصال أو عمل مستقبلي.
+5. [قيد تاريخي ملغى] لا مشاركة أو تكامل أو بوابة multi-company لـERP بعد DEC-019؛ الإشارة إلى `TENANT_DATA_SCOPING_ENABLED=False` تاريخية فقط.
