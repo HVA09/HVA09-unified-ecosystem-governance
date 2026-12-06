@@ -15,7 +15,7 @@
 | المسار | المستودع | الفرع | SHA المرصود | ما يثبته |
 |---|---|---|---|---|
 | AI Chat App | `HVA09/ai-chat-app` | `main` | `0ef6148c9d86874c9262cae7930f5cf9b3b52379` | رأس main وقت جلب Git ref |
-| ERP | `HVA09/erp-global-pro` | `main` | `eb36b1dbdf5674296c4357df71cdb95c6fb726fb` | رأس main وقت جلب Git ref |
+| ERP (Historical / Cancelled — DEC-019) | `HVA09/erp-global-pro` | `main` | `eb36b1dbdf5674296c4357df71cdb95c6fb726fb` | لقطة رأس تاريخية فقط؛ لا نشاط أو متابعة بعد الإلغاء |
 | Unified Ecosystem | `HVA09/HVA09-unified-ecosystem-governance` | `main` | `5434355a52cfd65c82fb616a0b532a7397f77980` | رأس main وقت جلب Git ref |
 | AI Core | لا يوجد مستودع تنفيذي مستقل مثبت في هذا الجرد | — | — | مسار معماري/تخطيطي؛ لا يُفترض وجود Runtime أو Repo منفذ |
 
@@ -40,8 +40,8 @@
 - لا تغييرات على مسار الرفع المتزامن المحمي أو على الإنتاج/قواعد البيانات/التخزين المستضاف ضمن هذا الترتيب.
 
 ### ERP — سجل حالة تاريخي ملغى بموجب DEC-019
-- يلزم إثبات استعادة SQLite v8 من نسخة مستعادة فعلياً، واختبارات PostgreSQL وETL وRLS والعلاقات المركبة.
-- يبقى `TENANT_DATA_SCOPING_ENABLED=False` ولا يُفعّل multi-company قبل اجتياز بوابات العزل والاستعادة والترحيل.
+- [متطلب تاريخي ملغى] كان يتطلب إثبات استعادة SQLite v8 واختبارات PostgreSQL وETL وRLS؛ لا استعادة أو اختبار أو متابعة بعد الإلغاء.
+- [قيد تاريخي ملغى] كان `TENANT_DATA_SCOPING_ENABLED=False`؛ لا توجد بوابة أو تفعيل أو متابعة multi-company بعد إلغاء ERP.
 
 ### AI Core
 - ابدأ بجرد capabilities الفعلية وواجهاتها وصلاحياتها واختباراتها في المنتجات القائمة.
