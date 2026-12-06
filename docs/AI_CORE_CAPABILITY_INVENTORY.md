@@ -488,11 +488,11 @@
 
 **لقطة تاريخية فقط:** كان رأس `main` المسجل `a386ead55935edd9cfe2c51f109ab894629985cb`؛ يحفظ هذا القسم الأدلة اللاحقة للرأس الأقدم، ولا يمثل حالة حية أو تكليفاً.
 
-- **PR #162 — class join:** قصر `POST /classes/join` على `UserRole.user`، ويرفض teacher/admin قبل rate-limit أو إنشاء `ClassEnrollment`. CI #44018148362 نجح 4/4.
-- **PR #163 — assignment submit:** قصر `/assignments/{id}/submit` على student account، مع اختبارات رفض teacher/admin دون side effects ونجاح الطالب المسجل. CI #44019697516 نجح 4/4؛ دمج الرأس عند `a386ead55935edd9cfe2c51f109ab894629985cb`.
-- **PR #164 — last active administrator:** مفتوح على branch `fix/security-preserve-active-admin-20261117`، HEAD `055c9104257f8a86f6cf1aaedbd10c3295c2c50e`، base `a386ead55935edd9cfe2c51f109ab894629985cb`. يضيف قفلاً معاملاتيّاً مشتركاً لمجموعة المديرين النشطين ويمنع حذف/تعطيل/خفض آخر مدير نشط من مسارات profile/admin، ويوسع bootstrap للاستعادة إذا لم يوجد مدير نشط، ويضيف اختبارات انحدار ودليل `ADMIN_RECOVERY_RUNBOOK.md`.
-- **حالة CI على HEAD أعلاه:** Gitleaks PR-range scan وفحص جميع refs/full history/archive نجحا، وFrontend tests/production build نجحت؛ Backend tests وBrowser E2E ما زالا قيد التنفيذ في run #44147071335. لا merge ولا ادعاء بأن main محمي حتى تكمل الوظائف الأربع وتُدمج PR.
-- **حدود S1-02 / LUM-010:** PR #164 يعالج حذف آخر admin فقط؛ لا يحسم سياسة ملكية تحديث/حذف الأسئلة والدروس بين المعلمين، ولا يكمل جرد جميع endpoints وUI أو اختبارات cross-teacher IDOR. تبقى S1-02 وLUM-010 In Progress.
+- [نتيجة تاريخية] كان PR #162 قد قصر `POST /classes/join` على `UserRole.user`، ورفض teacher/admin قبل rate-limit أو إنشاء `ClassEnrollment`؛ ونجح CI #44018148362 على ذلك الرأس.
+- [نتيجة تاريخية] كان PR #163 قد قصر `/assignments/{id}/submit` على student account، وأضاف اختبارات رفض teacher/admin دون side effects ونجاح الطالب المسجل؛ ونجح CI #44019697516 4/4، وسُجل دمج الرأس عند `a386ead55935edd9cfe2c51f109ab894629985cb`.
+- [لقطة تاريخية] كان PR #164 مفتوحاً على branch `fix/security-preserve-active-admin-20261117`، HEAD `055c9104257f8a86f6cf1aaedbd10c3295c2c50e`، وbase `a386ead55935edd9cfe2c51f109ab894629985cb`. كانت خطته إضافة قفل معاملاتي لمجموعة المديرين النشطين ومنع حذف/تعطيل/خفض آخر مدير، مع تحديث bootstrap واختبارات ودليل `ADMIN_RECOVERY_RUNBOOK.md`.
+- [حالة CI تاريخية على HEAD أعلاه] نجح Gitleaks PR-range scan وفحص refs/full history/archive وFrontend tests/production build؛ وكانت Backend tests وBrowser E2E قيد التنفيذ في run #44147071335 وقت اللقطة. لا تمثل هذه الحالة فحصاً حالياً.
+- [فجوات تاريخية أُلغيت بموجب DEC-018] كان PR #164 يعالج حذف آخر admin فقط، ولم يكن يحسم سياسة ملكية تحديث/حذف الأسئلة والدروس أو جرد endpoints/UI أو اختبارات cross-teacher IDOR؛ أُلغيت S1-02 وLUM-010 ولا تبقى أعمال مفتوحة.
 - لم تُجر أي عملية على قاعدة إنتاج أو حساب فعلي، ولم يحدث promotion أو deployment أو migration أو تغيير secrets أو runtime settings.
 
 
@@ -500,10 +500,10 @@
 
 **النتيجة التاريخية المسجلة:** كان PR #164 مدمجاً في Lumen main عند `fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8`؛ هذه معلومة تدقيق فقط وليست متابعة حالية.
 
-- PR [#164](https://github.com/HVA09/lumen-learning-platform/pull/164) دمج Squash بعد إصلاح P2 race finding: roster lock يؤخذ قبل قراءة target عند تغيير الدور/الحالة أو الحذف؛ actor وtarget يعاد قراءتهما من DB باستخدام `with_for_update()` و`populate_existing()`؛ حذف الحساب الشخصي يعيد قراءة الحساب ويتحقق من النشاط وtoken_version بعد القفل.
-- **CI run #44149632805** نجح بالكامل على exact head `cb5d896d34bdcd518afa7fdbcd60e5c85a5a120c`: Backend tests، Frontend tests + production build، Browser E2E، Full Git history secret scan.
-- مراجعة Codex وجدت سباقاً في قراءة دور الهدف قبل القفل. أُصلح هذا السباق، أضيفت اختبارات race regression لترقية الهدف/خفض المنفّذ في update/delete/self-delete، ثم تم الرد على finding وحلّ review thread بعد نجاح الفحوص.
-- أضيف `backend/app/admin_guard.py` كقفل مشترك transaction-scoped في PostgreSQL؛ ويستخدمه admin/profile/bootstrap. أضيف `docs/ADMIN_RECOVERY_RUNBOOK.md`، كما أصبح bootstrap يسمح بالاستعادة عند عدم وجود أي مدير نشط حتى لو بقيت سجلات admin غير نشطة.
-- **حدود الأثر:** لا migrations أو schema changes، لا تعديل سجلات/حسابات إنتاج، لا تشغيل أمر bootstrap أو استعادة مدير فعلي، لا أسرار أو إعدادات runtime أو deployment.
+- [نتيجة تاريخية] دُمج PR [#164](https://github.com/HVA09/lumen-learning-platform/pull/164) بطريقة Squash بعد إصلاح P2 race finding: كان roster lock يؤخذ قبل قراءة target، وكان actor وtarget يعاد قراءتهما من DB باستخدام `with_for_update()` و`populate_existing()`.
+- [نتيجة CI تاريخية] نجح CI run #44149632805 على exact head `cb5d896d34bdcd518afa7fdbcd60e5c85a5a120c`.
+- [نتيجة تاريخية] وجدت مراجعة Codex سباقاً في قراءة دور الهدف قبل القفل؛ أُصلح وأضيفت اختبارات race regression، ثم سُجل الرد على finding وحلّ review thread.
+- [نتيجة تاريخية] أُضيف `backend/app/admin_guard.py` كقفل transaction-scoped في PostgreSQL، وكان يُستخدم في admin/profile/bootstrap؛ كما أُضيف `docs/ADMIN_RECOVERY_RUNBOOK.md` وسُجل تحديث bootstrap للاستعادة عند عدم وجود مدير نشط.
+- [حدود أثر تاريخية] لم تُجر migrations أو schema changes، ولم تُعدّل سجلات/حسابات إنتاج، ولم يُشغّل bootstrap أو استُعد مدير فعلي، ولم تتغير أسرار أو إعدادات runtime أو deployment.
 - [فجوة تاريخية أُلغيت بموجب DEC-018] كان LUM-010 / S1-02 يسجل قرار ملكية الأسئلة والدروس واختبارات IDOR وجرد endpoints/UI كعمل غير مكتمل؛ أُلغيت هذه الأعمال ولا تنشئ قراراً أو اختباراً أو متابعة.
 - [لقطة PRs تاريخية ملغاة بموجب DEC-018] كانت حالة PR #154 تتضمن Draft وبوابات Moodle/Canvas والخصوصية؛ وكان PR #165 تحديثاً توثيقياً مفتوحاً في اللقطة. لا rebase أو CI أو مراجعة أو دمج أو متابعة لأي PR في مستودع Lumen بعد الإلغاء.
