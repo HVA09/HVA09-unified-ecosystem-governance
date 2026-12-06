@@ -6,8 +6,8 @@
 
 # نموذج التفويض الموحد بين المنتجات — RBAC/ABAC
 
-- **المعرف:** S5-04 ضمن خارطة المراحل الخمس.
-- **الحالة:** Design baseline — لا policy engine مركزي أو enforcement مشترك منفذ.
+- **المعرف التاريخي:** S5-04 ضمن خارطة المراحل الخمس الملغاة؛ لا يمثل تكليفاً نشطاً.
+- **الحالة:** تصميم تاريخي؛ لا policy engine مركزي أو enforcement مشترك منفذ أو معتمد.
 - **التاريخ:** 2026-11-17.
 - **الهدف:** توحيد طريقة وصف قرار التفويض، لا توحيد أدوار التطبيقات أو نقل سلطة القرار من مالك المورد.
 
@@ -56,7 +56,7 @@
 - سجل تعريفات `roles` والـpermission templates ما زال مشتركاً على مستوى التطبيق، حتى لو كان assignment للدور داخل membership؛ يجب جعله tenant-aware قبل multi-company.
 - أدوار seed الحالية تشمل `admin`, `accountant`, `sales`, `warehouse`, `hr`, `viewer`، وصلاحياتها نصوص module/action مثل `sales.*`, `reports.read`, `inventory.*`؛ `admin` يملك wildcard داخل ERP فقط، لا عبر المنظومة.
 - `cid` و`mid` يثبتان سياق العضوية في JWT ERP التفاعلي، ويعاد التحقق منهما على كل request.
-- `TENANT_DATA_SCOPING_ENABLED=False`; العمليات التشغيلية ترفض fail-closed عندما يوجد أكثر من شركة. لا اعتماد على ERP scopes في تكامل خارجي قبل إغلاق بوابات Stage25.
+- [قيد ERP تاريخي ملغى] كان `TENANT_DATA_SCOPING_ENABLED=False` وكانت العمليات التشغيلية ترفض fail-closed عند وجود أكثر من شركة؛ لا اعتماد على ERP scopes أو تكامل خارجي بعد DEC-019.
 
 ## 3. عقد قرار موحد
 
@@ -79,9 +79,9 @@
 
 | النطاق | مثال | القاعدة |
 |---|---|---|
-| Public product content | قائمة موضوعات Lumen المنشورة | يمكن السماح بالقراءة دون user context إذا قرر المالك أنها عامة |
+| Public product content (historical Lumen snapshot) | قائمة موضوعات Lumen المنشورة | سياسة تاريخية؛ لا محتوى أو API أو قرار نشر نشط بعد DEC-018 |
 | User-private | ملف أو محادثة شخصية | المالك فقط، أو تفويض صريح يراجعه المنتج المالك |
-| Class | صف Lumen | teacher owner/admin لإدارة الصف؛ الطالب عبر enrollment؛ لا تسرب بيانات زملاء الصف |
+| Class (historical Lumen snapshot) | صف Lumen | وصف تاريخي لحدود teacher/admin/enrollment؛ لا صفوف أو صلاحيات أو مسؤوليات حالية |
 | Workspace | Workspace AI Chat | membership + workspace permission؛ لا يكفي امتلاك user token فقط |
 | Project | Workspace Project | owner أو ProjectMember ACL أو `projects.manage`؛ لا ترث صلاحية Workspace تلقائياً دون سياسة المنتج |
 | Company | ERP records (historical only; cancelled DEC-019) | active membership + company context + resource permission؛ لا تُفتح عمليات multi-company حالياً |
@@ -172,13 +172,13 @@
 - لا منح AI Core وصولاً مباشراً إلى قواعد بيانات المشاريع الملغاة؛ يقتصر النطاق النشط على AI Chat App.
 - لا تفعيل أدوات T2/T3 أو MCP خارجي عبر منتجات أخرى.
 
-## 12. بوابات إتمام S5-04
+## 12. بوابات S5-04 التاريخية — ملغاة
 
-1. موافقة مالكي المنتجات على mapping المحلي للـroles/resources/actions.
-2. ربط service/delegation contract بـS5-03 وAPI contract IDs في S5-02.
-3. توثيق ABAC attributes ومصادر موثوقيتها لكل scope.
-4. PEP داخل كل منتج مالك مع revalidation/revocation.
-5. contract tests وcross-tenant/IDOR negative tests في المستودعات المالكة.
-6. اختبار disposable/staging مع replay/expiry/key rotation ومراجعة بشرية للأفعال الحساسة.
+كل البنود التالية كانت معايير تصميم مقترحة لحزمة S5-04 العابرة للمنتجات؛ أُلغيت الحزمة بموجب DEC-018/DEC-019 ولا تمثل متطلبات أو بوابات حالية.
+- [بوابة تاريخية ملغاة] ربط service/delegation contract بـS5-03 وAPI contract IDs في S5-02.
+- [بوابة تاريخية ملغاة] توثيق ABAC attributes ومصادر موثوقيتها لكل scope.
+- [بوابة تاريخية ملغاة] PEP داخل كل منتج مالك مع revalidation/revocation.
+- [بوابة تاريخية ملغاة] contract tests وcross-tenant/IDOR negative tests في المستودعات المالكة.
+- [بوابة تاريخية ملغاة] اختبار disposable/staging مع replay/expiry/key rotation ومراجعة بشرية للأفعال الحساسة.
 
-**الخلاصة:** نموذج التفويض الموحد هو تنسيق للمعايير وتبادل القرار، وليس سلطة مركزية تتجاوز تطبيقات المنتجات. كل منتج يقرر حق الوصول إلى موارده، مع إبقاء service identity وuser delegation وresource ownership منفصلة.
+**الخلاصة التاريخية:** كان نموذج التفويض تنسيقاً للمعايير وتبادل القرار، لا سلطة مركزية. أُلغيت حزمة S5-04؛ لا ينشأ عنها تنفيذ أو تفويض أو تكامل مع Lumen أو ERP.
