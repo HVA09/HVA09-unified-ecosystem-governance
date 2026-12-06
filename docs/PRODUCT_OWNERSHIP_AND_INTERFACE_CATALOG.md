@@ -33,7 +33,7 @@
 |---|---|---|---|
 | Model/Agent API | AI Core بعد إنشائه | AI Chat App فقط؛ ERP ملغى بموجب DEC-019 | إصدار واضح، scopes، timeout/fallback، عدم اعتماد المنتج على توافر النواة |
 | Learning API / LMS integration (cancelled — DEC-018) | لا مالك نشط؛ Lumen تاريخي فقط | لا مستهلك أو موصل نشط | لا عقد أو API أو تكامل صالح بعد الإلغاء |
-| historical ERP company context — cancelled by DEC-019 / business API | ERP | واجهة أو موصل مصرح | signed membership context وRLS/tenant isolation؛ لا استخدام مباشر لقاعدة ERP |
+| historical ERP company context — cancelled by DEC-019 | لا مالك أو مستهلك أو موصل نشط | لا واجهة أو عقد أو بيانات مشتركة | لا صلاحية أو تكامل أو موافقة؛ لا استخدام لقاعدة ERP |
 | Workspace/Tool contract | المنتج المالك للأداة، مع adapter محتمل | AI Core أو وكلاء المنتجات | tool registry وpermission check وموافقة بشرية للأفعال الحساسة |
 | Webhook/Event contract | المنتج المصدر | مستهلك مصرح | توقيع، إصدار، idempotency، retries، DLQ، وحدود بيانات |
 | Audit/Telemetry contract | كل منتج يحتفظ بسجله؛ منصة المراقبة تستهلك الحد الأدنى | حوكمة وتشغيل | correlation IDs وسياسة retention ومنع تسريب المحتوى الحساس |
