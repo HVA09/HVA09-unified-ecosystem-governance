@@ -1,3 +1,7 @@
+> **أرشيف تاريخي — DEC-018 وDEC-019 (2026-12-05):** أُلغي المشروع التعليمي وERP نهائياً. هذه الوثيقة محفوظة للتدقيق فقط؛ لا تمثل أي منهما مشروعاً نشطاً أو مهمة أو تبعية أو تكاملاً أو جهة موافقة مستقبلية. لا يُنفذ أي إجراء وارد فيها ولا يُعدّل مستودعاهما أو بياناتهما.
+
+---
+
 # سجل ملكية المنتجات وحدود التكامل
 
 - **الحالة:** سجل ملكية وواجهات أولي — S5-01.
@@ -8,9 +12,9 @@
 
 | المسار | المستودع / المرجع | المجال المملوك | مصدر حقيقة البيانات | الحدود |
 |---|---|---|---|---|
-| Lumen | `HVA09/lumen-learning-platform` | التعليم: حسابات المتعلم والمعلم والإدارة، المقررات والمحتوى والواجبات والاختبارات والتقدم، LTI | قاعدة Lumen وخدماته | لا وصول مباشر من AI Chat App أو ERP إلى جداول Lumen؛ Moodle/Canvas تكامل LMS مستقل |
+| المشروع التعليمي الملغى — Historical only | مستودع محفوظ لأغراض التدقيق فقط | سجلات التعليم التاريخية؛ لا ملكية أو خدمات أو مسؤوليات نشطة | لا مصدر بيانات نشط في المنظومة | لا API أو تكامل أو مالك أو موافقة مستقبلية بموجب DEC-018 |
 | AI Chat App | `HVA09/ai-chat-app` | المحادثات والرسائل والملفات والذاكرة والأدوات والوكلاء وMCP وWorkspace وProject Builder وDeveloper API | قاعدة وخدمات AI Chat App | يحتفظ بإدارة الجلسات ومفاتيح API وملكية المحادثة؛ لا يشارك بيانات أو أدوات دون تفويض |
-| ERP Global Pro | `HVA09/erp-global-pro` | الشركات والعضويات والعمليات والمالية والمخزون والموارد والملفات والتقارير | SQLite v8 حالياً؛ PostgreSQL هو هدف الترحيل بعد البوابات فقط | `TENANT_DATA_SCOPING_ENABLED=False`؛ لا تشغيل متعدد الشركات أو cutover قبل إثبات العزل والاستعادة |
+| ERP (مشروع ملغى — سجل تاريخي) — cancelled DEC-019 | أرشيف المستودع فقط | بيانات/وظائف مؤسسية تاريخية | لا مصدر بيانات نشط في المنظومة | لا تشغيل أو تكامل أو ملكية أو موافقة مستقبلية؛ لا تعديل على المستودع أو البيانات |
 | AI Core | مستودع مستقل لم يُعتمد أو يُنشأ بعد | النماذج والـModel Gateway ووكلاء متخصصة وخدمات تقييم عند اعتمادها | لا مصدر بيانات أعمال خاص به؛ يستهلك سياقاً مصرحاً عبر عقود | لا يكرر وظائف AI Chat App؛ لا يصبح اعتماداً تشغيلياً إلزامياً للمنتجات |
 | Unified Ecosystem | `HVA09/HVA09-unified-ecosystem-governance` | خارطة الطريق والقرارات والعقود المشتركة وسجل المخاطر والتوافق | وثائق الحوكمة والعقود هنا | لا كود منتجات ولا قواعد بيانات ولا أسرار تشغيل؛ لا يتحول إلى نقطة فشل واحدة |
 
@@ -27,9 +31,9 @@
 
 | العقد | المالك المقترح | المستهلك المحتمل | شرط الاعتماد |
 |---|---|---|---|
-| Model/Agent API | AI Core بعد إنشائه | AI Chat App، وربما Lumen أو ERP وفق القرار | إصدار واضح، scopes، timeout/fallback، عدم اعتماد المنتج على توافر النواة |
+| Model/Agent API | AI Core بعد إنشائه | AI Chat App فقط؛ ERP ملغى بموجب DEC-019 | إصدار واضح، scopes، timeout/fallback، عدم اعتماد المنتج على توافر النواة |
 | Learning API / LMS integration | Lumen | تكامل LMS أو تطبيق مصرح | LTI/AGS وواجهات التعليم الخاصة بـLumen؛ لا يملك AI Core هذه البيانات |
-| ERP company context / business API | ERP | واجهة أو موصل مصرح | signed membership context وRLS/tenant isolation؛ لا استخدام مباشر لقاعدة ERP |
+| historical ERP company context — cancelled by DEC-019 / business API | ERP | واجهة أو موصل مصرح | signed membership context وRLS/tenant isolation؛ لا استخدام مباشر لقاعدة ERP |
 | Workspace/Tool contract | المنتج المالك للأداة، مع adapter محتمل | AI Core أو وكلاء المنتجات | tool registry وpermission check وموافقة بشرية للأفعال الحساسة |
 | Webhook/Event contract | المنتج المصدر | مستهلك مصرح | توقيع، إصدار، idempotency، retries، DLQ، وحدود بيانات |
 | Audit/Telemetry contract | كل منتج يحتفظ بسجله؛ منصة المراقبة تستهلك الحد الأدنى | حوكمة وتشغيل | correlation IDs وسياسة retention ومنع تسريب المحتوى الحساس |
@@ -38,7 +42,7 @@
 
 ## 4. الهوية والتفويض
 
-- تبقى جلسات وهوية Lumen وAI Chat App وERP مستقلة حالياً.
+- المشروع التعليمي الملغى لا يملك جلسات أو هوية أو حدود تكامل نشطة في المنظومة.
 - لا SSO شامل ولا مشاركة session secrets ولا مفاتيح توقيع بين المنتجات في هذه المرحلة.
 - أي اتصال خدمة-إلى-خدمة يحتاج هوية مستهلك، audience، scopes، انتهاء صلاحية، تدوير مفاتيح، سجل تدقيق، وخطة إلغاء.
 - ERP يتطلب تحقق عضوية شركة وسياقاً موثوقاً؛ المفتاح `TENANT_DATA_SCOPING_ENABLED` يبقى مغلقاً إلى أن تجتاز بوابات الإصدار.
@@ -75,12 +79,12 @@
 
 ### توضيح حالة LTI
 
-main في Lumen يملك LTI 1.3 login/launch وتسجيل المنصات. وظائف AGS resource-scoped grade passback المتقدمة موثقة في PR #154 غير المدمج فقط. الفرع Draft عند head 6c93b49c976245b778800ed63046a2aef321fbb9، متأخر 4 commits عن main الحالي، وmergeable=false. فحوص CI 4/4 على head لا تعني Moodle/Canvas Sandbox acceptance.
+كانت لقطة main التاريخية تحتوي LTI 1.3 login/launch وتسجيل المنصات. أُلغي هذا النطاق وPR #154 بموجب DEC-018؛ لا فحوص أو بوابات لاحقة أو متابعة. فحوص CI التاريخية لا تعني Moodle/Canvas Sandbox acceptance.
 
 ### قواعد الحدود بين المنتجات
 
 1. معرفات users وstudents وcompanies محلية لكل منتج؛ لا تفترض تطابق الأرقام ولا تمررها كـprincipal identity.
 2. هوية الخدمة المستقبلية تحتاج issuer وaudience وscope وانتهاء صلاحية وإلغاء، مع token/service principal منفصل عن جلسة المستخدم.
 3. المنتج المالك وحده يحدد إن كان المستهلك يستطيع قراءة مورد أو تنفيذ فعل؛ أي company/user/resource ID في الطلب ليس authorization proof.
-4. لا direct database access بين Lumen وAI Chat App وERP.
+4. لا direct database access بين AI Chat App وERP.
 5. لا يشارك ERP بيانات الشركة مع AI Core قبل فتح multi-company release gate رسمياً؛ ولا تتجاوز حالة TENANT_DATA_SCOPING_ENABLED=False.

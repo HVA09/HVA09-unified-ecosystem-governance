@@ -1,3 +1,9 @@
+> **تحديث حاكم — DEC-018 وDEC-019 (2026-12-05):** أُلغي Lumen وERP نهائياً. أي ظهور لهما في هذه الوثيقة تاريخي/أرشيفي فقط؛ لا مشروع نشط أو مسار أو تبعية أو عقد أو هوية أو جهة موافقة أو متابعة مستقبلية. لا تُنفذ أي توصية قديمة تخصهما ولا يُعدّل مستودعاهما أو بياناتهما.
+
+---
+
+---
+
 # نموذج التفويض الموحد بين المنتجات — RBAC/ABAC
 
 - **المعرف:** S5-04 ضمن خارطة المراحل الخمس.
@@ -17,7 +23,7 @@
 
 ## 2. الحقائق الفعلية لكل منتج
 
-### 2.1 Lumen
+### 2.1 Lumen — نموذج تاريخي ملغى بموجب DEC-018
 
 **المصدر:** Lumen main الحالي بعد PR #164: `fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8`.
 
@@ -42,7 +48,7 @@
 - `can_read_project`, `can_edit_project`, `can_manage_project` تحدد نطاق المشروع؛ أدوات الملفات تعيد فحص ACL عند التنفيذ.
 - global MCP مقيد حالياً لـapplication admins؛ هذه قاعدة connector عامة وليست دوراً ينتقل إلى المنتجات الأخرى.
 
-### 2.3 ERP Global Pro
+### 2.3 ERP Global Pro — نموذج تاريخي ملغى بموجب DEC-019
 
 **المصدر:** main `7bb01d23328a68aae67c659fd6c32b6db033637d`.
 
@@ -78,7 +84,7 @@
 | Class | صف Lumen | teacher owner/admin لإدارة الصف؛ الطالب عبر enrollment؛ لا تسرب بيانات زملاء الصف |
 | Workspace | Workspace AI Chat | membership + workspace permission؛ لا يكفي امتلاك user token فقط |
 | Project | Workspace Project | owner أو ProjectMember ACL أو `projects.manage`؛ لا ترث صلاحية Workspace تلقائياً دون سياسة المنتج |
-| Company | ERP records | active membership + company context + resource permission؛ لا تُفتح عمليات multi-company حالياً |
+| Company | ERP records (historical only; cancelled DEC-019) | active membership + company context + resource permission؛ لا تُفتح عمليات multi-company حالياً |
 | Platform-admin | إعدادات النظام/الموصلات العامة | صلاحية محلية للتطبيق؛ لا تمتد عبر المنتجات |
 
 ## 5. خوارزمية قرار مقترحة
@@ -146,12 +152,12 @@
 |---|---|
 | Lumen teacher token إلى AI Chat workspace API | deny ما لم يوجد service identity وdelegation صالحان منفصلان |
 | AI Chat personal API key إلى ERP | deny كاعتماد خدمة؛ المفتاح لا يمثل service principal |
-| ERP user JWT إلى Lumen | deny كهوية عبر منتج؛ JWT لا يُعاد تفسيره خارج ERP |
+| ERP user JWT إلى المشروع التعليمي الملغى | deny كهوية عبر منتج؛ JWT لا يُعاد تفسيره خارج ERP |
 | تبديل user_id أو company_id أو workspace_id في body | لا يغيّر principal أو النطاق؛ server-side lookup يحسم |
 | نفس الرقم في قاعدتين مختلفتين | لا تطابق تلقائي بسبب اختلاف issuer/namespace |
 | عضو workspace بلا project membership | لا وصول project إلا وفق ACL صريح أو projects.manage |
 | Lumen student خارج enrollment | لا بيانات صف أو تقدم طالب آخر |
-| ERP membership revoked أو suspended company | deny في الطلب التالي |
+| ERP membership revoked أو suspended company (historical only; no active tenant) | deny في الطلب التالي |
 | service scope صحيح مع user permission مفقود | deny |
 | user permission صحيح لكن service audience خطأ | deny |
 | T3 action دون approval reference | approval_required/deny، لا تنفيذ |
@@ -163,7 +169,7 @@
 - لا دمج RBAC catalogs بين المنتجات أو نقل user/company IDs.
 - لا token issuer أو signing keys أو service principals فعلية.
 - لا تجاوز ERP `TENANT_DATA_SCOPING_ENABLED=False`.
-- لا منح AI Core وصولاً مباشراً إلى قواعد Lumen أو AI Chat App أو ERP.
+- لا منح AI Core وصولاً مباشراً إلى قواعد بيانات المشاريع الملغاة؛ يقتصر النطاق النشط على AI Chat App.
 - لا تفعيل أدوات T2/T3 أو MCP خارجي عبر منتجات أخرى.
 
 ## 12. بوابات إتمام S5-04
