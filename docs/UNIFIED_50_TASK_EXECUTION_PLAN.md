@@ -8,13 +8,13 @@
 
 ---
 
-# خطة التنفيذ المتوازي الموحدة — 50 مهمة عبر المراحل الخمس
+# خطة التنفيذ المتوازي الموحدة — 50 مهمة (أرشيف تاريخي ملغى)
 
 - **معرّف البرنامج:** `U50-2026-11-16-01`
-- **الإصدار:** 1.4 — 18 نوفمبر 2026 (مطابقة Lumen بعد PR #164 وCI main)
-- **الحالة:** خطة تنسيق للتنفيذ المتوازي المشروط بالتبعيات؛ لا تعني بدء أو اكتمال جميع المهام.
-- **التركيب:** 10 مهام لكل مرحلة × 5 مراحل = **50 حزمة عمل**.
-- **القرار:** DEC-015.
+- **الإصدار التاريخي:** 1.4 — 18 نوفمبر 2026؛ لا يمثل حالة أو خطة حالية.
+- **الحالة:** أرشيف غير قابل للتنفيذ؛ أُلغيت الخطة الخماسية/50 حزمة بموجب DEC-018 وDEC-019.
+- **التركيب التاريخي:** 10 مهام لكل مرحلة × 5 مراحل = 50 حزمة؛ لا مهام أو دفعات قابلة للاستئناف.
+- **القرار التاريخي:** DEC-015، مستبدل بقراري الإلغاء DEC-018 وDEC-019.
 - **المرجع الاستراتيجي:** `docs/UNIFIED_ROADMAP_5_STAGES.md`
 - **سجل الحالة:** `docs/TASK_REGISTER.md`
 
@@ -43,7 +43,7 @@
 |---|---|---|
 | Lumen | `fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8` | PRs #162/#163/#164 مدمجة؛ CI #44150551971 نجح 4/4 على main بعد PR #164. PR #165 للتوثيق فقط مبني على هذا الرأس (3 ahead / 0 behind) وCI #44154286229 نجح 4/4؛ ما زال Open/Unmerged وينتظر المراجعة. PR #154 ما زال Draft/Unmerged، 46 ahead / 7 behind و`mergeable=false`؛ يحتاج refresh/rebase على هذا الرأس، CI حديثاً، ثم بوابات Moodle/Canvas والخصوصية/clock/worker؛ لا يُدمج قبل إغلاقها. |
 | AI Chat App | `26976f74b73b3f3f4ab3dd7001e945ff85d85b78` | رأس main الحي عند نقطة التحقق 18 نوفمبر؛ PR #717 دمج مصالحة A–G وH–T؛ #721/#722/#723 أصلحت MCP role gate وproject ACL وscheduled-task RBAC مع CI/CodeQL ناجحين؛ PR #665 يبقى Draft ولا يدمج ككتلة (460 ahead / 93 behind هذا الرأس). |
-| ERP | `7bb01d23328a68aae67c659fd6c32b6db033637d` | SQLite v8 نشطة؛ Stage25C على نسخة فعلية مستعادة غير مثبت؛ TENANT_DATA_SCOPING_ENABLED=False. |
+| ERP (historical only — cancelled DEC-019) | `7bb01d23328a68aae67c659fd6c32b6db033637d` | لقطة قاعدة SQLite v8 وStage25C وقت الإعداد؛ لا تشغيل أو preflight أو استعادة أو multi-company بعد الإلغاء. |
 | AI Core | لا يوجد خط أساس برمجي معتمد | يبدأ بجرد القدرات والمتطلبات، بلا شراء GPU أو تكرار قدرات. |
 | Unified Ecosystem | المستودع المركزي | حوكمة وعقود مشتركة فقط، لا كود منتجات أو DBs. |
 
@@ -118,27 +118,27 @@
 | S5-02 | كتالوج عقود API وإصداراتها | Cancelled — DEC-018/DEC-019 | حزمة العقود العابرة للمنتجات أُلغيت؛ بطاقات LUM وERP تاريخية فقط. لا عقد أو تكامل مستقبلي، ولا إعادة توزيع للحزمة. |
 | S5-03 | هوية الخدمات والثقة بين المنتجات | Cancelled — DEC-018/DEC-019 | حزمة الهوية والتفويض العابرة للمنتجات أُلغيت؛ لا service principal أو delegated subject لـLUM/ERP. لا إعادة توزيع للحزمة. |
 | S5-04 | نموذج التفويض RBAC/ABAC ونطاق الموارد | Cancelled — DEC-018/DEC-019 | حزمة التفويض العابرة للمنتجات أُلغيت؛ نماذج LUM/ERP تاريخية فقط ولا تنشئ صلاحيات أو موافقات مستقبلية. لا إعادة توزيع للحزمة. |
-| S5-05 | تصنيف البيانات وتدفقها والاحتفاظ والخصوصية | **In Progress — classification/retention design baseline documented** | `DATA_CLASSIFICATION_AND_RETENTION_DESIGN.md` يقترح Public/Internal/Confidential/Restricted/Secret/Unknown، data-flow purpose, model/provider policy, retention/deletion propagation, logging minimization واختبارات deny/IDOR. لا policy engine أو classification labels مطبقة بعد؛ تحتاج مراجعة مالكي البيانات والقطاع/البلد قبل الاعتماد. |
-| S5-06 | بوابة التكامل وموصلات الأحداث وWebhooks | Design / contract required | event/webhook contracts وsignature/idempotency/retries/DLQ/allowlists/rate limits؛ لا production integration قبل الاختبار. |
-| S5-07 | تنسيق workflows والمهام العابرة للمنتجات | Design / gated | orchestration boundary وcompensation/idempotency/timeouts؛ تعطل المنسق لا يوقف التطبيقات. |
-| S5-08 | المراقبة والتدقيق والتتبع المشترك | Design in parallel | correlation IDs/audit schema/retention/dashboards/alerts/latency-errors؛ لا تجميع محتوى حساس. |
-| S5-09 | اختبارات توافق التكامل والفشل والعزل | Requires contracts | consumer/provider contract tests/schema compatibility/fault injection/auth denial/data isolation/fallback. |
-| S5-10 | التعافي والحوادث والنسخ والrollback ومفاتيح الإيقاف | Design in parallel | Runbooks/ownership/backup-restore/rollback/kill switch/incident/postmortem؛ استقلال تعافي كل منتج. |
+| S5-05 | تصنيف البيانات وتدفقها والاحتفاظ والخصوصية | Cancelled — DEC-018/DEC-019 | حزمة S5 العابرة للمنتجات غير المكتملة أُلغيت؛ أي عمل مستقل على CHAT/CORE/GOV لا يستمد تكليفاً من هذه الحزمة التاريخية. |
+| S5-06 | بوابة التكامل وموصلات الأحداث وWebhooks | Cancelled — DEC-018/DEC-019 | حزمة S5 العابرة للمنتجات غير المكتملة أُلغيت؛ لا عقود أو موصلات أو تكاملات لاحقة. |
+| S5-07 | تنسيق workflows والمهام العابرة للمنتجات | Cancelled — DEC-018/DEC-019 | حزمة S5 العابرة للمنتجات غير المكتملة أُلغيت؛ لا orchestrator أو workflow أو runtime لاحق. |
+| S5-08 | المراقبة والتدقيق والتتبع المشترك | Cancelled — DEC-018/DEC-019 | حزمة S5 العابرة للمنتجات غير المكتملة أُلغيت؛ لا منصة telemetry مشتركة أو متابعة لاحقة. |
+| S5-09 | اختبارات توافق التكامل والفشل والعزل | Cancelled — DEC-018/DEC-019 | حزمة S5 العابرة للمنتجات غير المكتملة أُلغيت؛ لا contract tests أو fault-injection عبر المنتجات من هذه الخطة. |
+| S5-10 | التعافي والحوادث والنسخ والrollback ومفاتيح الإيقاف | Cancelled — DEC-018/DEC-019 | حزمة S5 العابرة للمنتجات غير المكتملة أُلغيت؛ لا runbooks أو recovery workflows مشتركة من هذه الخطة. |
 
 ## 4. طريقة تشغيل الموجة
 
 ### موجة A — تبدأ بالتوازي
 - **[تاريخي/ملغى بموجب DEC-018]** تدقيق قبول الهاتف ومصفوفة الأدوار وعزل المختبر وLTI؛ لا متابعة.
 - **AI Chat App:** إعادة التحقق من H/I والهاتف والـPRs والإعدادات الحية.
-- **ERP:** حفظ خط الأساس وتجهيز نسخة SQLite v8 المستعادة لـStage25C؛ القراءة فقط حتى اكتمال النسخة.
+- **[ملغى بموجب DEC-019] ERP:** حفظ خط الأساس وتجهيز نسخة SQLite v8 المستعادة لـStage25C؛ لا تنفيذ أو استعادة أو cutover.
 - **AI Core:** جرد القدرات الحالية واستخلاص المتطلبات دون موارد مدفوعة.
 - **Unified Ecosystem:** جرد الملكية والعقود وتدفق البيانات دون SSO أو ربط إنتاجي.
 
 ### موجة B — تطوير مستقل
-تُفتح PRs صغيرة في المنتجات التي اجتازت فحص التبعيات. يجوز العمل على المستودعات الثلاثة بالتوازي، مع منع تعديل الملف أو الخدمة نفسها من أكثر من فرع، ومنع تغيير قاعدة أو إعداد إنتاج منتج آخر.
+هذه موجات تاريخية من الخطة الملغاة ولا تمثل إذناً بفتح PRs أو العمل على المستودعات الثلاثة.
 
 ### موجة C — تكامل مشروط
-لا تُشغّل AI Core أو Unified Ecosystem كخدمات إنتاجية قبل جرد القدرات والعقود ونموذج التهديد. ولا يحدث ERP multi-company أو PostgreSQL cutover قبل نجاح preflight والاستعادة والعزل والـrollback.
+لا تُشغّل AI Core أو Unified Ecosystem كخدمات إنتاجية اعتماداً على هذه الخطة؛ أُلغي ERP ولا يوجد multi-company أو PostgreSQL cutover أو preflight مطلوب.
 
 ## 5. تعريف الإنجاز والتقرير
 
@@ -151,7 +151,7 @@
 - **ERP:** `ERP_IMPLEMENTATION_BACKLOG.md`، `ERP_GLOBAL_PRO_CONTINUITY_AR.md`، `ERP_MULTI_TENANT_ARCHITECTURE.md`، Stage25C runbook.
 - **AI Core / Unified Ecosystem:** `AI_CORE_CAPABILITY_INVENTORY.md` و`PRODUCT_OWNERSHIP_AND_INTERFACE_CATALOG.md` و`UNIFIED_ENGINEERING_STANDARDS.md` و`DECISION_REGISTER.md` و`CONFLICTS_AND_RECONCILIATION.md`؛ إنشاء مستودعات مستقلة بعد اعتماد التصميم والحدود فقط.
 
-هذه الخطة تنظّم 50 حزمة عمل، ولا تعلن أن المهام بدأت أو اكتملت. تتغير الحالة فقط مع تنفيذ العمل وتسجيل دليله.
+هذه الخطة التاريخية لا تنظّم أي حزم عمل حالية؛ لا تتغير حالاتها ولا تُستأنف. المرجع الحالي هو `docs/TASK_REGISTER.md` و`docs/UNIFIED_SCOPE_3_WORKSTREAMS_2026-12-05.md`.
 
 
 ## 7. خريطة الربط مع سجلات المشاريع ومنع تكرار العمل
