@@ -6,8 +6,8 @@
 
 # تصميم هوية الخدمات والتفويض بين المنتجات
 
-- **المعرف:** S5-03 ضمن خارطة المراحل الخمس.
-- **الحالة:** Design baseline — لا service principal أو token issuer أو SSO مشترك منفذ.
+- **المعرف التاريخي:** S5-03 ضمن خارطة المراحل الخمس الملغاة؛ لا يمثل تكليفاً نشطاً.
+- **الحالة:** تصميم تاريخي؛ لا service principal أو token issuer أو SSO مشترك منفذ أو معتمد.
 - **التاريخ:** 2026-11-17.
 - **القاعدة:** هوية الخدمة تثبت هوية التطبيق المستهلك، ولا تمنحه تلقائياً صلاحية الوصول إلى موارد المستخدم أو الطالب أو الشركة.
 
@@ -142,7 +142,7 @@ JWT Claims Payload:
 
 - قاعدة تاريخية للمشروع الملغى فقط؛ لا يوجد حالياً منتج تعليمي أو مورد أو service principal لهذا النطاق.
 - AI Chat App هو الذي يقرر ملكية المحادثة والملف والـWorkspace والـProject وحقوق تشغيل Agent/Tool.
-- ERP هو الذي يتحقق من عضوية الشركة وصلاحية العملية في سياق الشركة؛ أي بيانات تشغيل متعددة الشركات تبقى محجوبة حتى إغلاق release gates.
+- [قيد تاريخي ملغى] كان ERP يتحقق من عضوية الشركة وصلاحية العملية في سياق الشركة؛ لا هوية أو مورد أو تفويض أو بيانات تشغيل متعددة الشركات بعد DEC-019.
 - AI Core لا يحتفظ بهوية أعمال أو user database مشتركة؛ يتحقق من هوية المستهلك ويطلب من مالك المورد صلاحية العملية.
 - لا قراءة مباشرة لقواعد المنتجات، ولا impersonation غير مسجل، ولا SSO شامل ضمن S5-03.
 
@@ -184,16 +184,16 @@ JWT Claims Payload:
 
 هذه أمثلة flow مرشحة لتوجيه التنفيذ والاختبارات؛ لا تنشئ صلاحيات فعلية ولا تعني أن المستهلكين الحاليين يستطيعون استخدام المسارات.
 
-### 12.1 عقد التعلم LUM-LEARN-001 — ملغى بموجب DEC-018 (مرجع تاريخي فقط)
+### 12.1 عقد التعلم LUM-LEARN-001 — ملغى بموجب DEC-018 (مرجع تاريخي فقط؛ لا flow أو scope قابل للتنفيذ)
 
-المسارات الحالية: `/curriculum/subjects`, `/curriculum/path`, `/curriculum/topics/{topic_id}`, `/curriculum/topics/{topic_id}/mastery`, `/curriculum/topics/{topic_id}/lessons`.
+المسارات التالية هي عينات تاريخية فُحصت في Lumen؛ لا تمثل مسارات حالية في المنظومة ولا تمنح مستهلكاً صلاحية استخدامها.
 
-- `/curriculum/subjects` وبعض محتوى الموضوعات لا يطلب هوية المستخدم في التنفيذ الحالي؛ يمكن أن يبقى محتوى منهجياً عاماً حسب سياسة النشر في Lumen.
-- `/curriculum/path`, `/mastery` و`/lessons` تعتمد `get_current_user` وتعيد معلومات تقدم الطالب أو إتمام الدروس الخاصة بالمستخدم المصادق عليه.
-- لا يرسل AI Core `user_id` رقمياً من AI Chat App على أنه هوية Lumen. يحدد Lumen آلية mapping بين `issuer + subject` والطالب المحلي، أو يطلب تفويضاً من Lumen نفسه.
-- **Flow مقترح:** خدمة تعليمية مسجلة في Lumen → طلب delegated token محدود إلى audience Lumen → تحقق Lumen من issuer/audience/scope/expiry → يحدد الطالب المرتبط بالـsubject من قاعدة Lumen → يعيد فقط الحقول المسموحة لمسار/موضوع محدد.
-- scopes candidate: `learning.catalog.read`, `learning.path.read.self`, `learning.mastery.read.self`, `learning.lessons.read`. هذه أسماء تصميمية وليست صلاحيات معرفة في كود Lumen حالياً.
-- هذا التصميم لم يعد قابلاً للتنفيذ؛ لا يوجد تفويض أو تكامل أو موافقة مستقبلية للمشروع الملغى.
+- [لقطة تاريخية] كان `/curriculum/subjects` وبعض محتوى الموضوعات لا يطلب هوية المستخدم؛ لا توجد سياسة نشر أو قراءة حالية لـLumen بعد إلغاء المشروع.
+- [لقطة تاريخية] كانت `/curriculum/path` و`/mastery` و`/lessons` تعتمد `get_current_user`؛ لا تنشأ عنها صلاحية أو تكامل.
+- لا يرسل AI Core `user_id` إلى Lumen؛ هذا القيد التاريخي محفوظ للتدقيق فقط، ولا توجد آلية mapping أو طلب تفويض قيد التطوير.
+- أُلغي أي Flow تعليمي مقترح بموجب DEC-018؛ لا delegated token أو audience أو subject mapping أو إعادة حقول إلى Lumen.
+- أسماء scopes التعليمية القديمة محفوظة تاريخياً فقط؛ لا صلاحيات أو scopes candidate قيد الاعتماد أو التنفيذ.
+- لا يوجد تفويض أو تكامل أو موافقة مستقبلية للمشروع التعليمي الملغى.
 
 ### 12.2 AI Chat App — AIC-DEV-CHAT-001
 
@@ -205,15 +205,15 @@ JWT Claims Payload:
 - scopes candidate: `chat.invoke`, `agent.job.create`, `workspace.resource.read.limited`. لا تعطِ `tools.execute.*` أو MCP server access عام أو صلاحيات إدارة المستخدم.
 - إذا لم يتوفر delegated subject موثوق أو لم تثبت ملكية المحادثة/Workspace/Project، يفشل الطلب مغلقاً. لا يُنشأ conversation تحت مالك الخدمة إلا لسيناريو machine-owned صريح ومراجع.
 
-### 12.3 ERP Global Pro — ERP-COMPANY-CONTEXT-001 (Cancelled — DEC-019; historical only)
+### 12.3 ERP Global Pro — ERP-COMPANY-CONTEXT-001 (Cancelled — DEC-019; historical only; no flow)
 
-المسارات الحالية: `/api/auth/login`, `/api/auth/companies`, `/api/auth/switch-company`, ثم business APIs تحت `/api/...`.
+المسارات التالية عينات تاريخية من ERP؛ لا تمثل واجهات حالية في المنظومة ولا تمنح أي مستهلك صلاحية استخدامها.
 
 - JWT الحالي هو JWT مستخدم تفاعلي يحمل `sub` و`cid` و`mid` عند اختيار الشركة؛ لا يثبت هوية خدمة خارجية ولا يملك audience خاصاً بمستهلك.
 - **ممنوع:** تمرير bearer JWT الخاص بمستخدم ERP إلى AI Core أو اعتبار `company_id` في body/header إثبات عضوية.
-- **Flow المقترح بعد إغلاق release gate فقط:** service principal يحصل على delegated request موجه إلى ERP API → ERP يثبت service audience/scope → ERP يربط subject بالـuser mapping المعتمد → ERP يتحقق من عضوية الشركة والصلاحية الحالية على سجلاته → كل query تتم داخل company context موثوق وتحت العزل المعتمد.
-- scopes candidate: `erp.customer.read.limited`, `erp.inventory.read.limited`, `erp.report.read.limited`; لا scopes مالية/كتابية عامة ضمن pilot.
-- **Release gate مغلق حالياً:** SQLite v8 هي DB النشطة و`TENANT_DATA_SCOPING_ENABLED=False`؛ app factory يمنع العمليات التشغيلية عند وجود أكثر من شركة. لذلك لا ينفذ AI Core أي read/write تشغيلي على ERP حتى إثبات Stage25C وtenant isolation وPostgreSQL/RLS والنسخ/الاستعادة والrollback.
+- أُلغي أي Flow ERP مقترح بموجب DEC-019؛ لا service principal أو delegated request أو user mapping أو company context أو تكامل.
+- أسماء scopes المالية/المخزون/التقارير القديمة محفوظة تاريخياً فقط؛ لا scopes candidate أو pilot.
+- أُلغي ERP نهائياً؛ لا release gate أو SQLite/Stage25C/tenant isolation/restore/rollback عمل قائم أو مطلوب.
 
 ### 12.4 قواعد claims والـcontext المشتركة
 
