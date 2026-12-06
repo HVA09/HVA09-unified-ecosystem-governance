@@ -152,7 +152,7 @@
 - تفعيل multi-company في ERP أو تجاوز `TENANT_DATA_SCOPING_ENABLED=False` (قيد تاريخي؛ المشروع ملغى بموجب DEC-019).
 - إعلان أن أي تكامل مرشح في الجدول أعلاه منفذ أو جاهز للإنتاج.
 
-**النتيجة:** كتالوج S5-02 يحدد الحد الأدنى الذي يجب أن يحتويه كل عقد API ومراحل اعتماده. تبقى المهمة قيد التصميم حتى جرد واجهات المنتجات الفعلية وربطها باختبارات توافق وأمن.
+**النتيجة التاريخية:** كان كتالوج S5-02 يحدد الحد الأدنى لعقود API؛ أُلغيت حزمة S5 العابرة للمنتجات بموجب DEC-018/DEC-019. لا توجد مهمة تصميم أو جرد أو اعتماد عقد نشطة في هذا الكتالوج.
 
 
 ## 12. جرد واجهات المنتجات من المصدر — 2026-11-17
@@ -201,7 +201,7 @@
 6. أي إشارة إلى content/grade/student data في الأقسام التالية تاريخية فقط؛ لا يوجد تفويض أو تكامل تعليمي نشط؛ لا يسجل prompt أو grade أو محتوى ملف في logs مشتركة.
 7. لا endpoint candidate يعد جاهزاً حتى يوجد OpenAPI/JSON Schema، owner، version، consumer/provider tests، negative authorization tests، idempotency/failure model وrollback.
 
-**تقدم S5-02:** تم جرد مجموعات الواجهات الفعلية وحدود auth/tenant/role في المنتجات الثلاثة على مستوى المصدر. تبقى مطابقة signatures وschemas لجميع endpoints، تصنيف البيانات، decision on identity mapping، وبناء consumer/provider contract tests؛ لذلك المهمة لا تزال In Progress.
+**سجل تاريخي لـS5-02:** جُردت مجموعات واجهات وحدود auth/tenant/role في المنتجات وقت إعداد اللقطة. أُلغيت حزمة S5 بموجب DEC-018/DEC-019؛ لا توجد مطابقة schemas أو اختبارات consumer/provider أو تكاملات لاحقة مطلوبة.
 
 
 ### 12.5 أمثلة endpoints فعلية تم التحقق منها من route decorators
@@ -230,13 +230,13 @@
 - Lumen وAI Chat App يسجلان FastAPI routers مباشرة من `main.py` دون prefix شامل إضافي في موضع التسجيل الذي تمت مراجعته؛ لذلك أمثلة المسارات أعلاه هي المسارات المحلية للمنتج، وليست paths موحدة تبدأ بـ`/api/v1`.
 - ERP يسجل Flask Blueprints تحت `/api` أو `/api/{resource}`، لذلك تختلف بنية المسار بوضوح عن المنتجين الآخرين.
 - أنواع الواجهات غير متجانسة: FastAPI/Pydantic في Lumen وAI Chat App، وFlask/JSON في ERP. لا تُنشأ client SDK مشتركة أو افتراضات response envelopes قبل اعتماد schemas وعقود توافق صريحة.
-- مسارات Lumen وERP وAI Chat المذكورة هنا عينة مثبتة من ملفات route محددة؛ لم يكتمل بعد استخراج جميع endpoints أو schemas ولا اختبارات كل consumer/provider. تبقى `S5-02 / ECO-001` In Progress.
+- مسارات Lumen وERP وAI Chat المذكورة هنا عينات تاريخية من ملفات route محددة؛ لم يكتمل استخراج جميع endpoints أو schemas وقتها. أُلغيت S5-02؛ لا تبقى مهمة جرد أو اختبارات consumer/provider أو تكامل لـLumen أو ERP.
 
 ### 12.7 متطلبات الانتقال من route موجود إلى عقد مقبول
 
 لكل واجهة مرشحة في الجدول أعلاه يجب إضافة ملف OpenAPI/JSON Schema في مستودع المالك يتضمن: request/response models، status codes، auth audience/scopes، resource ownership، data classification، rate/payload limits، idempotency/retry semantics، trace metadata، retention، consumer/provider tests، وسيناريوهات deny/IDOR/revocation. لا يُنسخ تعريف endpoint إلى المستودع المركزي بوصفه مصدراً تنفيذياً، ولا يفتح الاتصال قبل موافقة مالك المنتج.
 
-**تحديث الحكم:** اكتمل جرد مجموعات الواجهات وأضيفت عينات method/path موثقة من المصدر. لا يوجد حتى الآن عقد service-to-service معتمد أو consumer/provider tests أو service principal مشترك. تظل S5-02 In Progress.
+**تحديث تاريخي:** اكتمل جرد مجموعات واجهات وأضيفت عينات method/path في تلك اللقطة؛ لم يوجد حينها عقد service-to-service أو اختبارات consumer/provider أو service principal. أُلغيت S5-02 بموجب DEC-018/DEC-019 ولا متابعة لها.
 
 
 ## 13. خريطة المسارات الفعلية الموثقة — 2026-11-17
@@ -303,7 +303,7 @@
 
 <badge color="success">Source map recorded</badge>
 
-تم تحديد مجموعات الـrouters ومسارات الخدمة الممثلة ورؤوس main وملاك الهوية والبيانات. بقيت الخطوات التالية قبل اعتبار S5-02 Done:
+تم تاريخياً تحديد مجموعات الـrouters ومسارات الخدمة ورؤوس main وملاك الهوية والبيانات. أُلغيت S5-02؛ لا توجد خطوات تالية أو معيار إكمال لهذه الحزمة.
 1. استخراج OpenAPI/route schemas لكل endpoint مع request/response models والحقول nullable وحدود payload.
 2. مراجعة كل controller/service/query في ERP قبل اعتماد أي custom business route خارجياً.
 3. تحديد service principals منفصلة وissuer/audience/scopes/expiry/revocation لكل consumer.
@@ -388,7 +388,7 @@
 - [api_versioning.py](https://github.com/HVA09/ai-chat-app/blob/6645b0502daa6922040ee4c6bb5c281ed59ef366/ai-backend/app/services/api_versioning.py)
 - [DEVELOPER_API.md](https://github.com/HVA09/ai-chat-app/blob/6645b0502daa6922040ee4c6bb5c281ed59ef366/ai-backend/docs/DEVELOPER_API.md)
 
-**حالة S5-02:** تمت إضافة أول بطاقة عقد مفصلة لمجموعة عامة ثابتة. يبقى جرد schema لكل واجهات Lumen وERP وواجهات AI Chat الأخرى، وعقد service identity منفصل، واختبارات provider/consumer وstaging قبل اعتماد التكامل بين المنتجات.
+**حالة S5-02 التاريخية:** أضيفت بطاقة عقد لعينة عامة ثابتة في اللقطة القديمة. أُلغيت الحزمة العابرة للمنتجات بموجب DEC-018/DEC-019؛ لا جرد schema أو service identity أو اختبارات أو staging أو اعتماد تكامل لاحق.
 ## 15. بطاقة Learning API candidate — Lumen — 2026-11-17
 
 **مرجع المصدر:** Lumen main `fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8`؛ `backend/app/routers/curriculum.py` و`backend/app/schemas/curriculum.py` و`backend/app/dependencies.py`.
