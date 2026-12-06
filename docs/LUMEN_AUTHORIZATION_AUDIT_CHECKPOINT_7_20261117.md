@@ -19,7 +19,7 @@ Read-only source review of Lumen `main` at `fe3a87591a6a6c5f909b0dba162cdd8b4ba4
 - `restore.sh` restores PostgreSQL only. The integration drill validates a database table only and does not exercise uploaded files.
 - Therefore a successful database restore can restore `FileAttachment` metadata while the corresponding physical files remain absent if the uploads volume is lost. This is a recovery gap, not an authorization bypass.
 
-**Required before production recovery is considered complete:** define a consistent backup for the uploads volume (or object storage), encrypt it at rest/offsite, preserve file ownership/permissions, and create a coordinated restore drill that verifies metadata-to-file integrity, including missing/orphan files. Define ordering/consistency around concurrent uploads and deletions. Do not assume database-only backups are full application backups.
+**Historical finding only — cancelled by DEC-018:** the uploads-volume backup gap and restore observations are retained for audit. No backup design, encryption-policy decision, restore drill, remediation, or production recovery work will be pursued for the cancelled project.
 
 ### LUM-012 — Restore path accepts symlinks within the backup directory
 **Priority: P2 — local operational hardening**
@@ -69,4 +69,4 @@ Read-only source review of Lumen `main` at `fe3a87591a6a6c5f909b0dba162cdd8b4ba4
 - `backend/app/routers/files.py`, `backend/app/routers/lti.py`, `backend/app/services/lti_service.py`, `backend/app/tasks.py`
 - `frontend/src/lib/filesApi.js`, `frontend/src/components/LTICallbackPage.jsx`
 
-**Conclusion:** no new confirmed cross-user authorization bypass was found in the reviewed surfaces. The most material new issue is incomplete disaster-recovery coverage for the persistent uploads volume. This is a source review checkpoint, not a security certification or a production recovery test.
+**Conclusion (historical only):** no new confirmed cross-user authorization bypass was found in the reviewed surfaces. The incomplete disaster-recovery coverage is a historical finding only. This source-review checkpoint is not a security certification or a production recovery test, and no follow-up is planned after DEC-018.
