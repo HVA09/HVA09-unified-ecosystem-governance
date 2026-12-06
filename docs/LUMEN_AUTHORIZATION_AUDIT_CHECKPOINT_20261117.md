@@ -1,5 +1,5 @@
 > **أرشيف تاريخي — DEC-018 (2026-12-05):** أُلغي المشروع التعليمي نهائياً. هذه الوثيقة محفوظة للتدقيق فقط؛ لا تمثل مشروعاً نشطاً أو مهمة أو تبعية أو تكاملاً أو جهة موافقة مستقبلية. لا يُنفذ أي إجراء وارد فيها ولا يُعدّل مستودع المشروع أو بياناته.
-
+> **أرشيف تاريخي — DEC-018 (2026-12-05):** أُلغي المشروع التعليمي نهائياً. جميع findings وdispositions أدناه تاريخية فقط؛ أُلغيت LUM-010 وS1-02 وأي أعمال مفتوحة أو مؤجلة. لا قرار مالك أو اختبارات أو مراجعة أو تغيير أو متابعة لاحقة. لا يُنفذ أي إجراء وارد هنا ولا يُعدّل مستودع المشروع أو بياناته.
 ---
 
 # Lumen — Authorization and IDOR Audit Checkpoint
@@ -46,12 +46,12 @@ All paths below were read from Lumen main on 17 November 2026:
 4. **This checkpoint does not claim a complete endpoint inventory.** Other routers, background jobs, alternate entry points, and every UI action still require systematic review.
 5. **No production test was performed.** No real account, production database, or deployment was touched.
 
-## 4. Remaining LUM-010 work
+## 4. Remaining LUM-010 work — cancelled / historical only
+All unresolved items below are retained solely as historical audit evidence. LUM-010 and S1-02 were cancelled by DEC-018 on 2026-12-05; no owner decision, implementation, test, CI rerun, remediation, or further review will be pursued.
 
-- Complete a route-by-route inventory for every router and sensitive resource, including alternate IDs, nested resources, exports, reports, and background-worker entry points.
-- Finish cross-role and cross-owner negative tests for all identified read, write, delete, export, and membership operations.
-- Review UI flows and browser E2E behavior for denied access and stale permissions.
-- Obtain an explicit curriculum-content ownership decision before implementing any ownership migration or CRUD behavior change.
-- Re-run required CI on the exact resulting Lumen PR head and record the source SHA and workflow run IDs.
+- The curriculum-content ownership gap remains a historical finding only; no policy A/B/C decision is required after project cancellation.
+- The historical route/UI inventory and IDOR coverage gaps are not follow-up tasks.
+- No ownership migration, CRUD behavior change, or schema change is authorized or planned.
+- Historical CI references do not request a new run on any Lumen PR head.
 
 **Disposition:** Cancelled / Superseded by user decision (DEC-018) on 2026-12-05; no follow-up or remediation is planned. This checkpoint records positive evidence and remaining gaps; it does not close the task.
