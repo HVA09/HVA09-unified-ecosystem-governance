@@ -1,4 +1,4 @@
-> **سجل تاريخي — DEC-019 (2026-12-05):** قسم ERP وPRs/Issues المرتبطة به محفوظ لأغراض التدقيق فقط؛ جميع الأعمال المفتوحة أُلغيت ولا متابعة مستقبلية.
+> **أرشيف تاريخي كامل — DEC-018 وDEC-019 (2026-12-05):** جميع سجلات Lumen وERP وPRs/Issues والمناقشات الخارجية أدناه محفوظة للتدقيق فقط. أُلغيت الأعمال والمتابعات المستقبلية للمشروعين؛ لا تُستخدم الروابط أو الحالات القديمة لإنشاء مهام أو مراجعات أو تعديلات، ولا يُعدّل أي من المستودعين أو بياناتهما.
 
 > **سجل تاريخي — DEC-018 (2026-12-05):** قسم المشروع التعليمي وPRs/Issues المرتبطة به محفوظ لأغراض التدقيق فقط؛ جميع الأعمال المفتوحة أُلغيت ولا متابعة مستقبلية.
 
@@ -11,7 +11,7 @@
 ### PR #6 — حزمة وثائق معمارية مقترحة
 [PR #6](https://github.com/HVA09/lumen-learning-platform/pull/6)
 
-هذا PR مفتوح وفي حالة Draft وغير مدمج، ويحتوي خمس وثائق معمارية وتطويرية. حُفظت نسخته في `archive/source-snapshots/2026-11-16/lumen-learning-platform/pr-6-open-docs/`. تُستخدم الوثائق للمقارنة مع `main`، ولا تُعامل كخطة نافذة قبل مراجعة الفروق.
+كان PR #6 مفتوحاً وDraft وغير مدمج وقت اللقطة، ويحتوي خمس وثائق معمارية وتطويرية. حُفظت نسخته في `archive/source-snapshots/2026-11-16/lumen-learning-platform/pr-6-open-docs/`. هذه بيانات تاريخية للمقارنة فقط؛ أُلغي المشروع ولا تُستخدم الوثائق لخطة أو مراجعة أو تعديل مستقبلي.
 
 ### PR #5 — تأمين إنشاء أول مدير
 
@@ -33,8 +33,8 @@
 
 ### Issues كانت مفتوحة تاريخياً — أُلغيت بموجب DEC-018
 
-- [Issue #150 — resource-scoped AGS](https://github.com/HVA09/lumen-learning-platform/issues/150): لا تنشأ درجة لكل mapping بناءً على platform user link فقط؛ يجب ربط submission بمورد LTI الذي أطلقه الطالب. الفكرة موجودة في فرع #154 غير المدمج؛ issue بلا تعليقات عند الفحص.
-- [Issue #134 — Python Lab isolation](https://github.com/HVA09/lumen-learning-platform/issues/134): concern بشأن تشغيل كود المتعلم في أصل التطبيق. main يحتوي iframe opaque-origin/CSP/worker، لكن حدود الذاكرة وكونه ليس OS sandbox تتطلب توثيق قبول متبقٍ؛ issue بلا تعليقات عند الفحص.
+- [Issue #150 — resource-scoped AGS](https://github.com/HVA09/lumen-learning-platform/issues/150): سجل تاريخي لملاحظة ربط submission بمورد LTI؛ أُلغي Lumen وLUM-002 بموجب DEC-018، ولا متابعة أو تنفيذ أو اختبار لاحق.
+- [Issue #134 — Python Lab isolation](https://github.com/HVA09/lumen-learning-platform/issues/134): سجل تاريخي لملاحظة عزل مختبر Python؛ أُلغي Lumen بموجب DEC-018، ولا استكمال أو إعادة تقييم أو استخراج إلى AI Core.
 
 ### PR #154 — LTI 1.3 / AGS
 [PR #154](https://github.com/HVA09/lumen-learning-platform/pull/154)
