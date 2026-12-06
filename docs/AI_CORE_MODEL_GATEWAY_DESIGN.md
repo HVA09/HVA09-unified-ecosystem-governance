@@ -197,7 +197,7 @@ Approved Provider Endpoint / Isolated Local Runtime
 | `status` | active / preview / deprecated / disabled |
 | `fallback_group` | مجموعة بدائل متوافقة policy/capability وليست fallback عشوائياً |
 
-**عدم افتراض نموذج:** لا نسجل model alias فعلياً أو provider default حتى تنتهي S4-03 من مراجعة الترخيص والعتاد والجودة والخصوصية والbenchmark.
+**عدم افتراض نموذج — شرط تاريخي غير نافذ:** كان التصميم القديم يربط تسجيل model alias أو provider default بإكمال مراجعة S4-03 للترخيص والعتاد والجودة والخصوصية والbenchmark. أُلغيت مرجعية مراحل S4؛ لا يمثل هذا شرطاً حالياً ولا يحيي S4-03. أي تقييم أو تسجيل حالي يجب أن يستند إلى مهمة نشطة محددة في `docs/TASK_REGISTER.md` ومعيار قبول صريح ومعتمد لها، دون افتراض اختيار نموذج أو مزود أو تنفيذ غير مثبت.
 
 ## 6. Service identity والتفويض
 
