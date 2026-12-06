@@ -49,7 +49,7 @@
 | Webhooks/Developer API | `app/routers/webhooks.py`، `services/webhook_service.py`، `routers/api_keys.py`، `sdk/python/`، `sdk/javascript/` | `tests/test_api_keys.py`، SDK tests، webhook tests | مفاتيح API وWebhooks وSDKs موجودة؛ يجب الحفاظ على عقد API الحالي وإصداراته. |
 | Assistant versions/prompts | `models/assistant_version.py`، `models/saved_prompt_version.py`، `routers/assistants.py`، `routers/saved_prompts.py` | `tests/test_assistants.py`، `tests/test_saved_prompts.py` | إدارة المساعدين والموجهات موجودة داخل المنتج؛ لا تضف مخزناً عاماً قبل تحديد النطاق. |
 
-**حد التحقق:** هذا فحص مسارات وشواهد مصدرية على رأس `main`، وليس إعادة تشغيل للاختبارات أو مراجعة لكل ملف. يلزم في S4-01 ربط كل قدرة بتفاصيل API/permission/tests والـPRs المفتوحة وحالة النشر قبل اختيار ما يُستخرج. يجب ألا تُعامل عناوين roadmap بوصفها إثبات تنفيذ منفردة.
+**حد التحقق التاريخي:** هذا فحص مسارات وشواهد مصدرية على رؤوس قديمة، وليس إعادة تشغيل للاختبارات أو مراجعة لكل ملف. لا تُستخدم إحالة S4-01 أو هذه النتائج لإنشاء مهمة جديدة؛ أي عمل حالي يقتصر على CORE-001 المعتمد في سجل المهام ومراجعة مصادر AI Chat App الحالية.
 
 ## 3. قدرات المنتجات الأخرى وحدودها
 
@@ -259,14 +259,14 @@
 
 - `backend/erp/config.py` يثبت `TENANT_DATA_SCOPING_ENABLED=False`.
 - `backend/erp/__init__.py` يضع `g.company` من هوية موثقة، ويمنع المسارات التشغيلية عندما يزيد عدد الشركات عن واحدة والحاجز مغلقاً؛ يرجع 503 برسالة `tenant_isolation_pending`. هذا fail-closed مقصود وليس دليلاً على جاهزية multi-company.
-- `backend/erp/security.py` يضمّن `cid` و`mid` في JWT عند اختيار شركة، ويعيد التحقق من العضوية النشطة والشركة في كل طلب؛ الدور الفعال والصلاحيات يؤخذان من العضوية، لا من الدور العالمي القديم وحده.
+- [لقطة ERP تاريخية ملغاة بموجب DEC-019] كان `backend/erp/security.py` يضمّن `cid` و`mid` في JWT عند اختيار شركة، ويعيد التحقق من العضوية النشطة والشركة في كل طلب؛ لا تمثل هذه المعلومة حالة حية أو تكليفاً.
 - `backend/erp/services/tenancy.py` يوفر `current_company_id()`، ويطابق أي company context صريح مع `g.company` في HTTP requests؛ خارج الطلب يحتاج سياقاً صريحاً أو حالة شركة واحدة فقط.
 - محرك CRUD العام في `backend/erp/crud.py` يفرض `company_id` في list/get/update/delete، يحقنه من الخادم عند create، ويرفض client-supplied company_id ويقيد التحقق من المراجع بالشركة نفسها.
 - تمت مراجعة عينات من custom APIs: `api/reports.py` يمرر الشركة إلى خدمات التقارير، و`api/data.py` يمررها إلى export/import، و`api/file_objects.py` يستخدم file storage منفصلاً لكل شركة ويقيد list/download/delete بالـcompany context. هذه عينات إيجابية وليست تغطية لكل مسارات SQL والخدمات.
 - لا يزال `roles` catalog مشتركاً/عالمياً وفق `ERP_SECURITY_BASELINE.md` و`ERP_MULTI_TENANT_ARCHITECTURE.md`؛ ويجب جعله tenant-aware قبل تعدد الشركات. كما يلزم تدقيق جميع الخدمات والتقارير وjobs وimports/exports وwebhooks والعمليات المالية والقيود المركبة وRLS. وجود generic CRUD scoped لا يثبت أن كل custom SQL scoped.
 - `backend/scripts/runtime_preflight.py` يسجل صراحة أن multi-company production غير معتمد وأن `TENANT_DATA_SCOPING_ENABLED` يجب أن يبقى False.
 - لم يثبت بعد تشغيل Stage25C preflight على نسخة SQLite v8 فعلية مستعادة من المستخدم؛ لا ETL ولا cutover ولا dual-write ولا تغيير PostgreSQL في هذه الجولة.
-- لم يظهر في البحث الموجه لمسارات main AI Model Gateway أو Agent Runtime داخل ERP. لذلك يظل ERP مالك البيانات المالية والتجارية، ويكون أي استدعاء AI من خلال adapter محدود بعد موافقة عقد الخدمة وعزل الشركة، لا عبر وصول مباشر إلى SQLite.
+- [لقطة ERP تاريخية ملغاة بموجب DEC-019] لم يظهر Model Gateway أو Agent Runtime في المسارات التي فُحصت آنذاك؛ لا مالك بيانات أو adapter أو موافقة أو استدعاء AI نشط لـERP بعد الإلغاء.
 
 **مراجع المصدر:**
 - [application factory](https://github.com/HVA09/erp-global-pro/blob/7bb01d23328a68aae67c659fd6c32b6db033637d/backend/erp/__init__.py)
