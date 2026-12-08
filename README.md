@@ -50,7 +50,7 @@
 - **خارطة المراحل الخمس وخطة الـ50 مهمة — أرشيف تاريخي غير نافذ:**
   - [خارطة الطريق القديمة — خمس مراحل](docs/UNIFIED_ROADMAP_5_STAGES.md)
   - [خطة التنفيذ القديمة — 50 مهمة](docs/UNIFIED_50_TASK_EXECUTION_PLAN.md)
-  - [الخطة القديمة ذات المسارات الأربعة — مرجع تاريخي](docs/UNIFIED_PLAN_INDEX_AND_BASELINE_4_WORKSTREAMS_2026-11-26.md)
+  - [لقطة النطاق القديم ذي أربعة مسارات — مرجع تاريخي](docs/UNIFIED_SCOPE_4_WORKSTREAMS_2026-11-26.md)
   - [خطة الدفعة القديمة ذات 15 مهمة — مستبدلة](docs/UNIFIED_BATCH_EXECUTION_PLAN.md)
 - **مراجع S4/S5 — تصاميم ومتطلبات تاريخية غير نافذة:**
   - [متطلبات الوكلاء المتخصصين في AI Core — S4-02، أرشيف](docs/AI_CORE_SPECIALIZED_AGENT_REQUIREMENTS.md)
