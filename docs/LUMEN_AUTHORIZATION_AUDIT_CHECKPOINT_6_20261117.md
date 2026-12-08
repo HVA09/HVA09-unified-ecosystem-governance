@@ -1,3 +1,7 @@
+> **أرشيف تاريخي — DEC-018 (2026-12-05):** أُلغي المشروع التعليمي نهائياً. هذه الوثيقة محفوظة للتدقيق فقط؛ لا تمثل مشروعاً نشطاً أو مهمة أو تبعية أو تكاملاً أو جهة موافقة مستقبلية. لا يُنفذ أي إجراء وارد فيها ولا يُعدّل مستودع المشروع أو بياناته.
+
+---
+
 # Lumen Authorization Audit Checkpoint 6 — Authentication, Sessions, CSRF and 2FA
 
 **Date:** 2026-11-17  
@@ -64,7 +68,7 @@ The reviewed authentication implementation uses server-side browser sessions, se
 - No real browser, production cookie, email provider, authenticator device, or deployed origin was tested.
 - No secrets, runtime configuration, application code, database, migration, or deployment were changed.
 - The separate file-cleanup-before-DB-commit reliability observation remains in Checkpoint 5.
-- LUM-010 / S1-02 remains In Progress; content ownership and global leaderboard privacy decisions remain open.
+- LUM-010 / S1-02 was Cancelled by DEC-018 on 2026-12-05; content-ownership and leaderboard-privacy findings are historical only.
 
 ## Source paths reviewed
 

@@ -1,3 +1,7 @@
+> **أرشيف تاريخي — DEC-018 (2026-12-05):** أُلغي المشروع التعليمي نهائياً. هذه الوثيقة محفوظة للتدقيق فقط؛ لا تمثل مشروعاً نشطاً أو مهمة أو تبعية أو تكاملاً أو جهة موافقة مستقبلية. لا يُنفذ أي إجراء وارد فيها ولا يُعدّل مستودع المشروع أو بياناته.
+
+---
+
 # Lumen — Authorization Audit Checkpoint 2
 
 - **Date:** 17 November 2026
@@ -53,5 +57,5 @@
 - No confirmed IDOR was established in these inspected routes.
 - Several explicit two-user negative tests remain absent; absence of a test is a coverage gap, not proof of an exploit.
 - The global leaderboard's visibility is a product privacy decision, not automatically a vulnerability.
-- Keep LUM-010 / S1-02 **In Progress**. Curriculum content ownership remains unresolved in `LUMEN_CONTENT_OWNERSHIP_DECISION_BRIEF.md`; the earlier route-by-route inventory and UI review also remain open.
+- Cancelled by DEC-018 on 2026-12-05. The unresolved content-ownership decision and route inventory remain historical findings only; no follow-up or product change is authorized.
 - No live production testing, deployment, migration, or data mutation was performed.

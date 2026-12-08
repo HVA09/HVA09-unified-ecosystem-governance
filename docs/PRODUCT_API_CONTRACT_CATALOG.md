@@ -1,22 +1,28 @@
+> **تحديث حاكم — DEC-018 وDEC-019 (2026-12-05):** أُلغي Lumen وERP نهائياً. أي ظهور لهما في هذه الوثيقة تاريخي/أرشيفي فقط؛ لا مشروع نشط أو مسار أو تبعية أو عقد أو هوية أو جهة موافقة أو متابعة مستقبلية. لا تُنفذ أي توصية قديمة تخصهما ولا يُعدّل مستودعاهما أو بياناتهما.
+
+---
+
+---
+
 # كتالوج عقود API بين المنتجات
 
-- **المعرف:** S5-02 ضمن خطة الخمسين مهمة.
-- **الحالة:** مسودة كتالوج وتصميم عقود؛ لا يصف endpoints منفذة ما لم يذكر لها دليل مستقل.
+- **المعرف التاريخي:** S5-02 ضمن خطة الخمسين الملغاة؛ لا يمثل تكليفاً أو عقداً نشطاً.
+- **الحالة:** أرشيف تصميم تاريخي غير نافذ؛ لا ينشئ عقد API أو endpoint أو تكاملاً قابلاً للتنفيذ. المرجع الحالي للنطاق هو `UNIFIED_SCOPE_3_WORKSTREAMS_2026-12-05.md`.
 - **المراجع:** `docs/PRODUCT_OWNERSHIP_AND_INTERFACE_CATALOG.md` و`docs/UNIFIED_ENGINEERING_STANDARDS.md`.
 - **القاعدة:** مالك البيانات يظل مالك API ومصدر الحقيقة؛ لا وصول مباشر إلى قاعدة بيانات منتج آخر.
 - **تاريخ اللقطة:** جرد المسارات في الأقسام 12–13 مبني على رؤوس تدقيق 17 نوفمبر 2026 (Lumen `fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8`، ERP `7bb01d23328a68aae67c659fd6c32b6db033637d`، AI Chat App `6645b0502daa6922040ee4c6bb5c281ed59ef366`). عند نقطة تحقق 18 نوفمبر أصبحت رؤوس main هي Lumen `5774c8575bf62a3894a0eb957b77745181ff71e1`، ERP `577c105d81bd7b7c926965c0ed7c94379c1cb695`، AI Chat App `26976f74b73b3f3f4ab3dd7001e945ff85d85b78`. لم يُعد فحص جميع المسارات على هذه الرؤوس اللاحقة؛ لذلك تُقرأ مراجع الأقسام 12–13 كأدلة تاريخية لا كجرد حي محدث.
 
 ## 1. الهدف والنطاق
 
-توحيد طريقة توثيق العقود وتطورها بين Lumen وAI Chat App وERP وAI Core عند إنشائه، مع بقاء التطبيقات مستقلة في النشر والبيانات والهوية. لا تفرض هذه الوثيقة API Gateway مركزياً، ولا SSO شاملاً، ولا مشاركة جلسات أو مفاتيح سرية.
+كان الغرض التاريخي توحيد طريقة توثيق العقود بين AI Chat App وERP وAI Core؛ أُلغي ERP بموجب DEC-019، ولا تنشئ هذه الوثيقة عقداً أو مستهلكاً أو تكاملاً نشطاً له.
 
 ## 2. سجل العقود المرشحة
 
 | العقد | المنتج المالك | المستهلك المحتمل | البيانات المسموح بها مبدئياً | حالة العقد |
 |---|---|---|---|---|
-| Learning / LMS API | Lumen | تطبيق تعليمي أو موصل LMS مصرح | بيانات تعليمية لازمة للمهمة وبحسب تفويض Lumen | Candidate — يلزم جرد endpoints |
+| Learning / LMS API | المشروع التعليمي الملغى | لا مستهلك أو موصل نشط | لا بيانات أو تفويض أو عقد صالح بعد DEC-018 | Cancelled — Historical only |
 | AI Conversation / Agent API | AI Chat App | AI Core adapter أو تطبيق مصرح | سياق محادثة/وكيل وفق صلاحية المنتج؛ لا تصدير افتراضي | Candidate — المنتج يحتفظ بملكية الجلسات |
-| ERP Company / Business API | ERP | موصل أو واجهة مصرح بها | بيانات شركة بعد تحقق عضوية موثوق وعزل tenant | Candidate — محجوب حتى اجتياز preflight والعزل |
+| ERP Company / Business API — Cancelled DEC-019 | أرشيف عقد ERP فقط | لا مستهلك أو موصل نشط | لا بيانات أو تفويض أو عقد صالح بعد الإلغاء | Cancelled — Historical only |
 | Model / Agent API | AI Core بعد إنشائه | AI Chat App وربما منتجات أخرى | طلب ومخرجات محددة النطاق؛ لا مصدر بيانات أعمال | Proposed — لا يوجد مستودع أو endpoint معتمد |
 | Tool / Workspace Adapter | المنتج المالك للأداة | AI Core أو وكيل منتج | أفعال محددة وفق scopes وموافقة | Candidate — يتطلب مراجعة tool registry |
 | Events / Webhooks | كل منتج مصدر | مستهلك مصرح ومشترك | أصغر payload ممكن ومعرفات مرجعية | Candidate — لا production subscriptions |
@@ -65,7 +71,7 @@
 - يحدد scope الفعل والموارد والنطاق، ولا يكفي امتلاك token صالح.
 - يتحقق المنتج المالك من user membership أو workspace/company ownership على الخادم.
 - لا يقبل `user_id` أو `workspace_id` أو `company_id` الوارد من العميل كدليل تفويض.
-- تبقى جلسات Lumen وAI Chat App وERP مستقلة. لا SSO شامل ضمن هذه المهمة.
+- لا جلسات أو هوية أو مستهلكات نشطة لـLumen أو ERP؛ أي وصف سابق لجلساتهما أو عقودهما تاريخي فقط. لا SSO أو تكامل جديد بموجب هذه الوثيقة.
 - لا يمرر AI Core بيانات شركة أو طالب أو محادثة إلى نموذج/أداة إلا عبر إذن محدد ومنتج مالك موثوق.
 
 مرجع تصنيف البيانات وتدفقها والاحتفاظ والحذف: `DATA_CLASSIFICATION_AND_RETENTION_DESIGN.md`؛ التصنيفات المقترحة غير مطبقة بعد ويجب اعتمادها من مالكي المنتجات.
@@ -141,19 +147,19 @@
 
 - بناء API Gateway موحد أو خدمة هوية مركزية.
 - تغيير endpoints القائمة أو جداول قواعد البيانات.
-- نقل بيانات Lumen أو AI Chat App أو ERP إلى مستودع الحوكمة.
+- نقل بيانات المنتجات إلى مستودع الحوكمة (قاعدة منع تاريخية؛ لا تنشئ تكاملاً لـLumen أو ERP).
 - تشغيل SSO أو مشاركة session secrets.
-- تفعيل multi-company في ERP أو تجاوز `TENANT_DATA_SCOPING_ENABLED=False`.
+- تفعيل multi-company في ERP أو تجاوز `TENANT_DATA_SCOPING_ENABLED=False` (قيد تاريخي؛ المشروع ملغى بموجب DEC-019).
 - إعلان أن أي تكامل مرشح في الجدول أعلاه منفذ أو جاهز للإنتاج.
 
-**النتيجة:** كتالوج S5-02 يحدد الحد الأدنى الذي يجب أن يحتويه كل عقد API ومراحل اعتماده. تبقى المهمة قيد التصميم حتى جرد واجهات المنتجات الفعلية وربطها باختبارات توافق وأمن.
+**النتيجة التاريخية:** كان كتالوج S5-02 يحدد الحد الأدنى لعقود API؛ أُلغيت حزمة S5 العابرة للمنتجات بموجب DEC-018/DEC-019. لا توجد مهمة تصميم أو جرد أو اعتماد عقد نشطة في هذا الكتالوج.
 
 
 ## 12. جرد واجهات المنتجات من المصدر — 2026-11-17
 
 الحالة التالية دليل على وجود مسارات داخلية في المنتجات، وليست بعد عقود service-to-service معتمدة. لم تُجر أي اتصالات بين الخدمات ولم تُنقل بيانات.
 
-### 12.1 Lumen — audit snapshot main `fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8` (17 نوفمبر 2026)
+### 12.1 Lumen — audit snapshot main (Historical only; cancelled by DEC-018) `fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8` (17 نوفمبر 2026)
 
 | مجموعة الواجهة | دليل المصدر | مالك البيانات | الحالة |
 |---|---|---|---|
@@ -168,7 +174,7 @@
 
 **PR #154 gate:** Draft/Open/Unmerged، HEAD `6c93b49c976245b778800ed63046a2aef321fbb9`. المقارنة التاريخية في لقطة 17 نوفمبر كانت 46 ahead / 7 behind Lumen main `fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8`. عند نقطة تحقق 18 نوفمبر، سجل المهام الحي يقارن الفرع مع Lumen main `5774c8575bf62a3894a0eb957b77745181ff71e1` ويظهر 46 ahead / 8 behind؛ استخدم المقارنة الأحدث عند تخطيط المزامنة. CI run 43779761820 نجح على الرأس القديم، لكنه لا يثبت قبول Moodle/Canvas Sandbox أو الخصوصية والساعة؛ لا يعتمد AGS candidate كعقد production حتى إغلاق تلك البوابات.
 
-### 12.2 ERP Global Pro — audit snapshot main `7bb01d23328a68aae67c659fd6c32b6db033637d` (17 نوفمبر 2026)
+### 12.2 ERP Global Pro — audit snapshot main (Historical only; cancelled by DEC-019) `7bb01d23328a68aae67c659fd6c32b6db033637d` (17 نوفمبر 2026)
 
 | مجموعة الواجهة | دليل المصدر | مالك البيانات | الحالة |
 |---|---|---|---|
@@ -187,15 +193,15 @@
 
 ### 12.4 قواعد تحويل واجهة منتج إلى عقد service-to-service
 
-1. لا تستخدم جلسة متصفح Lumen أو AI Chat App كـservice credential، ولا ترسل ERP bearer JWT إلى منتج آخر.
+1. لا تستخدم جلسة متصفح AI Chat App كـservice credential، ولا ترسل ERP bearer JWT إلى منتج آخر.
 2. يجب إصدار service principal مستقل لكل consumer مع issuer/audience/scopes/expiry/revocation، وربطه بهوية المستخدم/الغرض عند الحاجة دون نسخ session token.
 3. لا تعتبر user_id أو student_id أو class_id أو company_id أو workspace_id قابلاً للنقل بين قواعد المنتجات؛ استخدم mapping موثقاً بمعرفات namespace أو issuer + subject.
 4. لكل طلب يتحقق المالك من resource ownership والعضوية الحالية؛ service token يثبت هوية المستهلك ولا يثبت تلقائياً حق الوصول إلى بيانات مستخدم أو طالب أو شركة.
 5. ERP API لا يتيح cross-company business operations في الوضع الحالي. أي AI action على سجلات ERP يجب أن يفشل مغلقاً إلى حين إتمام release gate، حتى لو نجح توثيق المستخدم.
-6. أي Lumen content/grade/student data يجب أن يبقى تحت تفويض Lumen؛ لا يسجل prompt أو grade أو محتوى ملف في logs مشتركة.
+6. أي إشارة إلى content/grade/student data في الأقسام التالية تاريخية فقط؛ لا يوجد تفويض أو تكامل تعليمي نشط؛ لا يسجل prompt أو grade أو محتوى ملف في logs مشتركة.
 7. لا endpoint candidate يعد جاهزاً حتى يوجد OpenAPI/JSON Schema، owner، version، consumer/provider tests، negative authorization tests، idempotency/failure model وrollback.
 
-**تقدم S5-02:** تم جرد مجموعات الواجهات الفعلية وحدود auth/tenant/role في المنتجات الثلاثة على مستوى المصدر. تبقى مطابقة signatures وschemas لجميع endpoints، تصنيف البيانات، decision on identity mapping، وبناء consumer/provider contract tests؛ لذلك المهمة لا تزال In Progress.
+**سجل تاريخي لـS5-02:** جُردت مجموعات واجهات وحدود auth/tenant/role في المنتجات وقت إعداد اللقطة. أُلغيت حزمة S5 بموجب DEC-018/DEC-019؛ لا توجد مطابقة schemas أو اختبارات consumer/provider أو تكاملات لاحقة مطلوبة.
 
 
 ### 12.5 أمثلة endpoints فعلية تم التحقق منها من route decorators
@@ -224,13 +230,13 @@
 - Lumen وAI Chat App يسجلان FastAPI routers مباشرة من `main.py` دون prefix شامل إضافي في موضع التسجيل الذي تمت مراجعته؛ لذلك أمثلة المسارات أعلاه هي المسارات المحلية للمنتج، وليست paths موحدة تبدأ بـ`/api/v1`.
 - ERP يسجل Flask Blueprints تحت `/api` أو `/api/{resource}`، لذلك تختلف بنية المسار بوضوح عن المنتجين الآخرين.
 - أنواع الواجهات غير متجانسة: FastAPI/Pydantic في Lumen وAI Chat App، وFlask/JSON في ERP. لا تُنشأ client SDK مشتركة أو افتراضات response envelopes قبل اعتماد schemas وعقود توافق صريحة.
-- مسارات Lumen وERP وAI Chat المذكورة هنا عينة مثبتة من ملفات route محددة؛ لم يكتمل بعد استخراج جميع endpoints أو schemas ولا اختبارات كل consumer/provider. تبقى `S5-02 / ECO-001` In Progress.
+- مسارات Lumen وERP وAI Chat المذكورة هنا عينات تاريخية من ملفات route محددة؛ لم يكتمل استخراج جميع endpoints أو schemas وقتها. أُلغيت S5-02؛ لا تبقى مهمة جرد أو اختبارات consumer/provider أو تكامل لـLumen أو ERP.
 
 ### 12.7 متطلبات الانتقال من route موجود إلى عقد مقبول
 
 لكل واجهة مرشحة في الجدول أعلاه يجب إضافة ملف OpenAPI/JSON Schema في مستودع المالك يتضمن: request/response models، status codes، auth audience/scopes، resource ownership، data classification، rate/payload limits، idempotency/retry semantics، trace metadata، retention، consumer/provider tests، وسيناريوهات deny/IDOR/revocation. لا يُنسخ تعريف endpoint إلى المستودع المركزي بوصفه مصدراً تنفيذياً، ولا يفتح الاتصال قبل موافقة مالك المنتج.
 
-**تحديث الحكم:** اكتمل جرد مجموعات الواجهات وأضيفت عينات method/path موثقة من المصدر. لا يوجد حتى الآن عقد service-to-service معتمد أو consumer/provider tests أو service principal مشترك. تظل S5-02 In Progress.
+**تحديث تاريخي:** اكتمل جرد مجموعات واجهات وأضيفت عينات method/path في تلك اللقطة؛ لم يوجد حينها عقد service-to-service أو اختبارات consumer/provider أو service principal. أُلغيت S5-02 بموجب DEC-018/DEC-019 ولا متابعة لها.
 
 
 ## 13. خريطة المسارات الفعلية الموثقة — 2026-11-17
@@ -273,7 +279,7 @@
 - SDKs الرسمية Python وJavaScript تستعمل `POST /v1/chat`، لكنها لا تثبت وجود contract بين المنتجات الثلاثة تلقائياً؛ يلزم service identity وconsumer scope خاص.
 - لا يُفوض MCP application-global إلا لمسار admin الحالي، ولا تُعتبر allowlist العامة بديلاً عن resource ACL.
 
-### 13.3 ERP Global Pro — Flask
+### 13.3 ERP Global Pro — Flask (Historical only; cancelled by DEC-019)
 
 **المصدر:** main `7bb01d23328a68aae67c659fd6c32b6db033637d`.
 
@@ -297,7 +303,7 @@
 
 <badge color="success">Source map recorded</badge>
 
-تم تحديد مجموعات الـrouters ومسارات الخدمة الممثلة ورؤوس main وملاك الهوية والبيانات. بقيت الخطوات التالية قبل اعتبار S5-02 Done:
+تم تاريخياً تحديد مجموعات الـrouters ومسارات الخدمة ورؤوس main وملاك الهوية والبيانات. أُلغيت S5-02؛ لا توجد خطوات تالية أو معيار إكمال لهذه الحزمة.
 1. استخراج OpenAPI/route schemas لكل endpoint مع request/response models والحقول nullable وحدود payload.
 2. مراجعة كل controller/service/query في ERP قبل اعتماد أي custom business route خارجياً.
 3. تحديد service principals منفصلة وissuer/audience/scopes/expiry/revocation لكل consumer.
@@ -382,7 +388,7 @@
 - [api_versioning.py](https://github.com/HVA09/ai-chat-app/blob/6645b0502daa6922040ee4c6bb5c281ed59ef366/ai-backend/app/services/api_versioning.py)
 - [DEVELOPER_API.md](https://github.com/HVA09/ai-chat-app/blob/6645b0502daa6922040ee4c6bb5c281ed59ef366/ai-backend/docs/DEVELOPER_API.md)
 
-**حالة S5-02:** تمت إضافة أول بطاقة عقد مفصلة لمجموعة عامة ثابتة. يبقى جرد schema لكل واجهات Lumen وERP وواجهات AI Chat الأخرى، وعقد service identity منفصل، واختبارات provider/consumer وstaging قبل اعتماد التكامل بين المنتجات.
+**حالة S5-02 التاريخية:** أضيفت بطاقة عقد لعينة عامة ثابتة في اللقطة القديمة. أُلغيت الحزمة العابرة للمنتجات بموجب DEC-018/DEC-019؛ لا جرد schema أو service identity أو اختبارات أو staging أو اعتماد تكامل لاحق.
 ## 15. بطاقة Learning API candidate — Lumen — 2026-11-17
 
 **مرجع المصدر:** Lumen main `fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8`؛ `backend/app/routers/curriculum.py` و`backend/app/schemas/curriculum.py` و`backend/app/dependencies.py`.
@@ -443,14 +449,14 @@ These routes establish that Lumen already owns the learning-path and progress se
 - [dependencies.py](https://github.com/HVA09/lumen-learning-platform/blob/fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8/backend/app/dependencies.py)
 
 **حالة العقد:** route/schema map مثبت للمسارات المذكورة فقط. ليس OpenAPI external contract ولا permission grant ولا integration. تبقى service identity, delegation, student-consent/data-retention, consumer/provider tests وموافقة Lumen prerequisites.
-## 16. بطاقة سياق الشركة وتبديلها — ERP Global Pro — 2026-11-17
+## 16. بطاقة سياق الشركة وتبديلها — ERP Global Pro (Cancelled — DEC-019; historical only)
 
 **مرجع المصدر:** ERP main `7bb01d23328a68aae67c659fd6c32b6db033637d`؛ `backend/erp/api/auth.py` و`backend/erp/security.py` و`backend/erp/services/tenancy.py` و`backend/erp/config.py` و`backend/erp/__init__.py`.
 
 | البند | العقد المثبت على main |
 |---|---|
-| Contract ID | `ERP-COMPANY-CONTEXT-001` (existing interactive auth flow / external integration blocked) |
-| Owner | ERP Global Pro — Authentication / Tenant Context |
+| Contract ID | `ERP-COMPANY-CONTEXT-001 (Cancelled — DEC-019)` (existing interactive auth flow / external integration blocked) |
+| Historical owner | ERP Global Pro — Authentication / Tenant Context؛ لا مالك أو جهة موافقة حالية |
 | Base route group | `/api/auth` |
 | Routes | `GET /api/auth/setup-status`, `POST /api/auth/setup`, `POST /api/auth/login`, `GET /api/auth/me`, `GET /api/auth/companies`, `POST /api/auth/switch-company`, `POST /api/auth/change-password` |
 | Auth | Bearer JWT for authenticated routes; `/setup-status`, first-run `/setup`, and `/login` are public bootstrap/auth routes |

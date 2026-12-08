@@ -1,3 +1,7 @@
+> **أرشيف تاريخي — DEC-018 (2026-12-05):** أُلغي المشروع التعليمي نهائياً. هذه الوثيقة محفوظة للتدقيق فقط؛ لا تمثل مشروعاً نشطاً أو مهمة أو تبعية أو تكاملاً أو جهة موافقة مستقبلية. لا يُنفذ أي إجراء وارد فيها ولا يُعدّل مستودع المشروع أو بياناته.
+
+---
+
 # Lumen Authorization Audit Checkpoint 3 — UI, E2E and Background Tasks
 
 **Date:** 2026-11-17  
@@ -11,7 +15,7 @@ This pass reviewed the authenticated application shell, teacher-facing content U
 
 **No new confirmed IDOR or authorization bypass was identified in this pass.** The main remaining issues are incomplete negative-test coverage and unresolved product policy—not evidence that an exploit has been demonstrated.
 
-LUM-010 / S1-02 remains **In Progress**. This checkpoint does not close the content ownership decision or the wider route inventory.
+LUM-010 / S1-02 was Cancelled by DEC-018 on 2026-12-05; the content-ownership decision and route inventory are historical only.
 
 ## Findings and evidence
 
@@ -31,7 +35,7 @@ Recommended tests: render the real AppHeader for student, teacher and admin role
 - The backend `/content` router requires teacher/admin authentication. However, teacher-level resource ownership is not enforced in update/delete handlers, as already documented in Checkpoint 1 and the Content Ownership Decision Brief.
 - `ContentManager.test.jsx` covers CRUD interactions and analytics rendering, not cross-teacher authorization.
 
-This is the previously identified LUM-010 product ownership decision. Do not alter handlers or schema until the product owner explicitly chooses the shared-vs-owner-scoped policy. Once decided, add two-teacher allow/deny tests before implementation.
+This was the previously identified LUM-010 product ownership decision. The project and decision were cancelled by DEC-018; no handler, schema, or test changes are planned.
 
 ### 3. Leaderboard UI exposes a platform-wide scope by default
 
@@ -83,7 +87,7 @@ No frontend-only hiding is a substitute for server-side class scope checks. Prod
 - No live API probing, penetration test, production data access, or deployment verification occurred.
 - No application code, schema, migration, production account, secret, runtime setting, infrastructure, or deployment was changed.
 - The content ownership policy and global leaderboard privacy policy remain unapproved.
-- Keep LUM-010 / S1-02 In Progress until route/UI inventory, negative tests, and the two product-policy decisions are resolved.
+- LUM-010 / S1-02 is Cancelled by DEC-018; no route/UI inventory, negative tests, or product-policy decision will be pursued.
 
 ## Source paths reviewed
 

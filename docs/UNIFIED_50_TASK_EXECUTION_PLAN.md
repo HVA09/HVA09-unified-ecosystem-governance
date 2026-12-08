@@ -1,186 +1,215 @@
-# خطة التنفيذ المتوازي الموحدة — 50 مهمة عبر المراحل الخمس
+> **أرشيف تاريخي غير قابل للتنفيذ — DEC-018 وDEC-019 (2026-12-05):** خطة الخمس مراحل/50 حزمة مستبدلة بالكامل. أُلغي Lumen وERP؛ كل مهامهما غير المكتملة Cancelled، والمكتمل محفوظ تاريخياً فقط. لا تُستخدم أي تبعية أو مرحلة في هذا الملف كعمل نشط.
+
+> **أرشيف تاريخي غير قابل للتنفيذ — 2026-12-05 (DEC-018):** هذه الخطة ذات الخمس مراحل/50 حزمة مستبدلة بالكامل. أُلغي المشروع التعليمي نهائياً؛ جميع مهام مرحلته غير المكتملة Cancelled، والمكتمل منها محفوظ كدليل تاريخي فقط. لا تُستخدم أي فقرة أو تبعية أو إشارة إلى Lumen أدناه كعمل نشط أو مسار مستقل أو اعتماد أو تكامل أو موافقة مستقبلية. لا تحويل إلى 40 مهمة ولا نقل لأي مهمة إلى المسارات الأخرى.
+
+---
+
+> **ملاحظة تاريخية سابقة — 2026-11-26:** استُبدلت الخطة بعد استبعاد المشروع التعليمي من النطاق الموحد؛ ثم أُلغي المشروع نفسه نهائياً بموجب DEC-018.
+
+---
+
+# خطة التنفيذ المتوازي الموحدة — 50 مهمة (أرشيف تاريخي ملغى)
 
 - **معرّف البرنامج:** `U50-2026-11-16-01`
-- **الإصدار:** 1.4 — 18 نوفمبر 2026 (مطابقة Lumen بعد PR #164 وCI main)
-- **الحالة:** خطة تنسيق للتنفيذ المتوازي المشروط بالتبعيات؛ لا تعني بدء أو اكتمال جميع المهام.
-- **التركيب:** 10 مهام لكل مرحلة × 5 مراحل = **50 حزمة عمل**.
-- **القرار:** DEC-015.
+- **الإصدار التاريخي:** 1.4 — 18 نوفمبر 2026؛ لا يمثل حالة أو خطة حالية.
+- **الحالة:** أرشيف غير قابل للتنفيذ؛ أُلغيت الخطة الخماسية/50 حزمة بموجب DEC-018 وDEC-019.
+- **التركيب التاريخي:** 10 مهام لكل مرحلة × 5 مراحل = 50 حزمة؛ لا مهام أو دفعات قابلة للاستئناف.
+- **القرار التاريخي:** DEC-015، مستبدل بقراري الإلغاء DEC-018 وDEC-019.
 - **المرجع الاستراتيجي:** `docs/UNIFIED_ROADMAP_5_STAGES.md`
 - **سجل الحالة:** `docs/TASK_REGISTER.md`
 
-## 1. معنى التنفيذ المتوازي
+## 1. معنى التنفيذ المتوازي — وصف تاريخي غير نافذ
 
-تُفتح حزم العمل الخمسون للتدقيق والتخطيط وتحديد المسؤوليات والتبعيات ضمن موجة تنسيق واحدة. تبدأ الأعمال المستقلة بالتوازي لتقليل التأخير، لكن ذلك لا يعني دمج 50 تغييراً في `main` أو نشرها دفعة واحدة، ولا تجاوز المدخلات أو بوابات الأمن والقبول.
+كان التصور عند إعداد الخطة أن تُفتح الحزم الخمسون للتدقيق والتخطيط وتحديد المسؤوليات والتبعيات ضمن موجة تنسيق واحدة. وكان يقترح بدء الأعمال المستقلة بالتوازي مع عدم دمج التغييرات أو نشرها دفعة واحدة.
 
-تبدأ أعمال التحليل والتدقيق والتصميم والاختبارات غير المدمرة عبر المراحل الخمس بالتوازي. أما تغييرات الكود والبيانات والنشر فتبدأ بالتوازي فقط عندما تكون مستقلة ولا تتعارض، ولكل منها فرع وPR واختبارات منفصلة. المهمة التابعة تنتظر شرطها المحدد. تبقى المراحل الخمس وبوابات الانتقال كما هي، والمرحلة السادسة مؤجلة.
+وكان التصور التاريخي يصف توازياً للتحليل والتدقيق والتصميم والاختبارات غير المدمرة، وتوازياً مشروطاً لاستقلال تغييرات الكود والبيانات والنشر. أُلغيت الخطة الخماسية/50 حزمة لاحقاً بموجب DEC-018 وDEC-019؛ هذه الفقرات لا تمثل أسلوب تشغيل أو مراحل أو تبعيات أو تعليمات حالية.
 
-## 2. قواعد التشغيل
+## 2. قواعد التشغيل — سجل تاريخي غير نافذ
 
-1. عشر حزم ثابتة لكل مرحلة؛ لا إضافة أو حذف لتعبئة العدد.
-2. افحص أحدث main وPRs وIssues وCI قبل التعديل؛ لا تكرر عملاً مدمجاً.
-3. لا يعمل فرعان على الملف أو الخدمة أو المخطط نفسه دون تنسيق.
-4. توازٍ مشروط بالتبعيات؛ تحضير AI Core وعقود التكامل يمكن أن يبدأ مبكراً، لكن لا تنفيذ تابع قبل مدخلاته.
-5. لكل منتج مستودعه وقاعدة بياناته ونشره المستقل؛ لا نقطة فشل مركزية.
-6. لا قواعد إنتاج أو أسرار أو بيانات طلاب/عملاء حقيقية في الاختبارات؛ لا migrations أو cutover قبل restore وrollback.
-7. لا خدمة مدفوعة أو GPU مدفوع دون موافقة صريحة.
-8. لا Done دون SHA/PR/CI أو تقرير اختبار أو قبول يدوي واضح.
-9. «اكمل» يدفع المسارات المؤهلة في البرنامج نفسه، ولا يعني إكمال 50 مهمة في رد واحد.
-10. المرحلة السادسة للابتكار والتوسع لا تدخل في هذه الخمسين.
+كانت القائمة التالية قواعد مقترحة للخطة الملغاة، وليست تعليمات تشغيل حالية:
+1. كان التصميم يحدد عشر حزم لكل مرحلة ضمن الخطة الخمسينية.
+2. كان يوصي بمراجعة main وPRs وIssues وCI قبل أي تغيير.
+3. كان يشترط تنسيق الفروع عند تداخل الملفات أو الخدمات أو المخططات.
+4. كان يصف التوازي بأنه مشروط بالتبعيات.
+5. كان يفترض استقلال مستودعات المنتجات وقواعد بياناتها ونشرها.
+6. كان يضع قيوداً على بيانات الاختبار وعمليات migrations وcutover.
+7. كان يشترط موافقة صريحة على الموارد المدفوعة.
+8. كان يربط حالة Done بأدلة SHA/PR/CI أو الاختبار والقبول.
+9. كان يصف معنى «اكمل» داخل برنامج الخمسين.
+10. كان يذكر مرحلة سادسة مؤجلة ضمن تصور DEC-015.
 
-## 3. خط الأساس
+أُلغيت هذه الخطة؛ لا يُستأنف أي بند منها ولا ينشئ مرحلة أو مهمة أو دفعة حالية.
 
-| المسار | رأس main عند الإعداد | نقطة الاستئناف |
+## 3. خط الأساس — لقطة تاريخية غير نافذة
+
+> **حاجز أرشفة لهذا القسم بالكامل:** الجدول وجميع صفوفه يسجلون رؤوساً وملاحظات ونقاط استئناف كما ظهرت عند إعداد الخطة الملغاة فقط. لا تمثل الحالة الراهنة لأي مسار، ولا تُستخدم كنقاط استئناف أو أوامر مراجعة أو تبعيات أو معايير قبول حالية. سجل `docs/TASK_REGISTER.md` والنطاق المعتمد وحدهما يحددان حالة المهام النشطة.
+
+| المسار في اللقطة التاريخية | رأس main المسجل وقت الإعداد فقط | وصف تاريخي غير نافذ — لا استئناف |
 |---|---|---|
-| Lumen | `fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8` | PRs #162/#163/#164 مدمجة؛ CI #44150551971 نجح 4/4 على main بعد PR #164. PR #165 للتوثيق فقط مبني على هذا الرأس (3 ahead / 0 behind) وCI #44154286229 نجح 4/4؛ ما زال Open/Unmerged وينتظر المراجعة. PR #154 ما زال Draft/Unmerged، 46 ahead / 7 behind و`mergeable=false`؛ يحتاج refresh/rebase على هذا الرأس، CI حديثاً، ثم بوابات Moodle/Canvas والخصوصية/clock/worker؛ لا يُدمج قبل إغلاقها. |
-| AI Chat App | `26976f74b73b3f3f4ab3dd7001e945ff85d85b78` | رأس main الحي عند نقطة التحقق 18 نوفمبر؛ PR #717 دمج مصالحة A–G وH–T؛ #721/#722/#723 أصلحت MCP role gate وproject ACL وscheduled-task RBAC مع CI/CodeQL ناجحين؛ PR #665 يبقى Draft ولا يدمج ككتلة (460 ahead / 93 behind هذا الرأس). |
-| ERP | `7bb01d23328a68aae67c659fd6c32b6db033637d` | SQLite v8 نشطة؛ Stage25C على نسخة فعلية مستعادة غير مثبت؛ TENANT_DATA_SCOPING_ENABLED=False. |
-| AI Core | لا يوجد خط أساس برمجي معتمد | يبدأ بجرد القدرات والمتطلبات، بلا شراء GPU أو تكرار قدرات. |
-| Unified Ecosystem | المستودع المركزي | حوكمة وعقود مشتركة فقط، لا كود منتجات أو DBs. |
+| Lumen (historical only — cancelled DEC-018) | `fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8` | لقطة تدقيق مؤرخة لحالة PRs وCI عند إعداد الخطة فقط. حالات #154 و#165 ومتطلبات rebase/CI/Moodle/Canvas والخصوصية والـworker تاريخية؛ لا rebase أو مراجعة أو اختبار أو دمج أو متابعة حالية. |
+| لقطة تاريخية — AI Chat App| `26976f74b73b3f3f4ab3dd7001e945ff85d85b78` | وصف تاريخي غير نافذ؛ رأس main الحي عند نقطة التحقق 18 نوفمبر؛ PR #717 دمج مصالحة A–G وH–T؛ #721/#722/#723 أصلحت MCP role gate وproject ACL وscheduled-task RBAC مع CI/CodeQL ناجحين؛ PR #665 يبقى Draft ولا يدمج ككتلة (460 ahead / 93 behind هذا الرأس).|
+| ERP (historical only — cancelled DEC-019) | `7bb01d23328a68aae67c659fd6c32b6db033637d` | لقطة قاعدة SQLite v8 وStage25C وقت الإعداد؛ لا تشغيل أو preflight أو استعادة أو multi-company بعد الإلغاء. |
+| لقطة تاريخية — AI Core| لا يوجد خط أساس برمجي معتمد عند إعداد اللقطة | وصف تاريخي غير نافذ؛ كان المقترح حينها جرد القدرات والمتطلبات؛ لا يصف هذا السطر حالة AI Core الحالية ولا ينشئ تكليفاً أو منعاً أو قرار موارد.|
+| لقطة تاريخية — Unified Ecosystem| المستودع المركزي | وصف تاريخي غير نافذ؛ حوكمة وعقود مشتركة فقط، لا كود منتجات أو DBs.|
 
-هذه نقاط استئناف مؤرخة وليست بديلاً عن قراءة SHA الحي قبل كل تغيير.
+هذه لقطات استئناف تاريخية مؤرخة فقط؛ أُلغيت الخطة ولا تمثل نقاط استئناف أو تعليمات لمراجعة SHA أو تنفيذ أي تغيير.
 
 
-## المرحلة الأولى — Lumen: 10 مهام
-
-| المعرّف | حزمة العمل | الحالة الأولية | الاعتماديات / معيار القبول |
-|---|---|---|---|
-| S1-01 | تهيئة أول مدير ومسار صلاحيات التشغيل المقيد | **Done — merged + CI evidence** | PR #158 أضاف bootstrap المحروس وCI #43957299993 نجح 4/4؛ PR #161 أزال CLI القديم `backend/app/create_admin.py` وصحح README؛ PR #164 وحّد قفل bootstrap/recovery مع roster النشط. Lumen main الحالي `fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8`. لم يُشغّل أمر ترقية/استعادة مدير على حساب حقيقي أو قاعدة إنتاج. **مرجع سجل المنتج: LUM-006 وLUM-010؛ لا يُحسب التغيير مرتين.** |
-| S1-02 | مصفوفة الحسابات والجلسات وأدوار الطالب والمعلم والمدير | In Progress — route audit + content-ownership decision | آخر رأس Lumen `fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8`. PR #162/#163 أغلقا class-join وassignment-submit؛ PR #164 يحمي آخر مدير نشط بقفل PostgreSQL مشترك وre-read للـactor/target بعد القفل واختبارات سباق ودليل recovery؛ CI PR #44149632805 وCI main #44150551971 نجحا 4/4. **الملاحظة غير المحسومة:** هل إدارة محتوى الأسئلة والدروس مشتركة لكل المعلمين أم مقيدة بمنشئ المورد؟ `content.py` لا يفحص owner في update/delete، وLesson لا يملك owner field؛ يلزم اعتماد السياسة وإضافة cross-teacher/IDOR tests قبل تغيير السلوك. أضيفت `docs/LUMEN_CONTENT_OWNERSHIP_DECISION_BRIEF.md` بعد تدقيق `content.py` وQuestion/Lesson/Topic والـseeder/updater والاختبارات؛ التوصية B (قراءة مشتركة وكتابة للمنشئ/admin والمحتوى المزروع للـadmin) غير معتمدة بعد. لا migration أو تغيير صلاحيات قبل قرار المالك. تبقى route-by-route API/UI inventory واختبارات cross-teacher IDOR مفتوحة. **مراجع السجل: LUM-008 وLUM-009 وPR #164 مكتملة؛ LUM-010 In Progress.** |
-| S1-03 | دورة المقرر والتسجيل وإدارة الصفوف | Audit / Ready | إنشاء/نشر/أرشفة وتسجيل/إلغاء التسجيل؛ المعلم يرى صفوفه فقط؛ Backend وBrowser E2E. |
-| S1-04 | دورة الدروس والمحتوى والتقدم | Audit / Ready | نشر وإخفاء الدرس، منع الطالب من رؤية غير المنشور، استمرار completion بعد reload. |
-| S1-05 | الواجبات والاختبارات والتسليم والتصحيح | In Progress — submission-role fix merged | PR #163 مدمج عند `a386ead55935edd9cfe2c51f109ab894629985cb`، وCI #44019697516 نجح 4/4. التغيير يفرض `UserRole.user` على `/assignments/{id}/submit` ويختبر رفض teacher/admin دون آثار جانبية ونجاح الطالب المسجل. تبقى مراجعة دورة الواجبات/الاختبارات كاملة ومعايير القبول الأوسع. **مرجع سجل المنتج: LUM-009؛ لا تنشئ إصلاحاً مكرراً.** |
-| S1-06 | تقدم المتعلم والتقارير ولوحات المتابعة | Audit / Ready | اتساق completion والدرجات والتجميعات حسب الطالب/المعلم/المدير، مع اختبارات صلاحيات. |
-| S1-07 | رفع الملفات والمرفقات والفحص والحذف والاستعادة | In Progress — recovery gap tracked | رحلة ملف كاملة، فحص ضار ورفض آمن، لا orphan records، واختبار backup/restore للملفات والبيانات. **يرتبط مباشرةً بـLUM-011؛ المهمة نفسها قائمة بالفعل وليست عملاً منفصلاً.** Backup الحالي يغطي PostgreSQL دون uploads volume؛ تبقى بوابة النسخ المشفر للملفات وتمرين الاستعادة المشترك وفحص metadata/file integrity مفتوحة. لا تُغلق S1-07 قبل دليل restore فعلي للبيانات والملفات. |
-| S1-08 | قبول الهاتف وRTL وإمكانية الوصول | Open acceptance | يتطلب قبولاً يدوياً على هاتف فعلي: الدخول والتنقل والمقرر والدرس والواجب والملفات وRTL/LTR والتركيز ولوحة المفاتيح. نتائج Browser E2E عند 390×844 لا تثبت قبول جهاز فعلي. `LUM-001` يغطي مراجعة الوظائف وBrowser E2E فقط، ولا يغلق هذا القبول اليدوي. |
-| S1-09 | عزل مختبر Python وحدود التنفيذ والموارد | In Progress / Browser acceptance | Issue #134: opaque origin وCSP ورسائل آمنة وإلغاء وحد زمني وقيود الموارد؛ لا ادعاء OS sandbox، ولا حد ذاكرة صلب موثق. **مرجع سجل المنتج: LUM-007؛ نفس مسار القبول.** |
-| S1-10 | LTI 1.3 وAGS وربط الدرجة بالمورد الأصلي | Blocked on external gates | PR #154 وIssue #150؛ resource A/B وnon-LTI، Moodle وCanvas Sandbox، same-origin، retention لـ`lti_subject`، clock skew/workers وإعادة مزامنة الفرع مع main. **مراجع سجل المنتج: LUM-002 (AGS) وLUM-003 (Sandbox)؛ لا تُحسب كمهام إضافية.** |
-
-## المرحلة الثانية — AI Chat App: 10 مهام
+## المرحلة الأولى التاريخية الملغاة — Lumen: 10 مهام محفوظة للتدقيق
 
 | المعرّف | حزمة العمل | الحالة الأولية | الاعتماديات / معيار القبول |
 |---|---|---|---|
-| S2-01 | إغلاق بوابة الاستقرار التشغيلي H | Open acceptance | إعادة فحص health/ready والنسخ والاستعادة وحماية main وCI/CodeQL وAuto Deploy مقابل render.yaml. **مرتبط بـCHAT-005/CHAT-006؛ يبقى السجل المحلي مرجع الحالة.** |
-| S2-02 | قبول الهاتف وإمكانية الوصول I | Open manual acceptance | اختبار حقيقي للدخول والقائمة وتبديل المحادثة والإرسال والملفات والميكروفون ولوحة المفاتيح وRTL. **مرتبط بقبول UX/mobile في CHAT-005؛ لم يكتمل القبول اليدوي.** |
-| S2-03 | صيانة معمارية الواجهة J | Ready for audit | قياس App.jsx/hooks ودورة الطلبات والإلغاء؛ فصل مسؤوليات محدود واختبارات سلوكية، بلا إعادة كتابة واسعة. |
-| S2-04 | الأداء والاستجابة K | Ready for baseline | قياس bundle والتحميل والتفاعل وإعادة التصيير والقوائم والمحادثات وطلبات API؛ مقارنة قبل/بعد. |
-| S2-05 | دورة المحادثة والرسائل والوسائط L | Ready for audit | إرسال/streaming/إلغاء/retry/edit/regenerate/delete/share وصوت/صور؛ لا ازدواج ولا فقد رسائل عند الفشل. |
-| S2-06 | الملفات والمعرفة وRAG M | In Progress — gated | دورة ملف وفهرسة وحذف ومنع التكرار وعزل Workspace؛ تقييم retrieval؛ restore إلى staging قبل backfill/reindex. **مراجع سجل المنتج: CHAT-010 وCORE-005؛ PR #725 وIssue #724 ما زالا ينتظران قبول سياسة الاحتفاظ.** |
-| S2-07 | Agent وProject Builder N | Audit / Ready | مشروع end-to-end وcheckpoints/retry/cancel/resume وفشل build آمن وحدود time/cost/tools وعزل preview. |
-| S2-08 | Workspace والتعاون والصلاحيات O | Audit / Ready | دعوات وأدوار وسحب وصول وقراءة فقط وتعاون؛ cross-user/role-based backend tests. PRs #721/#722/#723 أغلقت ثلاث فجوات محددة فقط؛ **مراجعها CHAT-007/CHAT-008/CHAT-009 (Done)، ولا تعني اكتمال قبول Workspace ككل.** |
-| S2-09 | Developer API وSDKs وWebhooks P | Audit / Ready | توافق API v1 مع Python/JS SDK، versioning وrequest IDs وrate limits وretry/webhooks/OAuth. |
-| S2-10 | الأمن والخصوصية والاعتمادية والتوثيق والإصدار Q–T | Parallel audit | IDOR/BOLA والأسرار والاحتفاظ والحذف والمراقبة والحوادث والنسخ والrollback وREADME والترخيص؛ release بعد قبول وCI/Smoke. |
+| S1-01 | تهيئة أول مدير ومسار صلاحيات التشغيل المقيد | Done — historical only | PR #158 أضاف bootstrap المحروس وCI #43957299993 نجح 4/4؛ PR #161 أزال CLI القديم `backend/app/create_admin.py` وصحح README؛ PR #164 وحّد قفل bootstrap/recovery مع roster النشط. Lumen main الحالي `fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8`. لم يُشغّل أمر ترقية/استعادة مدير على حساب حقيقي أو قاعدة إنتاج. **مرجع سجل المنتج: LUM-006 وLUM-010؛ لا يُحسب التغيير مرتين.** |
+| S1-02 | مصفوفة الحسابات والجلسات وأدوار الطالب والمعلم والمدير | Cancelled — DEC-018 | آخر رأس Lumen `fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8`. PR #162/#163 أغلقا class-join وassignment-submit؛ PR #164 يحمي آخر مدير نشط بقفل PostgreSQL مشترك وre-read للـactor/target بعد القفل واختبارات سباق ودليل recovery؛ CI PR #44149632805 وCI main #44150551971 نجحا 4/4. **الملاحظة غير المحسومة:** هل إدارة محتوى الأسئلة والدروس مشتركة لكل المعلمين أم مقيدة بمنشئ المورد؟ `content.py` لا يفحص owner في update/delete، وLesson لا يملك owner field؛ يلزم اعتماد السياسة وإضافة cross-teacher/IDOR tests قبل تغيير السلوك. أضيفت `docs/LUMEN_CONTENT_OWNERSHIP_DECISION_BRIEF.md` بعد تدقيق `content.py` وQuestion/Lesson/Topic والـseeder/updater والاختبارات؛ التوصية B (قراءة مشتركة وكتابة للمنشئ/admin والمحتوى المزروع للـadmin) غير معتمدة بعد. لا migration أو تغيير صلاحيات قبل قرار المالك. تبقى route-by-route API/UI inventory واختبارات cross-teacher IDOR مفتوحة. **مراجع السجل: LUM-008 وLUM-009 وPR #164 مكتملة؛ LUM-010 In Progress.** |
+| S1-03 | دورة المقرر والتسجيل وإدارة الصفوف | Cancelled — DEC-018 | إنشاء/نشر/أرشفة وتسجيل/إلغاء التسجيل؛ المعلم يرى صفوفه فقط؛ Backend وBrowser E2E. |
+| S1-04 | دورة الدروس والمحتوى والتقدم | Cancelled — DEC-018 | نشر وإخفاء الدرس، منع الطالب من رؤية غير المنشور، استمرار completion بعد reload. |
+| S1-05 | الواجبات والاختبارات والتسليم والتصحيح | Cancelled — DEC-018 | PR #163 مدمج عند `a386ead55935edd9cfe2c51f109ab894629985cb`، وCI #44019697516 نجح 4/4. التغيير يفرض `UserRole.user` على `/assignments/{id}/submit` ويختبر رفض teacher/admin دون آثار جانبية ونجاح الطالب المسجل. تبقى مراجعة دورة الواجبات/الاختبارات كاملة ومعايير القبول الأوسع. **مرجع سجل المنتج: LUM-009؛ لا تنشئ إصلاحاً مكرراً.** |
+| S1-06 | تقدم المتعلم والتقارير ولوحات المتابعة | Cancelled — DEC-018 | اتساق completion والدرجات والتجميعات حسب الطالب/المعلم/المدير، مع اختبارات صلاحيات. |
+| S1-07 | رفع الملفات والمرفقات والفحص والحذف والاستعادة | Cancelled — DEC-018 | رحلة ملف كاملة، فحص ضار ورفض آمن، لا orphan records، واختبار backup/restore للملفات والبيانات. **يرتبط مباشرةً بـLUM-011؛ المهمة نفسها قائمة بالفعل وليست عملاً منفصلاً.** Backup الحالي يغطي PostgreSQL دون uploads volume؛ تبقى بوابة النسخ المشفر للملفات وتمرين الاستعادة المشترك وفحص metadata/file integrity مفتوحة. لا تُغلق S1-07 قبل دليل restore فعلي للبيانات والملفات. |
+| S1-08 | قبول الهاتف وRTL وإمكانية الوصول | Cancelled — DEC-018 | يتطلب قبولاً يدوياً على هاتف فعلي: الدخول والتنقل والمقرر والدرس والواجب والملفات وRTL/LTR والتركيز ولوحة المفاتيح. نتائج Browser E2E عند 390×844 لا تثبت قبول جهاز فعلي. `LUM-001` يغطي مراجعة الوظائف وBrowser E2E فقط، ولا يغلق هذا القبول اليدوي. |
+| S1-09 | عزل مختبر Python وحدود التنفيذ والموارد | Cancelled — DEC-018 | Issue #134: opaque origin وCSP ورسائل آمنة وإلغاء وحد زمني وقيود الموارد؛ لا ادعاء OS sandbox، ولا حد ذاكرة صلب موثق. **مرجع سجل المنتج: LUM-007؛ نفس مسار القبول.** |
+| S1-10 | LTI 1.3 وAGS وربط الدرجة بالمورد الأصلي | Cancelled — DEC-018 | PR #154 وIssue #150؛ resource A/B وnon-LTI، Moodle وCanvas Sandbox، same-origin، retention لـ`lti_subject`، clock skew/workers وإعادة مزامنة الفرع مع main. **مراجع سجل المنتج: LUM-002 (AGS) وLUM-003 (Sandbox)؛ لا تُحسب كمهام إضافية.** |
 
-## المرحلة الثالثة — ERP Global Pro: 10 مهام
+## المرحلة الثانية — AI Chat App: 10 مهام (جدول تاريخي غير نافذ)
 
-| المعرّف | حزمة العمل | الحالة الأولية | الاعتماديات / معيار القبول |
-|---|---|---|---|
-| S3-01 | حفظ النسخة الأصلية وخط الأساس القابل للاستعادة | Ready / Verify | SHA-256 للأرشيف، dependencies، اختبارات نظيفة، مؤشرات مالية/مخزون، نسخة احتياطية مستعادة؛ لا تعديل للأصل. |
-| S3-02 | Stage25C على نسخة SQLite v8 فعلية مستعادة | Ready — DEFER-COMPUTER | Runbook وruntime preflight جاهزان؛ تؤجل الاستعادة والفحوص المحلية فقط حتى يتوفر كمبيوتر المستخدم ونسخة SQLite v8 المستقلة. عند الاستئناف: preflight فعلي ثم تقرير blockers/reconciliation/rollback. لا ETL/dual-write/PostgreSQL cutover، وتبقى `TENANT_DATA_SCOPING_ENABLED=False` قبل القبول. مرجع سجل المنتج: ERP-002. |
-| S3-03 | مصفوفة التفويض وعضويات الشركة والسياق الموقّع | In Progress / Gated | membership/roles/suspension/expiry/replay/tampering؛ لا اعتبار GUC العميل هوية موثوقة. |
-| S3-04 | تدقيق عزل CRUD والمراجع والمسارات المخصصة | In Progress | اختبارات شركتين تمنع list/get/update/delete/reference/IDOR المتبادل عبر resources وcallbacks. |
-| S3-05 | عزل الخدمات التشغيلية والمخزون والمبيعات والمشتريات والإعدادات | Ready after audit | company context في callbacks وinventory/accounting/settings/sequences/POS/purchasing؛ rollback واختبارات شركتين. |
-| S3-06 | سلامة المالية والضرائب والأصول والمدفوعات والتسوية | Ready after data baseline | company-scoped journals/periods/payments/tax/assets/currencies؛ تسوية Trial Balance وP&L والميزانية والتدفق والمخزون. |
-| S3-07 | التقارير والاستيراد والتصدير والتدقيق والمهام الخلفية | Audit / In Progress | مراجعة Stage14 ثم HTTP tests فعلية للـdashboard/import/export/sequences/audit/webhooks/jobs. |
-| S3-08 | الملفات الخاصة والفحص والحصص والنسخ الذري | Ready | quarantine وAV قبل التنزيل، tenant quotas/retention، atomic DB+file backup/restore وorphan dry-run. |
-| S3-09 | PostgreSQL schema وETL وRLS والقيود المركبة | Deferred until preflight | Disposable PG فقط؛ migrations/ledger وcomposite FK/unique وETL/reconciliation/rollback؛ لا dual-write ولا app cutover. |
-| S3-10 | بوابة إطلاق تعدد الشركات وحزم القطاعات | Feature gate closed | لا تفعيل `TENANT_DATA_SCOPING_ENABLED` قبل اكتمال isolation/restore/security؛ Industry Packs اختيارية ولا ادعاء امتثال دون مراجعة. **مرجع سجل المنتج: ERP-004؛ يبقى العلم False.** |
-
-## المرحلة الرابعة — AI Core: 10 مهام
+> **حاجز أرشفة على مستوى الجدول وكل صف:** الحالات مثل Open acceptance وReady for audit وIn Progress وAudit/Ready، والأوصاف ومعايير القبول والتبعيات أدناه، هي بيانات لقطة الخطة القديمة فقط. لا تصف حالة CHAT أو CORE الحالية، ولا تنشئ عملاً أو قبولاً أو تبعية أو PR أو نقطة استئناف. لا تُستأنف ولا تُحدّث من هذا الجدول؛ المرجع الوحيد للحالة الحالية هو `docs/TASK_REGISTER.md`.
 
 | المعرّف | حزمة العمل | الحالة الأولية | الاعتماديات / معيار القبول |
 |---|---|---|---|
-| S4-01 | جرد قدرات AI الحالية ومنع التكرار | **In Progress — AI Chat authorization fixes merged; Lumen/ERP service-boundary audit recorded** | `AI_CORE_CAPABILITY_INVENTORY.md` يوثق AI Chat App على main `26976f74b73b3f3f4ab3dd7001e945ff85d85b78` مع دمج #721/#722/#723 وفحوص CI/CodeQL الناجحة. مراجع Lumen `fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8` وERP `7bb01d23328a68aae67c659fd6c32b6db033637d` هي رؤوس تاريخية عند إعداد الجرد، وليست رؤوس main الحالية عند نقطة التحقق 18 نوفمبر (`5774c8575bf62a3894a0eb957b77745181ff71e1` و`577c105d81bd7b7c926965c0ed7c94379c1cb695`). لم يُعد تدقيق حدود الخدمة بالكامل على هذين الرأسين الأحدث؛ يلزم تحديث التدقيق قبل اعتبار التغطية حديثة. يبقى تدقيق service/route الكامل والاختبارات وعقود إعادة الاستخدام قبل إغلاق CORE-001؛ لا إنشاء بدائل AI runtime. |
-| S4-02 | حالات الاستخدام ومتطلبات الوكلاء المتخصصين | **In Progress — requirements baseline documented** | `docs/AI_CORE_SPECIALIZED_AGENT_REQUIREMENTS.md` يحدد ملفات وكلاء البرمجة وLinux والشبكات وCloud/DevOps والأمن، وتحليل الملفات المشترك، وعقود المدخلات/المخرجات والحدود والاختبارات؛ تبقى مراجعة المتطلبات وربطها بعقود الأدوات والـbenchmark. |
-| S4-03 | تقييم نماذج مفتوحة الأوزان منخفضة التكلفة | Design / No paid GPU | مقارنة الجودة والسياق والخصوصية والسرعة والترخيص والعتاد؛ benchmark على موارد متاحة قبل الاختيار. |
-| S4-04 | عقد Model Gateway وسجل النماذج والمزودين | **In Progress — design baseline documented** | `AI_CORE_MODEL_GATEWAY_DESIGN.md` يحدد scope وحدود reuse من Provider Factory الحالية، Model Registry/capabilities، service identity، request/response/stream contracts، routing/fallback/limits/cost/privacy/tests؛ لا نموذج مختار ولا Gateway service/API منفذ، ويتطلب S4-01/S5-03/S5-05 قبل pilot. |
-| S4-05 | Orchestrator ودورة حياة المهمة والوكيل | Design in parallel | job states/checkpoints/cancel/resume/queues/idempotency/time-cost limits؛ لا تكرار runtime الموجود دون مبرر. |
-| S4-06 | ملفات الوكلاء المتخصصين ومصفوفة الأدوات | **In Progress — mapped to current AI Chat App Tool Registry** | `AI_CORE_AGENT_TOOL_MATRIX.md` يربط تسع أدوات مدمجة فعلية (calculator/python/web_search/analyze_data وأدوات ملفات المشروع) بالتخصصات الخمسة، ويحدد read/write boundaries وuntrusted outputs وMCP admin-only. ToolSpec لا يفرض بعد permission_level/profile/scope/approval؛ يلزم ToolPolicy enforcement واختبارات negative قبل تفعيل صلاحيات جديدة. |
-| S4-07 | تكامل MCP/Tools وطبقة الموافقات | Requires S4-01 | محولات مع allowlists/scopes/approvals للأفعال الحساسة وسجل تدقيق؛ إعادة استخدام MCP الحالي حيث يصلح. |
-| S4-08 | RAG والذاكرة والمعرفة وعزل النطاقات | **In Progress — private file-retention proposal passes CI/CodeQL; owner review pending** | `AI_CORE_CAPABILITY_INVENTORY.md` يوثق RAG/embeddings وUserMemory/ProjectMemory وACL وإعادة الفهرسة في AI Chat App؛ Issue #724 مفتوحة وPR #725 يقترح Retain privately للمرفقات مع إزالة روابط المساعدين المشتركين واختبارات منع workspace/RAG access. CI #43990553917 وCodeQL #43990553931 نجحا على HEAD المحدد؛ PR لا يزال Draft ويتطلب مراجعة واعتماد سياسة الاحتفاظ من المالك قبل الدمج. |
-| S4-09 | Benchmark وتقييم الجودة والسلامة والحقائق | **In Progress — offline evaluation candidate audited; no live baseline** | `AI_CORE_CAPABILITY_INVENTORY.md` يوثق candidate في PR #665: 20 query/100 doc RAG set وmetrics Recall@k/Precision@k/nDCG@k/MRR ومقارنة case-level، إضافةً إلى 37 specialist cases وrubric 0–4 وفحص Citation ID consistency. هذه الأدوات غير موجودة في main؛ PR #665 Draft/`mergeable=false` عند HEAD `4792285440511833b66e1045bc235143a5a302a5`، 460 ahead / 93 behind AI Chat App main `26976f74b73b3f3f4ab3dd7001e945ff85d85b78` (مقارنة مباشرة في 18 نوفمبر). CI #41247792816 وCodeQL #41247792783 نجحا على exact head فقط، ولا يثبتان التوافق مع main الحالي؛ `--validate-only` يتحقق من fixture فقط ولا يحسب الأداء، و`--run-live` لم يشغل. يلزم فصل/مزامنة PR مستقل حديث، fresh CI/CodeQL، اعتماد rubric، baseline مصرح، وsemantic citation/security/end-to-end tests قبل Verified. |
-| S4-10 | تشغيل النواة ومراقبتها وتكلفتها والتعافي | Design / gated implementation | نشر مستقل وhealth/tracing/limits/circuit breakers/fallback/secrets/backup/kill switch؛ فشل النواة لا يعطل المنتجات. |
+| S2-01 | إغلاق بوابة الاستقرار التشغيلي H | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: Open acceptance| وصف/معيار/تبعية تاريخي غير نافذ: إعادة فحص health/ready والنسخ والاستعادة وحماية main وCI/CodeQL وAuto Deploy مقابل render.yaml. **مرتبط بـCHAT-005/CHAT-006؛ يبقى السجل المحلي مرجع الحالة.**|
+| S2-02 | قبول الهاتف وإمكانية الوصول I | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: Open manual acceptance| وصف/معيار/تبعية تاريخي غير نافذ: اختبار حقيقي للدخول والقائمة وتبديل المحادثة والإرسال والملفات والميكروفون ولوحة المفاتيح وRTL. **مرتبط بقبول UX/mobile في CHAT-005؛ لم يكتمل القبول اليدوي.**|
+| S2-03 | صيانة معمارية الواجهة J | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: Ready for audit| وصف/معيار/تبعية تاريخي غير نافذ: قياس App.jsx/hooks ودورة الطلبات والإلغاء؛ فصل مسؤوليات محدود واختبارات سلوكية، بلا إعادة كتابة واسعة.|
+| S2-04 | الأداء والاستجابة K | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: Ready for baseline| وصف/معيار/تبعية تاريخي غير نافذ: قياس bundle والتحميل والتفاعل وإعادة التصيير والقوائم والمحادثات وطلبات API؛ مقارنة قبل/بعد.|
+| S2-05 | دورة المحادثة والرسائل والوسائط L | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: Ready for audit| وصف/معيار/تبعية تاريخي غير نافذ: إرسال/streaming/إلغاء/retry/edit/regenerate/delete/share وصوت/صور؛ لا ازدواج ولا فقد رسائل عند الفشل.|
+| S2-06 | الملفات والمعرفة وRAG M | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: In Progress — gated| وصف/معيار/تبعية تاريخي غير نافذ: دورة ملف وفهرسة وحذف ومنع التكرار وعزل Workspace؛ تقييم retrieval؛ restore إلى staging قبل backfill/reindex. **مراجع سجل المنتج: CHAT-010 وCORE-005؛ PR #725 وIssue #724 ما زالا ينتظران قبول سياسة الاحتفاظ.**|
+| S2-07 | Agent وProject Builder N | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: Audit / Ready| وصف/معيار/تبعية تاريخي غير نافذ: مشروع end-to-end وcheckpoints/retry/cancel/resume وفشل build آمن وحدود time/cost/tools وعزل preview.|
+| S2-08 | Workspace والتعاون والصلاحيات O | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: Audit / Ready| وصف/معيار/تبعية تاريخي غير نافذ: دعوات وأدوار وسحب وصول وقراءة فقط وتعاون؛ cross-user/role-based backend tests. PRs #721/#722/#723 أغلقت ثلاث فجوات محددة فقط؛ **مراجعها CHAT-007/CHAT-008/CHAT-009 (Done)، ولا تعني اكتمال قبول Workspace ككل.**|
+| S2-09 | Developer API وSDKs وWebhooks P | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: Audit / Ready| وصف/معيار/تبعية تاريخي غير نافذ: توافق API v1 مع Python/JS SDK، versioning وrequest IDs وrate limits وretry/webhooks/OAuth.|
+| S2-10 | الأمن والخصوصية والاعتمادية والتوثيق والإصدار Q–T | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: Parallel audit| وصف/معيار/تبعية تاريخي غير نافذ: IDOR/BOLA والأسرار والاحتفاظ والحذف والمراقبة والحوادث والنسخ والrollback وREADME والترخيص؛ release بعد قبول وCI/Smoke.|
 
-## المرحلة الخامسة — Unified Ecosystem: 10 مهام
+## المرحلة الثالثة التاريخية الملغاة — ERP Global Pro: 10 مهام (DEC-019؛ لا تنفيذ)
 
 | المعرّف | حزمة العمل | الحالة الأولية | الاعتماديات / معيار القبول |
 |---|---|---|---|
-| S5-01 | سجل ملكية المنتجات ومصادر الحقيقة وحدود البيانات | **Done — architecture register** | `docs/PRODUCT_OWNERSHIP_AND_INTERFACE_CATALOG.md` يوثق المالك والمستودع ومصدر بيانات كل منتج وحدود الهوية والبيانات وعقود التكامل المرشحة؛ التنفيذ البرمجي للعقود يبقى ضمن S5-02 وما بعدها. |
-| S5-02 | كتالوج عقود API وإصداراتها | **In Progress — route groups and three grounded API contract cards documented** | `PRODUCT_API_CONTRACT_CATALOG.md` يضيف `AIC-DEV-CHAT-001` لـDeveloper API v1، و`LUM-LEARN-001` لمسارات curriculum وبيانات التعلم الشخصية، و`ERP-COMPANY-CONTEXT-001` لتبديل الشركة والتحقق من membership. يميز developer API key الشخصية، Lumen student progress، وERP JWT التفاعلي عن service identity. عقد ERP موجود لكنه Blocked للتكامل متعدد الشركات؛ المتبقي schemas لبقية endpoints وservice delegation/scopes وprovider/consumer tests وstaging acceptance. |
-| S5-03 | هوية الخدمات والثقة بين المنتجات | **In Progress — delegation flows mapped to three verified product contracts** | `SERVICE_IDENTITY_AND_DELEGATION_DESIGN.md` يربط `LUM-LEARN-001` و`AIC-DEV-CHAT-001` و`ERP-COMPANY-CONTEXT-001` بتدفقات service principal + delegated subject، ويحدد scopes candidate ومصادر الثقة والـowner checks. لا استخدام لمفتاح AI Chat الشخصي أو JWT ERP التفاعلي كاعتماد خدمة؛ اختيار private_key_jwt مقابل mTLS والـverifier/contract tests ما زال مفتوحاً. |
-| S5-04 | نموذج التفويض RBAC/ABAC ونطاق الموارد | **In Progress — cross-product authorization model documented** | `UNIFIED_AUTHORIZATION_MODEL_DESIGN.md` maps Lumen user/teacher/admin + class ownership, AI Chat workspace custom RBAC + project viewer/editor/manager ACL, and ERP membership-scoped roles with a global role catalog. Defines actor/action/resource/tenant/purpose, intersected scopes, PEP ownership, T0–T3 approval gates and negative IDOR/revocation tests. No shared policy engine or global admin role is implemented. |
-| S5-05 | تصنيف البيانات وتدفقها والاحتفاظ والخصوصية | **In Progress — classification/retention design baseline documented** | `DATA_CLASSIFICATION_AND_RETENTION_DESIGN.md` يقترح Public/Internal/Confidential/Restricted/Secret/Unknown، data-flow purpose, model/provider policy, retention/deletion propagation, logging minimization واختبارات deny/IDOR. لا policy engine أو classification labels مطبقة بعد؛ تحتاج مراجعة مالكي البيانات والقطاع/البلد قبل الاعتماد. |
-| S5-06 | بوابة التكامل وموصلات الأحداث وWebhooks | Design / contract required | event/webhook contracts وsignature/idempotency/retries/DLQ/allowlists/rate limits؛ لا production integration قبل الاختبار. |
-| S5-07 | تنسيق workflows والمهام العابرة للمنتجات | Design / gated | orchestration boundary وcompensation/idempotency/timeouts؛ تعطل المنسق لا يوقف التطبيقات. |
-| S5-08 | المراقبة والتدقيق والتتبع المشترك | Design in parallel | correlation IDs/audit schema/retention/dashboards/alerts/latency-errors؛ لا تجميع محتوى حساس. |
-| S5-09 | اختبارات توافق التكامل والفشل والعزل | Requires contracts | consumer/provider contract tests/schema compatibility/fault injection/auth denial/data isolation/fallback. |
-| S5-10 | التعافي والحوادث والنسخ والrollback ومفاتيح الإيقاف | Design in parallel | Runbooks/ownership/backup-restore/rollback/kill switch/incident/postmortem؛ استقلال تعافي كل منتج. |
+| S3-01 | حفظ النسخة الأصلية وخط الأساس القابل للاستعادة | Cancelled — DEC-019 | وصف تاريخي للخطة الملغاة محفوظ للتدقيق فقط؛ لا تنفيذ أو استعادة أو ETL أو اختبار أو متابعة بعد DEC-019. |
+| S3-02 | Stage25C على نسخة SQLite v8 فعلية مستعادة | Cancelled — DEC-019 | وصف تاريخي للخطة الملغاة محفوظ للتدقيق فقط؛ لا تنفيذ أو استعادة أو ETL أو اختبار أو متابعة بعد DEC-019. |
+| S3-03 | مصفوفة التفويض وعضويات الشركة والسياق الموقّع | Cancelled — DEC-019 | وصف تاريخي للخطة الملغاة محفوظ للتدقيق فقط؛ لا تنفيذ أو استعادة أو ETL أو اختبار أو متابعة بعد DEC-019. |
+| S3-04 | تدقيق عزل CRUD والمراجع والمسارات المخصصة | Cancelled — DEC-019 | وصف تاريخي للخطة الملغاة محفوظ للتدقيق فقط؛ لا تنفيذ أو استعادة أو ETL أو اختبار أو متابعة بعد DEC-019. |
+| S3-05 | عزل الخدمات التشغيلية والمخزون والمبيعات والمشتريات والإعدادات | Cancelled — DEC-019 | وصف تاريخي للخطة الملغاة محفوظ للتدقيق فقط؛ لا تنفيذ أو استعادة أو ETL أو اختبار أو متابعة بعد DEC-019. |
+| S3-06 | سلامة المالية والضرائب والأصول والمدفوعات والتسوية | Cancelled — DEC-019 | وصف تاريخي للخطة الملغاة محفوظ للتدقيق فقط؛ لا تنفيذ أو استعادة أو ETL أو اختبار أو متابعة بعد DEC-019. |
+| S3-07 | التقارير والاستيراد والتصدير والتدقيق والمهام الخلفية | Cancelled — DEC-019 | وصف تاريخي للخطة الملغاة محفوظ للتدقيق فقط؛ لا تنفيذ أو استعادة أو ETL أو اختبار أو متابعة بعد DEC-019. |
+| S3-08 | الملفات الخاصة والفحص والحصص والنسخ الذري | Cancelled — DEC-019 | وصف تاريخي للخطة الملغاة محفوظ للتدقيق فقط؛ لا تنفيذ أو استعادة أو ETL أو اختبار أو متابعة بعد DEC-019. |
+| S3-09 | PostgreSQL schema وETL وRLS والقيود المركبة | Cancelled — DEC-019 | وصف تاريخي للخطة الملغاة محفوظ للتدقيق فقط؛ لا تنفيذ أو استعادة أو ETL أو اختبار أو متابعة بعد DEC-019. |
+| S3-10 | بوابة إطلاق تعدد الشركات وحزم القطاعات | Cancelled — DEC-019 | وصف تاريخي للخطة الملغاة محفوظ للتدقيق فقط؛ لا تنفيذ أو استعادة أو ETL أو اختبار أو متابعة بعد DEC-019. |
 
-## 4. طريقة تشغيل الموجة
+## المرحلة الرابعة — AI Core: 10 مهام (جدول تاريخي غير نافذ)
 
-### موجة A — تبدأ بالتوازي
-- **Lumen:** تدقيق قبول الهاتف، مصفوفة الأدوار، عزل المختبر وLTI دون تعديل PR #154 عشوائياً.
-- **AI Chat App:** إعادة التحقق من H/I والهاتف والـPRs والإعدادات الحية.
-- **ERP:** حفظ خط الأساس وتجهيز نسخة SQLite v8 المستعادة لـStage25C؛ القراءة فقط حتى اكتمال النسخة.
-- **AI Core:** جرد القدرات الحالية واستخلاص المتطلبات دون موارد مدفوعة.
-- **Unified Ecosystem:** جرد الملكية والعقود وتدفق البيانات دون SSO أو ربط إنتاجي.
+> **حاجز أرشفة على مستوى الجدول وكل صف:** جميع الحالات والأوصاف والتصميمات والمتطلبات والتبعيات الواردة هنا تسجل تصوراً تاريخياً عند إعداد الخطة الملغاة، ولا تثبت حالة AI Core الحالية أو متطلباته أو معايير قبوله. لا تنشئ مهمة أو موافقة أو تنفيذًا أو تبعية، ولا تُستأنف. المرجع الوحيد للحالة الحالية هو `docs/TASK_REGISTER.md`.
 
-### موجة B — تطوير مستقل
-تُفتح PRs صغيرة في المنتجات التي اجتازت فحص التبعيات. يجوز العمل على المستودعات الثلاثة بالتوازي، مع منع تعديل الملف أو الخدمة نفسها من أكثر من فرع، ومنع تغيير قاعدة أو إعداد إنتاج منتج آخر.
+| المعرّف | حزمة العمل | الحالة الأولية | الاعتماديات / معيار القبول |
+|---|---|---|---|
+| S4-01 | جرد قدرات AI الحالية ومنع التكرار | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: **In Progress — AI Chat authorization fixes merged; ERP boundary audit recorded (legacy educational references are historical only)**| وصف/معيار/تبعية تاريخي غير نافذ: `AI_CORE_CAPABILITY_INVENTORY.md` يوثق AI Chat App على main `26976f74b73b3f3f4ab3dd7001e945ff85d85b78` مع دمج #721/#722/#723 وفحوص CI/CodeQL الناجحة. مراجع Lumen `fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8` وERP `7bb01d23328a68aae67c659fd6c32b6db033637d` هي رؤوس تاريخية عند إعداد الجرد، وليست رؤوس main الحالية عند نقطة التحقق 18 نوفمبر (`5774c8575bf62a3894a0eb957b77745181ff71e1` و`577c105d81bd7b7c926965c0ed7c94379c1cb695`). لم يُعد تدقيق حدود الخدمة بالكامل على هذين الرأسين الأحدث؛ يلزم تحديث التدقيق قبل اعتبار التغطية حديثة. يبقى تدقيق service/route الكامل والاختبارات وعقود إعادة الاستخدام قبل إغلاق CORE-001؛ لا إنشاء بدائل AI runtime.|
+| S4-02 | حالات الاستخدام ومتطلبات الوكلاء المتخصصين | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: **In Progress — requirements baseline documented**| وصف/معيار/تبعية تاريخي غير نافذ: `docs/AI_CORE_SPECIALIZED_AGENT_REQUIREMENTS.md` يحدد ملفات وكلاء البرمجة وLinux والشبكات وCloud/DevOps والأمن، وتحليل الملفات المشترك، وعقود المدخلات/المخرجات والحدود والاختبارات؛ تبقى مراجعة المتطلبات وربطها بعقود الأدوات والـbenchmark.|
+| S4-03 | تقييم نماذج مفتوحة الأوزان منخفضة التكلفة | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: Design / No paid GPU| وصف/معيار/تبعية تاريخي غير نافذ: مقارنة الجودة والسياق والخصوصية والسرعة والترخيص والعتاد؛ benchmark على موارد متاحة قبل الاختيار.|
+| S4-04 | عقد Model Gateway وسجل النماذج والمزودين | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: **In Progress — design baseline documented**| وصف/معيار/تبعية تاريخي غير نافذ: `AI_CORE_MODEL_GATEWAY_DESIGN.md` يحدد scope وحدود reuse من Provider Factory الحالية، Model Registry/capabilities، service identity، request/response/stream contracts، routing/fallback/limits/cost/privacy/tests؛ لا نموذج مختار ولا Gateway service/API منفذ، ويتطلب S4-01/S5-03/S5-05 قبل pilot.|
+| S4-05 | Orchestrator ودورة حياة المهمة والوكيل | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: Design in parallel| وصف/معيار/تبعية تاريخي غير نافذ: job states/checkpoints/cancel/resume/queues/idempotency/time-cost limits؛ لا تكرار runtime الموجود دون مبرر.|
+| S4-06 | ملفات الوكلاء المتخصصين ومصفوفة الأدوات | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: **In Progress — mapped to current AI Chat App Tool Registry**| وصف/معيار/تبعية تاريخي غير نافذ: `AI_CORE_AGENT_TOOL_MATRIX.md` يربط تسع أدوات مدمجة فعلية (calculator/python/web_search/analyze_data وأدوات ملفات المشروع) بالتخصصات الخمسة، ويحدد read/write boundaries وuntrusted outputs وMCP admin-only. ToolSpec لا يفرض بعد permission_level/profile/scope/approval؛ يلزم ToolPolicy enforcement واختبارات negative قبل تفعيل صلاحيات جديدة.|
+| S4-07 | تكامل MCP/Tools وطبقة الموافقات | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: Requires S4-01| وصف/معيار/تبعية تاريخي غير نافذ: محولات مع allowlists/scopes/approvals للأفعال الحساسة وسجل تدقيق؛ إعادة استخدام MCP الحالي حيث يصلح.|
+| S4-08 | RAG والذاكرة والمعرفة وعزل النطاقات | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: **In Progress — private file-retention proposal passes CI/CodeQL; owner review pending**| وصف/معيار/تبعية تاريخي غير نافذ: `AI_CORE_CAPABILITY_INVENTORY.md` يوثق RAG/embeddings وUserMemory/ProjectMemory وACL وإعادة الفهرسة في AI Chat App؛ Issue #724 مفتوحة وPR #725 يقترح Retain privately للمرفقات مع إزالة روابط المساعدين المشتركين واختبارات منع workspace/RAG access. CI #43990553917 وCodeQL #43990553931 نجحا على HEAD المحدد؛ PR لا يزال Draft ويتطلب مراجعة واعتماد سياسة الاحتفاظ من المالك قبل الدمج.|
+| S4-09 | Benchmark وتقييم الجودة والسلامة والحقائق | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: **In Progress — offline evaluation candidate audited; no live baseline**| وصف/معيار/تبعية تاريخي غير نافذ: `AI_CORE_CAPABILITY_INVENTORY.md` يوثق candidate في PR #665: 20 query/100 doc RAG set وmetrics Recall@k/Precision@k/nDCG@k/MRR ومقارنة case-level، إضافةً إلى 37 specialist cases وrubric 0–4 وفحص Citation ID consistency. هذه الأدوات غير موجودة في main؛ PR #665 Draft/`mergeable=false` عند HEAD `4792285440511833b66e1045bc235143a5a302a5`، 460 ahead / 93 behind AI Chat App main `26976f74b73b3f3f4ab3dd7001e945ff85d85b78` (مقارنة مباشرة في 18 نوفمبر). CI #41247792816 وCodeQL #41247792783 نجحا على exact head فقط، ولا يثبتان التوافق مع main الحالي؛ `--validate-only` يتحقق من fixture فقط ولا يحسب الأداء، و`--run-live` لم يشغل. يلزم فصل/مزامنة PR مستقل حديث، fresh CI/CodeQL، اعتماد rubric، baseline مصرح، وsemantic citation/security/end-to-end tests قبل Verified.|
+| S4-10 | تشغيل النواة ومراقبتها وتكلفتها والتعافي | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: Design / gated implementation| وصف/معيار/تبعية تاريخي غير نافذ: نشر مستقل وhealth/tracing/limits/circuit breakers/fallback/secrets/backup/kill switch؛ فشل النواة لا يعطل المنتجات.|
 
-### موجة C — تكامل مشروط
-لا تُشغّل AI Core أو Unified Ecosystem كخدمات إنتاجية قبل جرد القدرات والعقود ونموذج التهديد. ولا يحدث ERP multi-company أو PostgreSQL cutover قبل نجاح preflight والاستعادة والعزل والـrollback.
+## المرحلة الخامسة — Unified Ecosystem: 10 مهام (جدول تاريخي غير نافذ)
 
-## 5. تعريف الإنجاز والتقرير
+> **حاجز أرشفة على مستوى الجدول وكل صف:** كل حالات S5 وأوصافها واعتمادياتها أدناه لقطة تاريخية للخطة الملغاة، وليست حالة أو خطة أو تكليفاً حاليّاً لـUnified Ecosystem. الحزم العابرة للمنتجات غير المكتملة أُلغيت بموجب DEC-018/DEC-019؛ لا تُنشأ منها أعمال أو عقود أو تبعيات أو موافقات بديلة، ولا تُستأنف. المرجع الوحيد للحالة الحالية هو `docs/TASK_REGISTER.md`.
 
-لكل حزمة عمل: المعرّف، المالك، المستودع، النطاق المستثنى، الحالة، التبعيات، SHA والفرع وPR، اختبارات القبول ونتائج CI، المراجعة اليدوية، قرار الدمج وخطة rollback. الحالات: Proposed، Ready، In Progress، Blocked، Review، Verified، Done، Deferred، Rejected. لا تستخدم نسبة إنجاز كلية مضللة؛ اعرض المكتمل والجاري والمحجوب بأدلته.
+| المعرّف | حزمة العمل | الحالة الأولية | الاعتماديات / معيار القبول |
+|---|---|---|---|
+| S5-01 | سجل ملكية المنتجات ومصادر الحقيقة وحدود البيانات | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: Done — historical only| وصف/معيار/تبعية تاريخي غير نافذ: أُنجز سجل الملكية كوثيقة تاريخية؛ لا يحدد ملكية أو عقوداً أو تكاملاً نشطاً لـLumen أو ERP.|
+| S5-02 | كتالوج عقود API وإصداراتها | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: Cancelled — DEC-018/DEC-019| وصف/معيار/تبعية تاريخي غير نافذ: حزمة العقود العابرة للمنتجات أُلغيت؛ بطاقات LUM وERP تاريخية فقط. لا عقد أو تكامل مستقبلي، ولا إعادة توزيع للحزمة.|
+| S5-03 | هوية الخدمات والثقة بين المنتجات | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: Cancelled — DEC-018/DEC-019| وصف/معيار/تبعية تاريخي غير نافذ: حزمة الهوية والتفويض العابرة للمنتجات أُلغيت؛ لا service principal أو delegated subject لـLUM/ERP. لا إعادة توزيع للحزمة.|
+| S5-04 | نموذج التفويض RBAC/ABAC ونطاق الموارد | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: Cancelled — DEC-018/DEC-019| وصف/معيار/تبعية تاريخي غير نافذ: حزمة التفويض العابرة للمنتجات أُلغيت؛ نماذج LUM/ERP تاريخية فقط ولا تنشئ صلاحيات أو موافقات مستقبلية. لا إعادة توزيع للحزمة.|
+| S5-05 | تصنيف البيانات وتدفقها والاحتفاظ والخصوصية | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: Cancelled — DEC-018/DEC-019| وصف/معيار/تبعية تاريخي غير نافذ: حزمة S5 العابرة للمنتجات غير المكتملة أُلغيت؛ أي عمل مستقل على CHAT/CORE/GOV لا يستمد تكليفاً من هذه الحزمة التاريخية.|
+| S5-06 | بوابة التكامل وموصلات الأحداث وWebhooks | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: Cancelled — DEC-018/DEC-019| وصف/معيار/تبعية تاريخي غير نافذ: حزمة S5 العابرة للمنتجات غير المكتملة أُلغيت؛ لا عقود أو موصلات أو تكاملات لاحقة.|
+| S5-07 | تنسيق workflows والمهام العابرة للمنتجات | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: Cancelled — DEC-018/DEC-019| وصف/معيار/تبعية تاريخي غير نافذ: حزمة S5 العابرة للمنتجات غير المكتملة أُلغيت؛ لا orchestrator أو workflow أو runtime لاحق.|
+| S5-08 | المراقبة والتدقيق والتتبع المشترك | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: Cancelled — DEC-018/DEC-019| وصف/معيار/تبعية تاريخي غير نافذ: حزمة S5 العابرة للمنتجات غير المكتملة أُلغيت؛ لا منصة telemetry مشتركة أو متابعة لاحقة.|
+| S5-09 | اختبارات توافق التكامل والفشل والعزل | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: Cancelled — DEC-018/DEC-019| وصف/معيار/تبعية تاريخي غير نافذ: حزمة S5 العابرة للمنتجات غير المكتملة أُلغيت؛ لا contract tests أو fault-injection عبر المنتجات من هذه الخطة.|
+| S5-10 | التعافي والحوادث والنسخ والrollback ومفاتيح الإيقاف | لقطة تاريخية غير نافذة؛ الحالة المسجلة وقت إعداد الخطة: Cancelled — DEC-018/DEC-019| وصف/معيار/تبعية تاريخي غير نافذ: حزمة S5 العابرة للمنتجات غير المكتملة أُلغيت؛ لا runbooks أو recovery workflows مشتركة من هذه الخطة.|
 
-## 6. المراجع المصدرية
+## 4. طريقة تشغيل الموجة — سجل تاريخي غير نافذ
 
-- **Lumen:** `PROJECT_STATUS.md`، `PROJECT_CHARTER.md`، `ARCHITECTURE_PLAN.md`، `CONTINUITY.md`، PR #154، Issues #134/#150.
-- **AI Chat App:** `AI_PLATFORM_ROADMAP_AR.md`، `POST_RELEASE_ROADMAP_H_TO_T_AR.md`، `PR-665_SPLIT_TRACKER_AR.md`، Issues #683 و#674؛ راجع main الحي قبل أي تعديل.
+> **حاجز أرشفة للقسم بالكامل:** الموجات A/B/C وترتيبها وأوصافها وقوائمها كانت تصوراً تشغيلياً للخطة الخمسينية الملغاة. الفقرات التالية تسجل مقترحات سابقة بصيغة تاريخية فقط؛ لم تعد أوامر أو أعمالاً أو تبعيات أو موافقات حالية، ولا تمنح إذناً ببدء أي نشاط.
+
+### موجة A — تصور تاريخي للتوازي (ملغى؛ لا تشغيل)
+- **Lumen:** كان التصور يتضمن تدقيق قبول الهاتف ومصفوفة الأدوار وعزل المختبر وLTI؛ أُلغي المسار بموجب DEC-018.
+- **AI Chat App:** كان المقترح إعادة التحقق من H/I والهاتف والـPRs والإعدادات الحية ضمن الخطة؛ هذا المقترح التاريخي لا يمثل تكليفاً أو معيار قبول حاليّاً.
+- **ERP:** كان التصور يتضمن حفظ خط الأساس وتجهيز نسخة SQLite v8 المستعادة لـStage25C؛ أُلغي المسار بموجب DEC-019، ولم يعد هذا التصور إجراءً أو بوابة.
+- **AI Core:** كان المقترح جرد القدرات واستخلاص المتطلبات دون موارد مدفوعة؛ لا ينشئ هذا الوصف متطلبات أو مهمة حالية.
+- **Unified Ecosystem:** كان المقترح جرد الملكية والعقود وتدفق البيانات دون SSO أو ربط إنتاجي؛ لا ينشئ هذا الوصف عملاً أو تكاملاً حالياً.
+
+### موجة B — تصور تاريخي لتطوير مستقل (ملغى؛ لا تشغيل)
+كانت هذه الموجة جزءاً من الخطة الملغاة، ولم تمنح إذناً بفتح PRs أو العمل على المستودعات.
+
+### موجة C — تصور تاريخي لتكامل مشروط (ملغى؛ لا تشغيل)
+كان هذا التصور يصف تكاملاً مشروطاً لـAI Core وUnified Ecosystem؛ أُلغيت الخطة، كما أُلغي ERP بموجب DEC-019. لا يمثل هذا الوصف إذناً بخدمات إنتاجية أو multi-company أو PostgreSQL cutover أو preflight.
+
+## 5. تعريف الإنجاز والتقرير — وصف تاريخي غير نافذ
+
+> **حاجز أرشفة للقسم بالكامل:** قائمة الحقول والحالات وطريقة قياس الإنجاز التالية كانت نموذج تقرير مقترحاً للخطة الملغاة فقط. ليست سياسة حالية ولا معيار قبول أو نموذج إلزامي للمسارات النشطة، ولا تُستخدم لإنشاء مهام أو تحديث حالاتها. المرجع الحالي هو سجل المهام والنطاق المعتمدان.
+
+كان نموذج التقرير المقترح لكل حزمة يتضمن المعرّف والمالك والمستودع والنطاق والحالة والتبعيات وSHA/PR والاختبارات وCI والمراجعة وقرار الدمج وخطة rollback. وكانت قائمة الحالات المقترحة تشمل Proposed وReady وIn Progress وBlocked وReview وVerified وDone وDeferred وRejected. أُلغيت الخطة وهذا النموذج معها؛ لا تمثل هذه الحقول أو الحالات متطلبات تقرير أو قبول حالية، ولا تُستخدم لتقييم أو تحديث المهام النشطة.
+
+## 6. المراجع المصدرية — فهرس تاريخي غير نافذ
+
+> جميع المراجع والقوائم وأسماء المستودعات في هذا القسم كانت مصادر مقترحة للخطة الخمسينية الملغاة. لا تنشئ مراجعة أو فتح مستودع أو تنفيذ أو تبعية حالية؛ المرجع الحاكم الحالي هو سجل المهام والنطاق المعتمدان على `main`.
+
+
+- **[أرشيف تاريخي/ملغى بموجب DEC-018]** وثائق الحالة والميثاق والمعمارية والاستمرارية وPR #154 وIssues #134/#150؛ لا مصدر لأي عمل مستقبلي.
+- **AI Chat App (historical references):** `AI_PLATFORM_ROADMAP_AR.md`، `POST_RELEASE_ROADMAP_H_TO_T_AR.md`، `PR-665_SPLIT_TRACKER_AR.md`، Issues #683 و#674؛ هذه إحالات تاريخية لا توجه أي تعديل.
 - **ERP:** `ERP_IMPLEMENTATION_BACKLOG.md`، `ERP_GLOBAL_PRO_CONTINUITY_AR.md`، `ERP_MULTI_TENANT_ARCHITECTURE.md`، Stage25C runbook.
-- **AI Core / Unified Ecosystem:** `AI_CORE_CAPABILITY_INVENTORY.md` و`PRODUCT_OWNERSHIP_AND_INTERFACE_CATALOG.md` و`UNIFIED_ENGINEERING_STANDARDS.md` و`DECISION_REGISTER.md` و`CONFLICTS_AND_RECONCILIATION.md`؛ إنشاء مستودعات مستقلة بعد اعتماد التصميم والحدود فقط.
+- **AI Core / Unified Ecosystem (historical references):** `AI_CORE_CAPABILITY_INVENTORY.md` و`PRODUCT_OWNERSHIP_AND_INTERFACE_CATALOG.md` و`UNIFIED_ENGINEERING_STANDARDS.md` و`DECISION_REGISTER.md` و`CONFLICTS_AND_RECONCILIATION.md`؛ العبارة القديمة عن إنشاء مستودعات مستقلة كانت تصوراً تاريخياً ولا تنشئ تكليفاً أو قراراً حالياً.
 
-هذه الخطة تنظّم 50 حزمة عمل، ولا تعلن أن المهام بدأت أو اكتملت. تتغير الحالة فقط مع تنفيذ العمل وتسجيل دليله.
+هذه الخطة التاريخية لا تنظّم أي حزم عمل حالية؛ لا تتغير حالاتها ولا تُستأنف. المرجع الحالي هو `docs/TASK_REGISTER.md` و`docs/UNIFIED_SCOPE_3_WORKSTREAMS_2026-12-05.md`.
 
 
-## 7. خريطة الربط مع سجلات المشاريع ومنع تكرار العمل
+## 7. خريطة الربط مع سجلات المشاريع ومنع تكرار العمل — أرشيف تاريخي ملغى بموجب DEC-018 وDEC-019
 
-معرّفات `S1–S5` هي معرفات حزم برنامج الخمسين، ومعرّفات `LUM/CHAT/ERP/CORE/ECO` هي سجلات متابعة مرتبطة بالمستودعات والحوكمة. الربط أدناه **مرجعي وليس إنشاءً لمهام إضافية**. عند وجود تطابق أو تداخل، يُحدّث سجل المشروع المحلي ويظل هو مرجع حالة التنفيذ؛ لا يُنشأ PR ثانٍ لنفس التغيير.
+> **حاجز أرشفة ملزم للقسم والجدول وكل صف:** هذا الـCrosswalk لقطة تدقيق تاريخية للخطة الخمسينية الملغاة بموجب DEC-018 وDEC-019. جميع معرفات S1–S5 وروابط LUM/CHAT/ERP/CORE/ECO والأوصاف والحالات أدناه تحفظ سياقاً وأدلة تاريخية فقط. لا يمثل أي صف حالة حالية أو سجل ملكية أو عقداً أو صلاحية أو مهمة أو تبعية تشغيلية؛ ولا يجوز تنفيذ أي بند أو استئنافه أو إنشاء مهام/تبعية منه أو تحديث أي سجل بالاستناد إليه. تبقى سجلات المهام والنطاق المعتمدة هي المرجع الوحيد للحالة الحالية. لا تنشئ هذه اللقطة بدائل أو تكليفات جديدة.
 
-| حزم البرنامج | معرفات السجل المرتبطة | قاعدة منع التكرار |
+| حزم البرنامج — معرفات تاريخية فقط | معرفات السجل المرتبطة — مرجع تاريخي فقط | الحالة/الوصف التاريخي وقت إعداد الخطة — غير نافذ |
 |---|---|---|
-| S1-01 | LUM-006 | نفس مسار bootstrap؛ Done وفق PR #158 و#161، مع بقاء قاعدة عدم تشغيل bootstrap على حساب حقيقي دون تفويض تشغيلي مستقل. |
-| S1-02 | LUM-008، LUM-009، LUM-010 | PR #162 أغلق class-join (LUM-008 Done)؛ PR #163 أغلق assignment-submit (LUM-009 Done)؛ PR #164 أغلق حماية آخر مدير نشط مع CI كامل وrunbook. LUM-010 يبقى مفتوحاً لقرار ملكية محتوى السؤال/الدرس بين المعلمين وجرد endpoints/UI واختبارات cross-teacher IDOR؛ لا يُغلق S1-02 قبل قبول هذه البوابات. |
-| S1-05 | LUM-009 | PR #163 مدمج وCI #44019697516 نجح 4/4 لبوابة student-only submission؛ تبقى دورة الواجبات/التصحيح/الاختبارات الأوسع مفتوحة. |
-| S1-08 | LUM-001 | دليل جزئي فقط: LUM-001 يغطي مراجعة الوظائف وBrowser E2E؛ قبول الهاتف الفعلي في S1-08 ما زال مفتوحاً. |
-| S1-09 | LUM-007 | نفس مسار قبول مختبر Python؛ يبقى In Progress حتى حد الموارد وقبول الجهاز/المتصفح. |
-| S1-07 | LUM-011 | نفس مسار استعادة قاعدة البيانات وuploads؛ LUM-011 هو سجل التنفيذ الحي، والبوابة المفتوحة هي combined backup/restore مع فحص الملفات والبيانات. لا تُنشأ مهمة استعادة مكررة. |
-| S1-10 | LUM-002، LUM-003 | AGS في LUM-002 وSandbox في LUM-003؛ لا دمج قبل البوابات الخارجية. |
-| S2-01 | CHAT-005، CHAT-006 | مسارات UX والاستقرار وQueuePool؛ لا تكرر إصلاحاً مدمجاً من #687/#664/#676. |
-| S2-02 | CHAT-005 | قبول الهاتف وRTL؛ يتطلب اختباراً يدوياً منفصلاً. |
-| S2-06 | CHAT-010، CORE-005 | دورة المرفقات/RAG والاحتفاظ؛ PR #725 يحتاج اعتماد سياسة المالك. |
-| S2-08 | CHAT-007، CHAT-008، CHAT-009 | ثلاثة إصلاحات محددة مدمجة؛ لا يعني ذلك إغلاق تدقيق Workspace الأوسع. |
-| S3-02 | ERP-002 | نفس بوابة Stage25C؛ التحضير جاهز، والتنفيذ المحلي مؤجل فقط (`DEFER-COMPUTER`). |
-| S3-03، S3-04، S3-10 | ERP-004، ERP-005 | ارتباط بحدود multi-company وسياق الشركة؛ لا تفعيل أو cutover قبل البوابات. |
-| S3-09 | ERP-003 | نفس تجربة PostgreSQL disposable وETL/RLS/reconciliation؛ ERP-003 هو سجل التنفيذ الحي. لا تكرر قاعدة الاختبار أو ETL؛ وثّق فقط أي composite constraints إضافية غير مغطاة كجزء فرعي من المهمة. |
-| S4-01 | CORE-001 | سجل جرد القدرات ومنع التكرار. |
-| S4-02 | CORE-003 | متطلبات الوكلاء المتخصصين. |
-| S4-03 | CORE-002 | تقييم نماذج/runtime مفتوحة الأوزان ومتطلبات الموارد؛ CORE-002 هو سجل التنفيذ القائم، ويُحدّث بدلاً من إنشاء مهمة مكررة. |
-| S4-04 | CORE-007 | تصميم Model Gateway. |
-| S4-06 | CORE-004 | مصفوفة أدوات وصلاحيات الوكلاء. |
-| S4-08 | CORE-005 | RAG والذاكرة ودورة حياة المعرفة. |
-| S4-09 | CORE-006 | Benchmark والتقييم. |
-| S5-01 | ECO-003 | سجل الملكية وحدود الواجهات. |
-| S5-02 | ECO-001 | عقود API وإصداراتها. |
-| S5-03 | ECO-002 | هوية الخدمات والتفويض. |
-| S5-04 | ECO-005 | نموذج التفويض RBAC/ABAC. |
-| S5-05 | ECO-004 | تصنيف البيانات والاحتفاظ والخصوصية. |
+| S1-01 — لقطة تاريخية | LUM-006 — مرجع تاريخي | كان السجل يصف الإنجاز السابق بأنه Done؛ الدليل محفوظ تاريخياً ولا ينشأ عنه أي عمل أو متابعة بعد DEC-018. |
+| S1-02 — لقطة تاريخية | LUM-008، LUM-009، LUM-010 — مراجع تاريخية | أُلغيت الحزمة بموجب DEC-018؛ كان LUM-008/009 يسجلان إنجازات سابقة، وكان LUM-010 غير مكتمل عند الإلغاء. |
+| S1-05 — لقطة تاريخية | LUM-009 — مرجع تاريخي | أُلغيت الحزمة الأوسع بموجب DEC-018؛ بقي دليل الإنجاز الجزئي لـLUM-009 محفوظاً كسجل تاريخي فقط. |
+| S1-08 — لقطة تاريخية | LUM-001 — مرجع تاريخي | أُلغيت الحزمة بموجب DEC-018؛ كانت المراجعة السابقة دليلاً تاريخياً ولم تثبت قبول جهاز فعلي لاحقاً. |
+| S1-09 — لقطة تاريخية | LUM-007 — مرجع تاريخي | أُلغيت الحزمة بموجب DEC-018؛ لا ينشأ عن هذا الصف استكمال لقبول المختبر أو الموارد. |
+| S1-07 — لقطة تاريخية | LUM-011 — مرجع تاريخي | أُلغيت الحزمة بموجب DEC-018؛ لا ينشأ عن هذا الصف تمرين backup/restore أو متابعة للملفات. |
+| S1-10 — لقطة تاريخية | LUM-002، LUM-003 — مراجع تاريخية | أُلغيت الحزمة بموجب DEC-018؛ سجلات LTI وAGS وSandbox والتكامل الخارجي تاريخية فقط. |
+| S2-01 — لقطة تاريخية غير نافذة | CHAT-005، CHAT-006 — مراجع تاريخية | كان الربط التاريخي يشير إلى مسارات UX والاستقرار وQueuePool وإلى إصلاحات سابقة في #687/#664/#676؛ لا ينشئ هذا الصف قبولاً أو مراجعة أو تكراراً لأي إصلاح حالي. |
+| S2-02 — لقطة تاريخية غير نافذة | CHAT-005 — مرجع تاريخي | كان الوصف التاريخي يتناول قبول الهاتف وRTL؛ لم يكن ذلك إثباتاً لقبول يدوي مكتمل، ولا ينشئ هذا الصف اختباراً أو تكليفاً حالياً. |
+| S2-06 — لقطة تاريخية غير نافذة | CHAT-010، CORE-005 — مراجع تاريخية | كان الوصف التاريخي يتناول المرفقات وRAG والاحتفاظ، وسجل أن PR #725 كان ينتظر قرار سياسة المالك آنذاك؛ لا يمثل ذلك حالة PR أو اعتماداً أو بوابة حالية. |
+| S2-08 — لقطة تاريخية غير نافذة | CHAT-007، CHAT-008، CHAT-009 — مراجع تاريخية | كان السجل يصف ثلاثة إصلاحات محددة سابقة بأنها مدمجة؛ لم يكن ذلك إغلاقاً لتدقيق Workspace الأوسع، ولا ينشئ هذا الصف مراجعة حالية. |
+| S3-02 — لقطة تاريخية | ERP-002 — مرجع تاريخي | أُلغيت الحزمة بموجب DEC-019؛ وصفها محفوظ للتدقيق فقط، دون تنفيذ أو استعادة أو ETL أو اختبار أو متابعة. |
+| S3-03، S3-04، S3-10 — لقطات تاريخية غير نافذة | ERP-004، ERP-005 — مراجع تاريخية | أُلغيت الحزم بموجب DEC-019؛ أوصافها محفوظة للتدقيق فقط، دون تنفيذ أو استعادة أو ETL أو اختبار أو متابعة. |
+| S3-09 — لقطة تاريخية | ERP-003 — مرجع تاريخي | أُلغيت الحزمة بموجب DEC-019؛ وصفها محفوظ للتدقيق فقط، دون تنفيذ أو استعادة أو ETL أو اختبار أو متابعة. |
+| S4-01 — لقطة تاريخية غير نافذة | CORE-001 — مرجع تاريخي | كان الوصف السابق يشير إلى جرد القدرات ومنع التكرار؛ لا يصف حالة CORE-001 الحالية ولا ينشئ تكليفاً أو تحديثاً للسجل. |
+| S4-02 — لقطة تاريخية غير نافذة | CORE-003 — مرجع تاريخي | كان الوصف السابق يشير إلى متطلبات الوكلاء المتخصصين؛ لا ينشئ متطلبات أو معايير قبول أو حالة تنفيذ، ولا يغيّر حالة CORE-003 الحالية. |
+| S4-03 — لقطة تاريخية غير نافذة | CORE-002 — مرجع تاريخي | كان الوصف السابق يتناول تقييم النماذج/runtime مفتوحة الأوزان ومتطلبات الموارد، ويذكر CORE-002 كسجل مرتبط آنذاك؛ لا يوجّه هذا الصف تحديثاً أو إنشاء مهمة مكررة. |
+| S4-04 — لقطة تاريخية غير نافذة | CORE-007 — مرجع تاريخي | كان الوصف السابق يشير إلى تصميم Model Gateway؛ لا يصف هذا الصف حالة التصميم أو التنفيذ الحالية ولا ينشئ تبعية. |
+| S4-06 — لقطة تاريخية غير نافذة | CORE-004 — مرجع تاريخي | كان الوصف السابق يشير إلى مصفوفة أدوات وصلاحيات الوكلاء؛ لا ينشئ صلاحيات أو متطلبات أو مراجعة حالية. |
+| S4-08 — لقطة تاريخية غير نافذة | CORE-005 — مرجع تاريخي | كان الوصف السابق يشير إلى RAG والذاكرة ودورة حياة المعرفة؛ لا يصف حالة المهمة الحالية ولا ينشئ اعتماداً أو بوابة. |
+| S4-09 — لقطة تاريخية غير نافذة | CORE-006 — مرجع تاريخي | كان الوصف السابق يشير إلى Benchmark والتقييم؛ لا ينشئ معيار تقييم أو حالة قبول أو تكليفاً حالياً. |
+| S5-01 — لقطة تاريخية غير نافذة | ECO-003 — مرجع تاريخي | كان الوصف السابق يشير إلى سجل الملكية وحدود الواجهات؛ لا يمثل سجل ملكية حاليّاً ولا يمنح صلاحية تشغيلية. |
+| S5-02 — لقطة تاريخية غير نافذة | ECO-001 — مرجع تاريخي | أُلغيت حزمة العقود العابرة للمنتجات غير المكتملة بموجب DEC-018 وDEC-019؛ الإشارة إلى عقود API وإصداراتها تاريخية فقط ولا تنشئ عقداً أو تكاملاً. |
+| S5-03 — لقطة تاريخية غير نافذة | ECO-002 — مرجع تاريخي | أُلغيت حزمة هوية الخدمات والتفويض العابرة للمنتجات بموجب DEC-018 وDEC-019؛ الإشارة إلى هوية الخدمات تاريخية فقط ولا تنشئ هوية أو صلاحية أو علاقة ثقة. |
+| S5-04 — لقطة تاريخية غير نافذة | ECO-005 — مرجع تاريخي | أُلغيت حزمة التفويض العابرة للمنتجات بموجب DEC-018 وDEC-019؛ الإشارة إلى RBAC/ABAC تاريخية فقط ولا تنشئ نموذج تفويض أو سياسة تشغيلية. |
+| S5-05 — لقطة تاريخية غير نافذة | ECO-004 — مرجع تاريخي | أُلغيت حزمة تصنيف البيانات والاحتفاظ والخصوصية العابرة للمنتجات بموجب DEC-018 وDEC-019؛ الإشارة تاريخية فقط ولا تنشئ متطلبات أو تكاملاً أو تبعية. |
 
-لا يوجد تطابق حالي معلن لباقي الحزم غير المدرجة في crosswalk؛ تظل قابلة للتتبع بمعرفها، ويُضاف الربط إلى سجل المشروع عند إنشاء المهمة هناك. S3-09 مرتبطة بـERP-003 لتجنب تكرار تجربة PostgreSQL/ETL، مع إبقاء نطاق القيود المركبة الإضافية صريحاً إن لم يكن مغطى. لا يُحوّل تداخل جزئي إلى حالة Done تلقائياً.
+كانت هذه الفقرة تشرح طريقة ربط الحزم في الخطة القديمة. بعد إلغاء الخطة، لا تبقى حزم غير مدرجة قابلة للتتبع أو الإنشاء، ولا يُضاف ربط أو مهمة جديدة استناداً إلى هذا الأرشيف.
 
+## نقطة تحقق الخطة — 18 نوفمبر 2026 (لقطة تاريخية غير نافذة)
 
-## نقطة تحقق الخطة — 18 نوفمبر 2026
+> الأرقام والرؤوس والحالات والدفعة والتبعيات الواردة أدناه تصف نقطة تحقق قديمة فقط. أُلغيت الخطة الخمسينية؛ لا تُستخدم هذه البيانات لبدء أو استئناف أو ترتيب أو قبول أي عمل حالي.
 
 - التحقق البنيوي: **50 معرف حزمة فريداً**، موزعة بالضبط 10 لكل مرحلة S1–S5. جدول crosswalk في نهاية الملف يعيد ذكر بعض المعرفات لربطها بسجلات LUM/CHAT/ERP/CORE/ECO؛ هذه مراجع منع تكرار وليست حزماً إضافية.
 - مصدر حالة التنفيذ التفصيلي هو `docs/TASK_REGISTER.md`، لا الحالة التاريخية المضمنة في أي لقطة أقدم من سجل المهام.
@@ -189,5 +218,6 @@
 - دفعة التنفيذ التشغيلية لا تتجاوز خمس مهام صغيرة/متوسطة مؤهلة عبر البرنامج كله؛ لا تعني خمس مهام لكل مشروع. التبعيات تنفذ بالتسلسل، والأعمال المستقلة فقط يمكن أن تتوازى، وفق DEC-016 ونموذج التشغيل الهندسي.
 
 
-## بوابات الموارد — جاهزية دون تنفيذ خارجي
-تُوسم كل مهمة تحتاج مورداً بواحد من: `READY-NOW` أو `DEFER-COMPUTER` أو `DEFER-PAID` أو `DEFER-BOTH`. استكمل التحضير المجاني (المتطلبات، التصميم، scripts، test cases، القبول والتراجع) وأجّل التشغيل المحلي/الخارجي أو المدفوع فقط. لا تشترِ أو تفعّل خدمة أو تستهلك رصيداً. المهمة لا تصبح Done إلا بعد أدلة القبول الفعلية. المرجع التفصيلي: `docs/DEFERRED_EXECUTION_POLICY.md`.
+## بوابات الموارد — وصف تاريخي غير نافذ
+
+كانت هذه التصنيفات (`READY-NOW` و`DEFER-COMPUTER` و`DEFER-PAID` و`DEFER-BOTH`) مقترحة ضمن الخطة الملغاة. لا تُوسم بها مهام حالية ولا تُستخدم لتجهيز أو تأجيل تنفيذ؛ تحدد المتطلبات والبوابات الحالية حصراً من المهمة النشطة ومعيار قبولها في سجل المهام الحاكم.
