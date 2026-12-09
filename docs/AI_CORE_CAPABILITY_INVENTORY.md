@@ -1,10 +1,14 @@
+> **تحديث حاكم — DEC-018 وDEC-019 (2026-12-05):** يقتصر أي جرد نشط على قدرات AI Chat App ومكونات AI Core القائمة/المعتمدة ضمن النطاق الثلاثي CHAT/CORE/GOV. جميع أقسام ERP وLumen أدناه سجلات تاريخية فقط، ولا تنشئ عقد reuse أو تكاملاً أو تبعية أو متابعة مستقبلية.
+
+> **تصحيح تاريخي:** أي صياغة سابقة في هذه الوثيقة أبقت ERP ضمن الجرد النشط أو اعتبرت Lumen مشروعاً مستقلاً قد استُبدلت بقراري DEC-018 وDEC-019؛ لا تُستخدم هذه الصياغة القديمة.
+
 # جرد قدرات الذكاء الاصطناعي الحالية — مدخل AI Core
 
 - **الحالة:** جرد معماري متعدد اللقطات؛ يميز بين خط الأساس التاريخي ونتائج التدقيق المحدثة، ولا يعتبر التصميم بديلاً عن دليل الكود والاختبار.
-- **المرجع التنفيذي:** `docs/UNIFIED_50_TASK_EXECUTION_PLAN.md` — S4-01.
+- **المرجع الحالي:** وثيقة النطاق الثلاثي `docs/UNIFIED_SCOPE_3_WORKSTREAMS_2026-12-05.md` وفهرس الخطة الحالي؛ إحالة S4-01 وخطة الخمسين تاريخية وغير نافذة.
 - **خط أساس الجرد الأولي التاريخي:** AI Chat App main `17c9868fc17a37a1743c4a49cdb378d93160650c`.
 - **آخر رأس جرى تدقيق تفاصيله في هذه اللقطة:** AI Chat App main `6645b0502daa6922040ee4c6bb5c281ed59ef366` حتى 17 نوفمبر 2026؛ أُغلقت Issues #718/#719/#720 عبر PRs #723/#721/#722. هذا مرجع تدقيق تاريخي وليس أحدث `main` حالياً.
-- **مرجع main اللاحق عند نقطة التحقق 18 نوفمبر 2026:** AI Chat App `26976f74b73b3f3f4ab3dd7001e945ff85d85b78`؛ Lumen `5774c8575bf62a3894a0eb957b77745181ff71e1`؛ ERP `577c105d81bd7b7c926965c0ed7c94379c1cb695`. لم يُعاد تدقيق جميع ملفات/مسارات هذه المنتجات على هذه الرؤوس في هذه الوثيقة؛ لا تنسب إليها تغطية تدقيق أحدث دون فحص مستقل. AI Chat App Issue #724 وPR #725 ظلا مفتوحين عند نقطة التحقق.
+- **رؤوس تدقيق تاريخية عند نقطة التحقق 18 نوفمبر 2026:** AI Chat App `26976f74b73b3f3f4ab3dd7001e945ff85d85b78`؛ Lumen `5774c8575bf62a3894a0eb957b77745181ff71e1`؛ ERP `577c105d81bd7b7c926965c0ed7c94379c1cb695`. لا تمثل هذه الرؤوس حالة حية أو تكليفاً بإعادة الفحص؛ أُلغي Lumen وERP بموجب DEC-018/DEC-019.
 - **المصدر الأساسي:** `HVA09/ai-chat-app/docs/AI_PLATFORM_ROADMAP_AR.md`، مع سجل التفكيك `docs/PR-665_SPLIT_TRACKER_AR.md`.
 
 ## 1. قاعدة الجرد
@@ -45,20 +49,20 @@
 | Webhooks/Developer API | `app/routers/webhooks.py`، `services/webhook_service.py`، `routers/api_keys.py`، `sdk/python/`، `sdk/javascript/` | `tests/test_api_keys.py`، SDK tests، webhook tests | مفاتيح API وWebhooks وSDKs موجودة؛ يجب الحفاظ على عقد API الحالي وإصداراته. |
 | Assistant versions/prompts | `models/assistant_version.py`، `models/saved_prompt_version.py`، `routers/assistants.py`، `routers/saved_prompts.py` | `tests/test_assistants.py`، `tests/test_saved_prompts.py` | إدارة المساعدين والموجهات موجودة داخل المنتج؛ لا تضف مخزناً عاماً قبل تحديد النطاق. |
 
-**حد التحقق:** هذا فحص مسارات وشواهد مصدرية على رأس `main`، وليس إعادة تشغيل للاختبارات أو مراجعة لكل ملف. يلزم في S4-01 ربط كل قدرة بتفاصيل API/permission/tests والـPRs المفتوحة وحالة النشر قبل اختيار ما يُستخرج. يجب ألا تُعامل عناوين roadmap بوصفها إثبات تنفيذ منفردة.
+**حد التحقق التاريخي:** هذا فحص مسارات وشواهد مصدرية على رؤوس قديمة، وليس إعادة تشغيل للاختبارات أو مراجعة لكل ملف. لا تُستخدم إحالة S4-01 أو هذه النتائج لإنشاء مهمة جديدة؛ أي عمل حالي يقتصر على CORE-001 المعتمد في سجل المهام ومراجعة مصادر AI Chat App الحالية.
 
 ## 3. قدرات المنتجات الأخرى وحدودها
 
-### Lumen
+### Lumen — سجل قدرات تاريخي ملغى
 - المنتج يملك المجال التعليمي: المتعلمون والمعلمون والمديرون والمقررات والدروس والواجبات والاختبارات والتقدم والتقارير.
-- مختبر Python وبيئة تنفيذ المتعلم من مسؤولية Lumen. Issue #134 مفتوحة وتؤكد أن Pyodide/WebAssembly وحدهما ليسا حد عزل أمنياً عن origin التطبيق؛ لا نستخرج هذا المختبر إلى AI Core قبل إثبات العزل والموارد.
-- LTI 1.3/AGS تكامل تعليمي منفصل. PR #154 ما زال Draft، وMoodle/Canvas والخصوصية والتشغيل لها بوابات مستقلة.
-- لا يجب أن يتطلب عمل Lumen توافر AI Core.
+- [سجل تاريخي ملغى بموجب DEC-018] كان مختبر Python وبيئة تنفيذ المتعلم من مسؤولية Lumen؛ Issue #134 وثقت حدود العزل والموارد. لا استخراج إلى AI Core أو إعادة تقييم أو remediation بعد الإلغاء.
+- [لقطة تاريخية ملغاة بموجب DEC-018] كان LTI 1.3/AGS تكاملاً تعليمياً منفصلاً، وكان PR #154 ظاهراً بحالة Draft في اللقطة المرجعية؛ لا مراجعة أو دمج أو اختبار Moodle/Canvas أو بوابات أو متابعة بعد إلغاء Lumen.
+- لا يعتمد أي مسار نشط على مشروع التعليم الملغى أو على توفر AI Core.
 
-### ERP Global Pro
-- ERP يملك بيانات الشركات والهوية العضوية والعمليات والمالية والملفات والتقارير.
-- وثائق Stage 23–25 تشرح نماذج signed tenant context وRLS وPostgreSQL، لكن SQLite v8 ما زالت قاعدة التطبيق النشطة، و`TENANT_DATA_SCOPING_ENABLED=False`.
-- لا تُمرر بيانات ERP إلى ذاكرة أو RAG مشتركة افتراضياً، ولا يستخدم AI Core سياق شركة يقدمه العميل وحده كدليل صلاحية.
+### ERP — سجل قدرات تاريخي ملغى بموجب DEC-019 Global Pro
+- [سجل تاريخي ملغى بموجب DEC-019] كان ERP يملك بيانات الشركات والهوية العضوية والعمليات والمالية والملفات والتقارير؛ لا ملكية أو مصدر بيانات نشط له في المنظومة.
+- [لقطة تاريخية ملغاة بموجب DEC-019] كانت وثائق Stage 23–25 تشرح نماذج signed tenant context وRLS وPostgreSQL، وكانت SQLite v8 موصوفة آنذاك كقاعدة التطبيق النشطة مع `TENANT_DATA_SCOPING_ENABLED=False`؛ لا تمثل هذه اللقطة حالة حية أو تكليفاً بفحص أو استعادة أو تفعيل بعد إلغاء ERP.
+- [قيد تاريخي] لم تكن بيانات ERP تُمرر إلى ذاكرة أو RAG مشتركة؛ أُلغي ERP ولا توجد مشاركة أو سياق شركة أو تكامل لاحق.
 
 ## 4. ما يجب أن يكون مسؤولية AI Core الجديدة
 
@@ -187,7 +191,7 @@
 - #719 / MCP global role gate: PR #721 merged وIssue مغلقة.
 - #720 / Project tool ACL rechecks: PR #722 merged وIssue مغلقة.
 - #718 / scheduled-task RBAC: لا تزال مفتوحة؛ تحتاج قرار ملكية الموارد واختبارات custom roles ثم PR منفصل.
-- لا تُعتبر بقية منظومة الصلاحيات مقبولة بالكامل بسبب إغلاق هذه المسائل الثلاث؛ يظل تدقيق Lumen وERP وعقود AI Core مطلوباً.
+- لا تُعتبر بقية منظومة الصلاحيات مقبولة بالكامل بسبب إغلاق هذه المسائل الثلاث؛ مواد Lumen وERP هنا تاريخية فقط ولا تنشئ متابعة أو تدقيقاً جديداً؛ يستمر تقييم عقود AI Core ضمن النطاق الثلاثي.
 
 
 
@@ -219,26 +223,26 @@
 - #719 / MCP global role gate: PR #721 مدمج، Issue مغلقة.
 - #720 / Project tool ACL rechecks: PR #722 مدمج، Issue مغلقة.
 - #718 / Scheduled task RBAC: PR #723 مدمج، Issue مغلقة.
-- هذه النتيجة تغلق قضايا التدقيق الثلاث المحددة فقط؛ ولا تعني اكتمال تدقيق Lumen أو ERP أو كل الصلاحيات في AI Chat App.
+- هذه النتيجة تغلق قضايا التدقيق الثلاث المحددة فقط؛ كل الإشارات إلى تدقيق Lumen أو ERP تاريخية وملغاة بموجب DEC-018/DEC-019، ولا تنشئ عملاً لاحقاً. ولا تعني النتيجة اكتمال تدقيق كل الصلاحيات في AI Chat App.
 
 
 ## 13. تدقيق حدود Lumen وERP — 2026-11-17
 
 هذا تدقيق مصدر موجه لحدود الهوية والبيانات وواجهات الخدمة، وليس فحصاً شاملاً لكل endpoint أو كل استعلام. تمت قراءة الملفات المشار إليها على main؛ لا اختبارات محلية أو نشر أو فحص قواعد إنتاج ضمن هذه الجولة.
 
-### Lumen — هوية تعليمية وواجهات تعلم مستقلة
+### Lumen — سجل حدود تاريخي ملغى بموجب DEC-018
 
-**خط الأساس:** أحدث main commit surfaced في GitHub وقت الفحص: `ed162b0e0af497abc5710d185fa357357baa6ecc`.
+**لقطة تاريخية فقط:** كان رأس `main` المسجل وقت الفحص `ed162b0e0af497abc5710d185fa357357baa6ecc`؛ لا يمثل حالة حية ولا يجيز إعادة الفحص أو المتابعة.
 
-- `backend/app/main.py` يجمع routers مستقلة: auth، two-factor، users، curriculum، quiz، content، classes، SRS، assignments، gamification، reports، LTI، files، billing، notifications، admin.
-- `backend/app/dependencies.py` يدعم Bearer token أو session cookie، ويتحقق من CSRF لطلبات cookie غير الآمنة، مع `require_admin` و`require_teacher`.
-- `backend/app/models/user.py` يستخدم أدواراً عامة على حساب المنصة: `user` و`teacher` و`admin`. هذا ليس نموذج شركة متعدد المستأجرين.
-- نطاق الصفوف التعليمية واضح في `ClassSection.teacher_user_id` و`ClassEnrollment.student_user_id`؛ ملكية الفصل للمعلم وتسجيل الطلاب لا تعادل tenant school/company-wide boundary.
-- `backend/app/routers/files.py` يقيّد الملف بصاحبه عبر `FileAttachment.user_id`، مع أنواع ملفات وتواقيع محددة، حدود حجم وحصص، وفحص ClamAV عند الإعداد التشغيلي اللازم.
-- main يحتوي LTI 1.3 login/launch ومنصات مسجلة تحت `/lti`، وإدارة تسجيل المنصة محمية بـ`require_admin`. لا تُحسب واجهات AGS resource-scoped الجديدة الموجودة في PR #154 ضمن main.
-- لم يظهر في مسارات المنتج التي تمت مراجعتها Model Gateway أو Agent Runtime عام مماثل لما هو موجود في AI Chat App؛ لا ينبغي افتراض أن Lumen يملك واجهة AI Core جاهزة دون جرد services إضافي.
-- **PR #154:** ما زال Open/Draft/Unmerged، HEAD `6c93b49c976245b778800ed63046a2aef321fbb9`، وBase المسجل `5a065c00ff739c21cad06d551c7e3aa51a3d604b`. مقارنة HEAD الفرع بـmain الحالي: **46 commits ahead / 4 behind**، و`mergeable=false`. CI run `43779761820` نجح 4/4 على ذلك HEAD، لكن هذا لا يغطي تغييرات main اللاحقة ولا يثبت تكاملاً فعلياً مع Moodle/Canvas. البوابات المفتوحة كما يسجل PR: at-least-once/uncertain delivery، clock skew بين العمال، retention/encryption لـ`lti_subject` الخام، إثبات same-origin، وMoodle وCanvas Sandbox كل على حدة.
-- **قرار reuse:** احتفظ بملكية Lumen للبيانات التعليمية وLTI؛ أي Agent أو خدمة AI مستقبلية تتلقى فقط سياقاً تعليمياً محدوداً عبر عقد يوافق عليه Lumen، ولا تستخدم اتصالاً مباشراً بقاعدة البيانات أو صلاحيات admin الخاصة بالمنصة.
+- [وصف تاريخي] كان `backend/app/main.py` يجمع routers مستقلة: auth، two-factor، users، curriculum، quiz، content، classes، SRS، assignments، gamification، reports، LTI، files، billing، notifications، admin.
+- [وصف تاريخي] كان `backend/app/dependencies.py` يدعم Bearer token أو session cookie، ويتحقق من CSRF لطلبات cookie غير الآمنة، مع `require_admin` و`require_teacher`.
+- [وصف تاريخي] كان `backend/app/models/user.py` يستخدم أدواراً عامة على حساب المنصة: `user` و`teacher` و`admin`؛ وهذه ملاحظة عن تصميم المشروع الملغى وليست أساساً لأي تكامل.
+- [وصف تاريخي] أظهرت الحقول `ClassSection.teacher_user_id` و`ClassEnrollment.student_user_id` حدود ملكية صفوف تعليمية، لا حدود tenant school/company-wide.
+- [وصف تاريخي] كان `backend/app/routers/files.py` يقيّد الملف بصاحبه عبر `FileAttachment.user_id`، مع أنواع ملفات وتواقيع وحدود حجم وحصص وفحص ClamAV وفق الإعداد وقت اللقطة.
+- [وصف تاريخي] كان `main` يحتوي LTI 1.3 login/launch ومنصات مسجلة تحت `/lti`، وكانت إدارة تسجيل المنصة محمية بـ`require_admin`؛ لم تكن واجهات AGS resource-scoped في PR #154 ضمن ذلك الرأس.
+- لم يظهر في مسارات المنتج التي تمت مراجعتها Model Gateway أو Agent Runtime عام مماثل لما هو موجود في AI Chat App؛ كانت هذه ملاحظة تاريخية عن المشروع الملغى؛ لا واجهة أو جرد أو تكامل مستقبلي.
+- **لقطة PR #154 التاريخية:** كان Open/Draft/Unmerged على HEAD `6c93b49c976245b778800ed63046a2aef321fbb9` وBase `5a065c00ff739c21cad06d551c7e3aa51a3d604b` وقت اللقطة؛ المقارنة المسجلة حينها 46 commits ahead / 4 behind و`mergeable=false`. CI run `43779761820` كان ناجحاً على ذلك الرأس فقط. هذه حالة تاريخية لا تنشئ مراجعة أو دمجاً أو اختبار Moodle/Canvas أو متابعة بعد إلغاء Lumen.
+- **قرار reuse:** تُحفظ ملكية البيانات التعليمية السابقة كحقيقة تاريخية فقط؛ لا Agent أو خدمة AI أو عقد أو تفويض تعليمي مستقبلي ضمن البرنامج.
 
 **مراجع المصدر:**
 - [main.py](https://github.com/HVA09/lumen-learning-platform/blob/ed162b0e0af497abc5710d185fa357357baa6ecc/backend/app/main.py)
@@ -249,20 +253,20 @@
 - [files.py](https://github.com/HVA09/lumen-learning-platform/blob/ed162b0e0af497abc5710d185fa357357baa6ecc/backend/app/routers/files.py)
 - [PR #154](https://github.com/HVA09/lumen-learning-platform/pull/154)
 
-### ERP Global Pro — سياق شركة موثوق، لكن تشغيل تعدد الشركات محجوب
+### ERP Global Pro — سجل جرد تاريخي ملغى بموجب DEC-019
 
-**خط الأساس:** أحدث main commit surfaced في GitHub وقت الفحص: `7bb01d23328a68aae67c659fd6c32b6db033637d`. التطبيق الحالي Flask + SQLite v8؛ PostgreSQL هو هدف انتقال مستقبلي وليس قاعدة التشغيل الحالية.
+**لقطة تاريخية فقط:** كان رأس `main` المسجل وقت الفحص `7bb01d23328a68aae67c659fd6c32b6db033637d`، ووصف التطبيق آنذاك بأنه Flask + SQLite v8؛ هذه ليست حالة حية ولا توجيهاً لفحص أو انتقال أو استعادة.
 
-- `backend/erp/config.py` يثبت `TENANT_DATA_SCOPING_ENABLED=False`.
-- `backend/erp/__init__.py` يضع `g.company` من هوية موثقة، ويمنع المسارات التشغيلية عندما يزيد عدد الشركات عن واحدة والحاجز مغلقاً؛ يرجع 503 برسالة `tenant_isolation_pending`. هذا fail-closed مقصود وليس دليلاً على جاهزية multi-company.
-- `backend/erp/security.py` يضمّن `cid` و`mid` في JWT عند اختيار شركة، ويعيد التحقق من العضوية النشطة والشركة في كل طلب؛ الدور الفعال والصلاحيات يؤخذان من العضوية، لا من الدور العالمي القديم وحده.
-- `backend/erp/services/tenancy.py` يوفر `current_company_id()`، ويطابق أي company context صريح مع `g.company` في HTTP requests؛ خارج الطلب يحتاج سياقاً صريحاً أو حالة شركة واحدة فقط.
-- محرك CRUD العام في `backend/erp/crud.py` يفرض `company_id` في list/get/update/delete، يحقنه من الخادم عند create، ويرفض client-supplied company_id ويقيد التحقق من المراجع بالشركة نفسها.
-- تمت مراجعة عينات من custom APIs: `api/reports.py` يمرر الشركة إلى خدمات التقارير، و`api/data.py` يمررها إلى export/import، و`api/file_objects.py` يستخدم file storage منفصلاً لكل شركة ويقيد list/download/delete بالـcompany context. هذه عينات إيجابية وليست تغطية لكل مسارات SQL والخدمات.
-- لا يزال `roles` catalog مشتركاً/عالمياً وفق `ERP_SECURITY_BASELINE.md` و`ERP_MULTI_TENANT_ARCHITECTURE.md`؛ ويجب جعله tenant-aware قبل تعدد الشركات. كما يلزم تدقيق جميع الخدمات والتقارير وjobs وimports/exports وwebhooks والعمليات المالية والقيود المركبة وRLS. وجود generic CRUD scoped لا يثبت أن كل custom SQL scoped.
-- `backend/scripts/runtime_preflight.py` يسجل صراحة أن multi-company production غير معتمد وأن `TENANT_DATA_SCOPING_ENABLED` يجب أن يبقى False.
-- لم يثبت بعد تشغيل Stage25C preflight على نسخة SQLite v8 فعلية مستعادة من المستخدم؛ لا ETL ولا cutover ولا dual-write ولا تغيير PostgreSQL في هذه الجولة.
-- لم يظهر في البحث الموجه لمسارات main AI Model Gateway أو Agent Runtime داخل ERP. لذلك يظل ERP مالك البيانات المالية والتجارية، ويكون أي استدعاء AI من خلال adapter محدود بعد موافقة عقد الخدمة وعزل الشركة، لا عبر وصول مباشر إلى SQLite.
+- [وصف تاريخي] كان `backend/erp/config.py` يثبت `TENANT_DATA_SCOPING_ENABLED=False` وقت اللقطة.
+- [وصف تاريخي] كان `backend/erp/__init__.py` يضع `g.company` من هوية موثقة، ويمنع بعض المسارات التشغيلية عندما يزيد عدد الشركات عن واحدة والحاجز مغلقاً؛ لا تمثل هذه الملاحظة تقييماً حياً للجاهزية.
+- [لقطة ERP تاريخية ملغاة بموجب DEC-019] كان `backend/erp/security.py` يضمّن `cid` و`mid` في JWT عند اختيار شركة، ويعيد التحقق من العضوية النشطة والشركة في كل طلب؛ لا تمثل هذه المعلومة حالة حية أو تكليفاً.
+- [وصف تاريخي] كان `backend/erp/services/tenancy.py` يوفر `current_company_id()` ويطابق company context صريحاً مع `g.company` في HTTP requests.
+- [وصف تاريخي] أظهر فحص `backend/erp/crud.py` آنذاك فرض `company_id` في list/get/update/delete وحقنه من الخادم عند create ورفض client-supplied company_id.
+- [وصف تاريخي] راجعت اللقطة عينات من custom APIs (`api/reports.py` و`api/data.py` و`api/file_objects.py`)؛ لم تكن هذه العينات تغطية كاملة لكل مسارات SQL والخدمات.
+- [نتيجة تاريخية وقت اللقطة] وُصف `roles` catalog بأنه مشترك/عالمي، وكانت ملاحظات الفحص تشير إلى أن جعله tenant-aware وتدقيق الخدمات والتقارير وjobs وimports/exports وwebhooks والعمليات المالية والقيود المركبة وRLS كانت فجوات مفتوحة حينها. أُلغيت ERP؛ لا تنشئ هذه الفجوات تكليفاً أو متابعة أو معالجة.
+- [وصف تاريخي] كان `backend/scripts/runtime_preflight.py` يسجل أن multi-company production غير معتمد وأن `TENANT_DATA_SCOPING_ENABLED` يجب أن يبقى False وقت الفحص.
+- [فجوة تاريخية ملغاة] لم يكن قد ثبت تشغيل Stage25C preflight على نسخة SQLite v8 مستعادة وقت اللقطة؛ أُلغي ERP، فلا استعادة أو ETL أو cutover أو dual-write أو تغيير PostgreSQL أو متابعة.
+- [لقطة ERP تاريخية ملغاة بموجب DEC-019] لم يظهر Model Gateway أو Agent Runtime في المسارات التي فُحصت آنذاك؛ لا مالك بيانات أو adapter أو موافقة أو استدعاء AI نشط لـERP بعد الإلغاء.
 
 **مراجع المصدر:**
 - [application factory](https://github.com/HVA09/erp-global-pro/blob/7bb01d23328a68aae67c659fd6c32b6db033637d/backend/erp/__init__.py)
@@ -279,11 +283,11 @@
 
 ### قرار معماري لاستخدام النتائج
 
-1. AI Chat App هو المنتج الوحيد من الثلاثة الذي ثبت في هذا التدقيق أن main لديه Agent Runtime وTool Registry وMCP وJobs وRAG جاهزة لإعادة الاستخدام بعد تفويض مالك المورد.
-2. Lumen يظل مالك الهوية التعليمية والبيانات الدراسية؛ واجهته التعليمية وLTI الحالية لا تُستبدل بـAI Core.
-3. ERP يظل مالك سياق الشركة وبيانات الأعمال؛ يبقى التكامل التجاري/المالي محجوباً حتى Stage25C وبوابات العزل/الاستعادة/المراجعة، حتى لو كان هناك بعض tenant-aware APIs الآن.
+1. **لقطة تدقيق تاريخية مؤرخة — قبل DEC-018 وDEC-019:** كان AI Chat App وحده، من المنتجات التي شملها ذلك التدقيق وقتها، موثقاً على `main` بوجود Agent Runtime وTool Registry وMCP وJobs وRAG قابلة لإعادة الاستخدام بعد تفويض مالك المورد. هذا استنتاج تاريخي محدود بتاريخ ونطاق التدقيق، وليس مقارنة حالية بين المسارات النشطة أو إثباتاً لحالة AI Core.
+2. [سجل تاريخي قبل DEC-018] كانت Lumen تملك الهوية التعليمية والبيانات الدراسية؛ انتهت تلك الملكية التشغيلية بإلغاء المشروع. لا يوجد مالك نشط أو علاقة تشغيلية حالية أو واجهة تعليمية/LTI ضمن المنظومة الثلاثية، ولا تُنشأ بدائل أو تكاملات.
+3. [سجل تاريخي قبل DEC-019] كان ERP يملك سياق الشركة وبيانات الأعمال. أُلغي المشروع نهائياً؛ لا مالك نشط ولا مصدر بيانات ولا تكامل تجاري/مالي حالي أو مستقبلي ضمن المنظومة. إشارات Stage25C وواجهات tenant-aware في الوثائق القديمة تاريخية وملغاة، ولا تمثل بوابة أو شرطاً أو مساراً يمكن استئنافه.
 4. لا توحيد لرقم user ID أو company ID بين المنتجات، ولا مشاركة JWT/session. عند بناء العقود، يكون مرجع الهوية (issuer + subject) منفصلاً عن معرّفات الموارد المحلية، ويُفوض المنتج المالك كل طلب على حدة.
-5. لا يُنشأ مستودع AI Core الآن؛ يمكن أن تكون طبقة adapter/Model API مرحلة لاحقة، لكن CORE-001 يبقى In Progress حتى اكتمال الجرد المتبقي واختبار العقود الفعلية.
+5. **قرار تاريخي في لقطة التدقيق السابقة:** أوصى ذلك التقييم بعدم إنشاء مستودع AI Core في حينه، واعتبر طبقة adapter/Model API عملاً لاحقاً. هذه التوصية مؤرشفة وغير نافذة ولا تمثل توجيهاً حالياً أو تأجيلاً قائماً. مستودع `HVA09/a-core` موجود ضمن مسار AI Core النشط؛ ويُحدد نطاق العمل الحالي ومراجعته من وثيقة النطاق الثلاثي `docs/UNIFIED_SCOPE_3_WORKSTREAMS_2026-12-05.md` وسجل المهام الحالي، لا من توصية اللقطة القديمة. لا يستنتج هذا الجرد وحده حالة تنفيذ أو اعتماد أي مكوّن داخل المستودع. يظل CORE-001 وفق حالته ومعيار قبوله المسجلين في `docs/TASK_REGISTER.md`.
 
 
 ## 14. جرد أدوات Agent Runtime الفعلية — 2026-11-17
@@ -372,7 +376,7 @@
 2. حافظ على مصادر المعرفة منفصلة: personal/workspace/project/assistant، وعلى ملكية الملف والصلاحية الحالية عند ingestion وretrieval وdeletion.
 3. استخدم UserMemory وProjectMemory الحاليين عبر API/adapter يلتزم بنطاق المالك؛ لا تجمع الذاكرتين في حقل عام أو مخزن موحد بلا scope.
 4. لا تعتبر memory-suggestion API أو RAG evaluation benchmark من PR #665 منشورة؛ PR #665 ما زال Draft.
-5. لا يُنقل محتوى Lumen أو ERP إلى هذا RAG قبل عقود service-to-service وتفويض المنتج المالك وتصنيف retention/deletion واختبارات عدم تسرب tenant.
+5. بموجب DEC-018 وDEC-019، يُحظر نقل أو إدخال أو فهرسة أي محتوى من Lumen أو ERP في هذا RAG أو أي مخزن معرفة أو تكامل حالي أو مستقبلي. لا تنشأ عقود service-to-service أو تفويضات أو بوابات أو بدائل لهذا الغرض؛ وأي روابط أو أوصاف للمحتوى تبقى سجلاً تاريخياً فقط.
 6. قبل إعلان S4-08 Verified، أغلق #724 أو اعتمد سياسة واضحة لا توسّع نطاق الملفات بصمت، وأضف اختبار FileChunk cascade بعد حذف المرفق، ثم حدد سياسة retention/export/deletion على مستوى المنتج.
 
 **حالة S4-08:** جرد capabilities والحدود الحالية مكتمل توثيقياً، لكن المهمة تبقى In Progress؛ Issue #724 وغياب اختبار cascade deletion شامل، واستكمال retention contracts عبر المنتجات، تمنع تحويلها إلى Done. لم تُرسل أي طلبات embeddings حقيقية ولم تُعد فهرسة ملفات إنتاج ولم تُحذف بيانات.
@@ -451,11 +455,11 @@
 **الحالة:** قرار retention المقترح قيد المراجعة، وليس سياسة إنتاجية معتمدة بعد. لا تغلق Issue #724 قبل قبول السلوك واكتمال CI/CodeQL والمراجعة.
 
 
-## 18. ملخص الحالة الحالية والتحقق المتقاطع — 17 نوفمبر 2026
+## 18. ملخص الحالة التاريخية والتحقق المتقاطع — 17 نوفمبر 2026
 
-**مصدر الحقيقة الحالي:** AI Chat App `main = 6645b0502daa6922040ee4c6bb5c281ed59ef366`.
+**مصدر الحقيقة في لقطة 17 نوفمبر فقط:** AI Chat App `main = 6645b0502daa6922040ee4c6bb5c281ed59ef366`؛ ليس رأساً حياً ولا يغني عن فحص main الحالي عند أي عمل ضمن CHAT.
 
-| المسألة | الحالة الحالية المثبتة | الحد المتبقي |
+| المسألة | الحالة المثبتة وقت اللقطة التاريخية | الحد الذي كان مسجلاً حينها |
 |---|---|---|
 | MCP global role gate — Issue #719 / PR #721 | PR #721 مدمج؛ Issue #719 مغلقة؛ CI #43972899224 وCodeQL #43972899294 نجحا على رأس الدمج. | MCP لا يزال `MCP_ENABLED=False` افتراضياً؛ لم يتم تشغيل خادم MCP. لا توجد connector grants منفصلة على مستوى المستخدم/Workspace. |
 | Project tool ACL — Issue #720 / PR #722 | PR #722 مدمج؛ Issue #720 مغلقة؛ CI #43974707209 وCodeQL #43974707148 نجحا. | يقتصر الاستنتاج على أدوات ملفات المشاريع المحددة والاختبارات الموثقة، ولا يعني إغلاق جميع مراجعات الصلاحيات. |
@@ -463,43 +467,43 @@
 | Project attachment retention — Issue #724 / PR #725 | Issue #724 مفتوحة؛ PR #725 Draft/Open/Unmerged عند HEAD `f75ceefe790538b96be071c4c86b4e072f25e626`؛ CI #43990553917 وCodeQL #43990553931 نجحا. | ينتظر مراجعة واعتماد مالك المنتج لسياسة Retain privately؛ لا يُعامل كسياسة إنتاجية ولا كتغيير منشور. |
 | Embedding/RAG bulk changes — PR #665 | PR #665 Draft/Open/Unmerged، `mergeable=false`؛ مرشحات التقييم الموجودة فيه ليست على main. | لا دمج جماعي ولا ادعاء بنتائج benchmark حية؛ يُفكك العمل فقط بعد مراجعة كل تغيير وتبعياته. |
 
-**قاعدة القراءة:** الأقسام 2.1 و7 لقطات تاريخية متعمدة، والأقسام اللاحقة تضيف الأدلة بالترتيب الزمني. عند التعارض، تكون حالة `main` وPR/CI الحاليين الموثقين في هذا الملخص أعلى سلطة من لقطة سابقة. لا تُسجل خاصية على أنها منشورة لمجرد أن PR أو التصميم موجود.
+**قاعدة قراءة الأرشيف:** الأقسام 18–21 لقطات مؤرخة في 17 نوفمبر 2026 وليست حالة تشغيلية حالية. تفاصيل AI Chat App فيها تاريخية وتحتاج تحققاً من مستودعه قبل أي قرار CHAT؛ أما تفاصيل Lumen فتُحفظ للتدقيق فقط وأُلغي المشروع بموجب DEC-018، فلا تنشئ متابعة أو مراجعة أو تعديلاً.
 
 
 
-## 19. تحديث Lumen بعد PR #162 — 17 نوفمبر 2026
+## 19. سجل تاريخي ملغى — Lumen بعد PR #162 (17 نوفمبر 2026)
 
-**أحدث خط أساس Lumen:** main `18928282deff93ca9680d30d937ad72675f04cfa` بعد دمج PR #162.
+**لقطة تاريخية فقط:** كان رأس Lumen `main` المسجل `18928282deff93ca9680d30d937ad72675f04cfa` بعد دمج PR #162؛ لا يمثل حالة حية ولا يجيز متابعة المشروع الملغى.
 
-- أصلح PR #162 مسار `POST /classes/join`: أصبح يشترط `UserRole.user`، ويعيد 403 لحسابي teacher/admin قبل حجز rate-limit أو إنشاء ClassEnrollment.
-- أضاف الاختبار `test_only_student_role_can_join_class` الذي يثبت رفض teacher/admin بلا أثر جانبي، ثم نجاح student.
-- CI run #44018148362 اكتمل بنجاح: Backend tests، Frontend tests and production build، Browser E2E، Full Git history secret scan.
-- **حالة الحوكمة:** LUM-008 Done؛ S1-02 يبقى In Progress لأن المراجعة الأوسع لكل مسارات الأدوار وIDOR لم تُغلق بعد.
-- لم يتضمن PR #162 migration أو schema change أو تغيير بيانات أو إعدادات تشغيل أو نشر.
+- [نتيجة تاريخية] أصلح PR #162 مسار `POST /classes/join` في الرأس المسجل آنذاك، وكان يشترط `UserRole.user` ويرفض teacher/admin قبل حجز rate-limit أو إنشاء ClassEnrollment.
+- [نتيجة تاريخية] أضاف PR #162 الاختبار `test_only_student_role_can_join_class`.
+- [نتيجة تاريخية] اكتمل CI run #44018148362 على الرأس المحدد آنذاك؛ لا يمثل ذلك فحصاً حالياً.
+- [حالة تاريخية أُلغيت] كان السجل يعرض LUM-008 Done وS1-02 In Progress؛ أُلغيت أعمال Lumen غير المكتملة بموجب DEC-018، ولا تبقى متابعة أو معالجة أو قرار مالك مطلوب.
+- [حدود أثر تاريخية] لم يتضمن PR #162 migration أو schema change أو تغيير بيانات أو إعدادات تشغيل أو نشر.
 
-الأقسام السابقة في هذه الوثيقة التي تشير إلى Lumen main `ed162b0e0af497abc5710d185fa357357baa6ecc` تسجل خط أساس تدقيق 17 نوفمبر قبل PR #162؛ لا تستخدمها بوصفها الرأس الحي الأحدث.
+الأقسام السابقة واللاحقة التي تشير إلى Lumen تحفظ أدلة مؤرخة فقط؛ لا يُعاد فحصها أو تحديثها أو استخدامها لإنشاء عمل بعد DEC-018.
 
 
-## 20. تحديث تدقيق Lumen بعد PR #162/#163/#164 — 17 نوفمبر 2026
+## 20. سجل تدقيق تاريخي ملغى — Lumen بعد PR #162/#163/#164 (17 نوفمبر 2026)
 
-**أحدث main المتحقق:** `a386ead55935edd9cfe2c51f109ab894629985cb`. هذا التحديث لا يعدل اللقطات السابقة التي كانت على `ed162b0e0af497abc5710d185fa357357baa6ecc`؛ بل يضيف دليل التغييرات بعد ذلك الرأس.
+**لقطة تاريخية فقط:** كان رأس `main` المسجل `a386ead55935edd9cfe2c51f109ab894629985cb`؛ يحفظ هذا القسم الأدلة اللاحقة للرأس الأقدم، ولا يمثل حالة حية أو تكليفاً.
 
-- **PR #162 — class join:** قصر `POST /classes/join` على `UserRole.user`، ويرفض teacher/admin قبل rate-limit أو إنشاء `ClassEnrollment`. CI #44018148362 نجح 4/4.
-- **PR #163 — assignment submit:** قصر `/assignments/{id}/submit` على student account، مع اختبارات رفض teacher/admin دون side effects ونجاح الطالب المسجل. CI #44019697516 نجح 4/4؛ دمج الرأس عند `a386ead55935edd9cfe2c51f109ab894629985cb`.
-- **PR #164 — last active administrator:** مفتوح على branch `fix/security-preserve-active-admin-20261117`، HEAD `055c9104257f8a86f6cf1aaedbd10c3295c2c50e`، base `a386ead55935edd9cfe2c51f109ab894629985cb`. يضيف قفلاً معاملاتيّاً مشتركاً لمجموعة المديرين النشطين ويمنع حذف/تعطيل/خفض آخر مدير نشط من مسارات profile/admin، ويوسع bootstrap للاستعادة إذا لم يوجد مدير نشط، ويضيف اختبارات انحدار ودليل `ADMIN_RECOVERY_RUNBOOK.md`.
-- **حالة CI على HEAD أعلاه:** Gitleaks PR-range scan وفحص جميع refs/full history/archive نجحا، وFrontend tests/production build نجحت؛ Backend tests وBrowser E2E ما زالا قيد التنفيذ في run #44147071335. لا merge ولا ادعاء بأن main محمي حتى تكمل الوظائف الأربع وتُدمج PR.
-- **حدود S1-02 / LUM-010:** PR #164 يعالج حذف آخر admin فقط؛ لا يحسم سياسة ملكية تحديث/حذف الأسئلة والدروس بين المعلمين، ولا يكمل جرد جميع endpoints وUI أو اختبارات cross-teacher IDOR. تبقى S1-02 وLUM-010 In Progress.
+- [نتيجة تاريخية] كان PR #162 قد قصر `POST /classes/join` على `UserRole.user`، ورفض teacher/admin قبل rate-limit أو إنشاء `ClassEnrollment`؛ ونجح CI #44018148362 على ذلك الرأس.
+- [نتيجة تاريخية] كان PR #163 قد قصر `/assignments/{id}/submit` على student account، وأضاف اختبارات رفض teacher/admin دون side effects ونجاح الطالب المسجل؛ ونجح CI #44019697516 4/4، وسُجل دمج الرأس عند `a386ead55935edd9cfe2c51f109ab894629985cb`.
+- [لقطة تاريخية] كان PR #164 مفتوحاً على branch `fix/security-preserve-active-admin-20261117`، HEAD `055c9104257f8a86f6cf1aaedbd10c3295c2c50e`، وbase `a386ead55935edd9cfe2c51f109ab894629985cb`. كانت خطته إضافة قفل معاملاتي لمجموعة المديرين النشطين ومنع حذف/تعطيل/خفض آخر مدير، مع تحديث bootstrap واختبارات ودليل `ADMIN_RECOVERY_RUNBOOK.md`.
+- [حالة CI تاريخية على HEAD أعلاه] نجح Gitleaks PR-range scan وفحص refs/full history/archive وFrontend tests/production build؛ وكانت Backend tests وBrowser E2E قيد التنفيذ في run #44147071335 وقت اللقطة. لا تمثل هذه الحالة فحصاً حالياً.
+- [فجوات تاريخية أُلغيت بموجب DEC-018] كان PR #164 يعالج حذف آخر admin فقط، ولم يكن يحسم سياسة ملكية تحديث/حذف الأسئلة والدروس أو جرد endpoints/UI أو اختبارات cross-teacher IDOR؛ أُلغيت S1-02 وLUM-010 ولا تبقى أعمال مفتوحة.
 - لم تُجر أي عملية على قاعدة إنتاج أو حساب فعلي، ولم يحدث promotion أو deployment أو migration أو تغيير secrets أو runtime settings.
 
 
-## 21. نتيجة دمج حماية آخر مدير نشط — Lumen PR #164 — 17 نوفمبر 2026
+## 21. سجل تاريخي — نتيجة دمج حماية آخر مدير نشط في Lumen PR #164 (17 نوفمبر 2026)
 
-**الحالة النهائية:** مدمج في Lumen main عند `fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8`، والـparent هو `a386ead55935edd9cfe2c51f109ab894629985cb`.
+**النتيجة التاريخية المسجلة:** كان PR #164 مدمجاً في Lumen main عند `fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8`؛ هذه معلومة تدقيق فقط وليست متابعة حالية.
 
-- PR [#164](https://github.com/HVA09/lumen-learning-platform/pull/164) دمج Squash بعد إصلاح P2 race finding: roster lock يؤخذ قبل قراءة target عند تغيير الدور/الحالة أو الحذف؛ actor وtarget يعاد قراءتهما من DB باستخدام `with_for_update()` و`populate_existing()`؛ حذف الحساب الشخصي يعيد قراءة الحساب ويتحقق من النشاط وtoken_version بعد القفل.
-- **CI run #44149632805** نجح بالكامل على exact head `cb5d896d34bdcd518afa7fdbcd60e5c85a5a120c`: Backend tests، Frontend tests + production build، Browser E2E، Full Git history secret scan.
-- مراجعة Codex وجدت سباقاً في قراءة دور الهدف قبل القفل. أُصلح هذا السباق، أضيفت اختبارات race regression لترقية الهدف/خفض المنفّذ في update/delete/self-delete، ثم تم الرد على finding وحلّ review thread بعد نجاح الفحوص.
-- أضيف `backend/app/admin_guard.py` كقفل مشترك transaction-scoped في PostgreSQL؛ ويستخدمه admin/profile/bootstrap. أضيف `docs/ADMIN_RECOVERY_RUNBOOK.md`، كما أصبح bootstrap يسمح بالاستعادة عند عدم وجود أي مدير نشط حتى لو بقيت سجلات admin غير نشطة.
-- **حدود الأثر:** لا migrations أو schema changes، لا تعديل سجلات/حسابات إنتاج، لا تشغيل أمر bootstrap أو استعادة مدير فعلي، لا أسرار أو إعدادات runtime أو deployment.
-- **ما يبقى في LUM-010 / S1-02:** قرار مالك المنتج بشأن إدارة الأسئلة والدروس: هل المحتوى مشترك بين كل المعلمين أم owner-scoped؟ مسارات update/delete في `content.py` لا تطبق حالياً تحقق منشئ المورد، والاختبارات cross-teacher غير موجودة. يبقى هذا القرار واختبارات IDOR وجرد endpoints/UI مفتوحاً؛ دمج #164 لا يغلق LUM-010 أو S1-02 بالكامل.
-- **تبعيات Lumen الأخرى:** PR #154 ما زال Open + Draft + `mergeable=false`، 46 ahead / 7 behind؛ يحتاج rebase وCI ومختبري Moodle/Canvas وبوابات الخصوصية والتوقيت/العمال. أُغلق PR #160 التوثيقي القديم كمستبدل؛ PR #165 هو تحديث الوثائق الحالي المبني على main `fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8`، مقارنة 3 ahead / 0 behind، وCI #44154286229 نجح 4/4. PR #165 ما زال Open/Unmerged وينتظر المراجعة والدمج.
+- [نتيجة تاريخية] دُمج PR [#164](https://github.com/HVA09/lumen-learning-platform/pull/164) بطريقة Squash بعد إصلاح P2 race finding: كان roster lock يؤخذ قبل قراءة target، وكان actor وtarget يعاد قراءتهما من DB باستخدام `with_for_update()` و`populate_existing()`.
+- [نتيجة CI تاريخية] نجح CI run #44149632805 على exact head `cb5d896d34bdcd518afa7fdbcd60e5c85a5a120c`.
+- [نتيجة تاريخية] وجدت مراجعة Codex سباقاً في قراءة دور الهدف قبل القفل؛ أُصلح وأضيفت اختبارات race regression، ثم سُجل الرد على finding وحلّ review thread.
+- [نتيجة تاريخية] أُضيف `backend/app/admin_guard.py` كقفل transaction-scoped في PostgreSQL، وكان يُستخدم في admin/profile/bootstrap؛ كما أُضيف `docs/ADMIN_RECOVERY_RUNBOOK.md` وسُجل تحديث bootstrap للاستعادة عند عدم وجود مدير نشط.
+- [حدود أثر تاريخية] لم تُجر migrations أو schema changes، ولم تُعدّل سجلات/حسابات إنتاج، ولم يُشغّل bootstrap أو استُعد مدير فعلي، ولم تتغير أسرار أو إعدادات runtime أو deployment.
+- [فجوة تاريخية أُلغيت بموجب DEC-018] كان LUM-010 / S1-02 يسجل قرار ملكية الأسئلة والدروس واختبارات IDOR وجرد endpoints/UI كعمل غير مكتمل؛ أُلغيت هذه الأعمال ولا تنشئ قراراً أو اختباراً أو متابعة.
+- [لقطة PRs تاريخية ملغاة بموجب DEC-018] كانت حالة PR #154 تتضمن Draft وبوابات Moodle/Canvas والخصوصية؛ وكان PR #165 تحديثاً توثيقياً مفتوحاً في اللقطة. لا rebase أو CI أو مراجعة أو دمج أو متابعة لأي PR في مستودع Lumen بعد الإلغاء.

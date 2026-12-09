@@ -1,9 +1,15 @@
+> **تحديث حاكم — DEC-018 وDEC-019 (2026-12-05):** أُلغي Lumen وERP (cancelled DEC-019) نهائياً. أي ظهور لهما في هذه الوثيقة تاريخي/أرشيفي فقط؛ لا مشروع نشط أو مسار أو تبعية أو عقد أو هوية أو جهة موافقة أو متابعة مستقبلية. لا تُنفذ أي توصية قديمة تخصهما ولا يُعدّل مستودعاهما أو بياناتهما.
+
+---
+
+---
+
 # تصميم Model Gateway وكتالوج النماذج — AI Core
 
-- **المعرف:** S4-04 ضمن خارطة المراحل الخمس.
-- **الحالة:** Design baseline documented — لا خدمة أو API Gateway منفذة.
+- **المعرف التاريخي:** S4-04 ضمن خارطة المراحل الخمس الملغاة؛ لا يمثل تكليفاً نشطاً.
+- **الحالة:** ملاحظات تصميم تاريخية؛ لا خدمة أو API Gateway منفذة أو معتمدة.
 - **التاريخ:** 2026-11-17.
-- **المبدأ:** إعادة استخدام طبقة مزودي AI الموجودة في AI Chat App كمرجع تطبيقي، دون نسخ Runtime أو جعله اعتماداً إلزامياً لـLumen أو ERP.
+- **المبدأ:** إعادة استخدام طبقة مزودي AI الموجودة في AI Chat App كمرجع تطبيقي، دون نسخ Runtime أو جعله اعتماداً إلزامياً لأي منتج.
 - **قرار النموذج:** لا يوجد نموذج محدد أو benchmark مقبول في هذه الوثيقة.
 
 ## 1. الهدف وحدود المسؤولية
@@ -24,7 +30,7 @@
 - تنفيذ أدوات Agent أو MCP أو أوامر Linux/Cloud أو أفعال مالية.
 - إدارة RAG/Memory أو vector stores؛ تلك تبقى خدمات يملكها المنتج أو عقداً منفصلاً.
 - احتساب الفاتورة التجارية للمستخدم النهائي أو تجاوز حصص المنتج.
-- توحيد قواعد بيانات Lumen وAI Chat App وERP.
+- (تصور تاريخي ملغى بموجب DEC-018 وDEC-019 فقط) توحيد قواعد بيانات Lumen وAI Chat App وERP؛ لا يمثل مسؤولية أو هدفاً أو تكاملاً حالياً.
 
 **قاعدة الاستقلال:** يستطيع كل منتج الاستمرار في عملياته الأساسية عند تعطل AI Core. ويظل AI Chat App قادراً على استخدام provider factory المحلية حتى يعتمد مسار انتقال اختياري ومثبت.
 
@@ -56,7 +62,7 @@
 ## 3. الطبقات المقترحة
 
 ```text
-Product Adapter (Lumen / AI Chat App / ERP)
+Product Adapter (AI Chat App only)
   ├─ authenticates end user in its own product
   ├─ enforces resource ownership + product quotas
   ├─ constructs minimum required context
@@ -191,16 +197,16 @@ Approved Provider Endpoint / Isolated Local Runtime
 | `status` | active / preview / deprecated / disabled |
 | `fallback_group` | مجموعة بدائل متوافقة policy/capability وليست fallback عشوائياً |
 
-**عدم افتراض نموذج:** لا نسجل model alias فعلياً أو provider default حتى تنتهي S4-03 من مراجعة الترخيص والعتاد والجودة والخصوصية والbenchmark.
+**عدم افتراض نموذج — شرط تاريخي غير نافذ:** كان التصميم القديم يربط تسجيل model alias أو provider default بإكمال مراجعة S4-03 للترخيص والعتاد والجودة والخصوصية والbenchmark. أُلغيت مرجعية مراحل S4؛ لا يمثل هذا شرطاً حالياً ولا يحيي S4-03. أي تقييم أو تسجيل حالي يجب أن يستند إلى مهمة نشطة محددة في `docs/TASK_REGISTER.md` ومعيار قبول صريح ومعتمد لها، دون افتراض اختيار نموذج أو مزود أو تنفيذ غير مثبت.
 
 ## 6. Service identity والتفويض
 
-1. لكل منتج service principal مستقل، مثل `lumen-adapter` و`ai-chat-adapter` و`erp-adapter`، مع issuer/audience/scopes قصيرة العمر وإلغاء قابل للتحقق.
+1. أي service principal مقترح لواجهات AI Chat App يقتصر على مستهلك مصرح ونطاق ضيق؛ أمثلة ERP القديمة في النسخ السابقة تاريخية وملغاة.
 2. credential الخاص بالمستهلك يثبت هوية الخدمة فقط؛ لا يمنحها حق الوصول إلى أي student/project/company record تلقائياً.
 3. المنتج المالك يتحقق من المستخدم والموارد قبل طلب الاستدلال، ويمرر أقل سياق ممكن. عند الحاجة إلى delegated actor، يُمرر عبر claims موقعة من issuer معروف، لا عبر `user_id` في JSON.
 4. scopes تكون على العمليات مثل `model.generate` و`model.stream` و`model.vision` و`model.tools.propose`؛ لا تمنح scope التنفيذ `tools.execute`.
-5. ERP لا يرسل سجلات تجارية/مالية إلى Gateway حتى إغلاق Stage25C وtenant isolation وrestore/rollback gates؛ يبقى `TENANT_DATA_SCOPING_ENABLED=False`.
-6. Lumen لا يرسل بيانات طالب/درجات/محتوى مقرر إلا بموافقة سياسة Lumen وتصنيف البيانات والغرض والتفويض؛ لا تستخدم صلاحية admin للمنصة كاعتماد خدمة.
+5. [قيد تاريخي ملغى] كانت بيانات ERP محكومة ببوابات Stage25C وtenant isolation؛ أُلغي ERP بموجب DEC-019 ولا توجد بوابة أو تكامل أو إرسال بيانات له.
+6. لا توجد بيانات طالب/درجات أو محتوى تعليمي في نطاق المنظومة النشط بعد DEC-018؛ لا تنشأ هوية أو موافقة أو تفويض للمشروع الملغى.
 7. AI Chat App يحتفظ بالجلسة وWorkspace quota وملكية الملفات وAgent execution؛ لا تتحول service identity إلى بديل عن user authorization.
 
 ## 7. Routing وRetries وFallback
@@ -257,7 +263,7 @@ Approved Provider Endpoint / Isolated Local Runtime
 | G2 — catalog | إعداد model aliases وcapability/consumer/data policy دون كشف provider secrets | model authorization tests + admin-only configuration |
 | G3 — optional Gateway | تنفيذ adapter داخلي اختياري أو خدمة مستقلة صغيرة داخل AI Core بعد إثبات حاجة الفصل | staging/disposable tests، CI/CodeQL، failure isolation |
 | G4 — consumer pilot | تجربة مستهلك واحد بعد اعتماد service principal والبيانات والcontract tests | opt-in rollback؛ المنتج يعمل دون Gateway |
-| G5 — expansion | إضافة Lumen أو ERP فقط بموافقة المالك وبعد data/tenant gates | provider/consumer tests وفحوص الخصوصية والعزل والفشل |
+| G5 — expansion | أي توسع محتمل يقتصر على نطاق CHAT/CORE/GOV ويحتاج قراراً مستقلاً؛ لا إضافة ERP أو Lumen الملغيين | اختبارات provider/consumer وفحوص الخصوصية والعزل والفشل |
 
 ## 11. اختبارات القبول الإلزامية
 
@@ -275,8 +281,8 @@ Approved Provider Endpoint / Isolated Local Runtime
 
 1. لم يُحسم اختيار نموذج مفتوح الأوزان أو مزود مستضاف؛ ذلك S4-03 وليس S4-04.
 2. لم يُحسم هل Gateway مكتبة داخل AI Core أو خدمة منفصلة؛ لا تنشئ service deployment قبل قياس الحاجة.
-3. لم تُعتمد service principals أو issuer/audience أو key rotation؛ يتطلب ذلك S5-03.
-4. لم تُعتمد data classification/residency لكل provider؛ يتطلب ذلك S5-05 وموافقة مالكي المنتجات.
+3. لم تُعتمد service principals أو issuer/audience أو key rotation في التصميم التاريخي؛ لا تنشئ إحالة S5-03 تكليفاً حالياً.
+4. لم تُعتمد data classification/residency لكل provider في التصميم التاريخي؛ إحالة S5-05 قديمة وغير نافذة.
 5. capability parity بين Anthropic/OpenAI-compatible/Gemini غير مثبت لكل tool/vision/structured operation.
 6. تكلفة بعض النماذج قد تبقى مجهولة؛ لا تسعير تقديري.
 7. لا توجد consumer/provider contract tests بين المنتجات حتى الآن.

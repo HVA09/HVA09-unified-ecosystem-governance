@@ -1,7 +1,13 @@
+> **تحديث حاكم — DEC-018 وDEC-019 (2026-12-05):** أُلغي Lumen وERP نهائياً. أي ظهور لهما في هذه الوثيقة تاريخي/أرشيفي فقط؛ لا مشروع نشط أو مسار أو تبعية أو عقد أو هوية أو جهة موافقة أو متابعة مستقبلية. لا تُنفذ أي توصية قديمة تخصهما ولا يُعدّل مستودعاهما أو بياناتهما.
+
+---
+
+---
+
 # نموذج التفويض الموحد بين المنتجات — RBAC/ABAC
 
-- **المعرف:** S5-04 ضمن خارطة المراحل الخمس.
-- **الحالة:** Design baseline — لا policy engine مركزي أو enforcement مشترك منفذ.
+- **المعرف التاريخي:** S5-04 ضمن خارطة المراحل الخمس الملغاة؛ لا يمثل تكليفاً نشطاً.
+- **الحالة:** تصميم تاريخي؛ لا policy engine مركزي أو enforcement مشترك منفذ أو معتمد.
 - **التاريخ:** 2026-11-17.
 - **الهدف:** توحيد طريقة وصف قرار التفويض، لا توحيد أدوار التطبيقات أو نقل سلطة القرار من مالك المورد.
 
@@ -17,7 +23,7 @@
 
 ## 2. الحقائق الفعلية لكل منتج
 
-### 2.1 Lumen
+### 2.1 Lumen — نموذج تاريخي ملغى بموجب DEC-018
 
 **المصدر:** Lumen main الحالي بعد PR #164: `fe3a87591a6a6c5f909b0dba162cdd8b4ba47ce8`.
 
@@ -42,7 +48,7 @@
 - `can_read_project`, `can_edit_project`, `can_manage_project` تحدد نطاق المشروع؛ أدوات الملفات تعيد فحص ACL عند التنفيذ.
 - global MCP مقيد حالياً لـapplication admins؛ هذه قاعدة connector عامة وليست دوراً ينتقل إلى المنتجات الأخرى.
 
-### 2.3 ERP Global Pro
+### 2.3 ERP Global Pro — نموذج تاريخي ملغى بموجب DEC-019
 
 **المصدر:** main `7bb01d23328a68aae67c659fd6c32b6db033637d`.
 
@@ -50,7 +56,7 @@
 - سجل تعريفات `roles` والـpermission templates ما زال مشتركاً على مستوى التطبيق، حتى لو كان assignment للدور داخل membership؛ يجب جعله tenant-aware قبل multi-company.
 - أدوار seed الحالية تشمل `admin`, `accountant`, `sales`, `warehouse`, `hr`, `viewer`، وصلاحياتها نصوص module/action مثل `sales.*`, `reports.read`, `inventory.*`؛ `admin` يملك wildcard داخل ERP فقط، لا عبر المنظومة.
 - `cid` و`mid` يثبتان سياق العضوية في JWT ERP التفاعلي، ويعاد التحقق منهما على كل request.
-- `TENANT_DATA_SCOPING_ENABLED=False`; العمليات التشغيلية ترفض fail-closed عندما يوجد أكثر من شركة. لا اعتماد على ERP scopes في تكامل خارجي قبل إغلاق بوابات Stage25.
+- [قيد ERP تاريخي ملغى] كان `TENANT_DATA_SCOPING_ENABLED=False` وكانت العمليات التشغيلية ترفض fail-closed عند وجود أكثر من شركة؛ لا اعتماد على ERP scopes أو تكامل خارجي بعد DEC-019.
 
 ## 3. عقد قرار موحد
 
@@ -73,12 +79,12 @@
 
 | النطاق | مثال | القاعدة |
 |---|---|---|
-| Public product content | قائمة موضوعات Lumen المنشورة | يمكن السماح بالقراءة دون user context إذا قرر المالك أنها عامة |
+| Public product content (historical Lumen snapshot) | قائمة موضوعات Lumen المنشورة | سياسة تاريخية؛ لا محتوى أو API أو قرار نشر نشط بعد DEC-018 |
 | User-private | ملف أو محادثة شخصية | المالك فقط، أو تفويض صريح يراجعه المنتج المالك |
-| Class | صف Lumen | teacher owner/admin لإدارة الصف؛ الطالب عبر enrollment؛ لا تسرب بيانات زملاء الصف |
+| Class (historical Lumen snapshot) | صف Lumen | وصف تاريخي لحدود teacher/admin/enrollment؛ لا صفوف أو صلاحيات أو مسؤوليات حالية |
 | Workspace | Workspace AI Chat | membership + workspace permission؛ لا يكفي امتلاك user token فقط |
 | Project | Workspace Project | owner أو ProjectMember ACL أو `projects.manage`؛ لا ترث صلاحية Workspace تلقائياً دون سياسة المنتج |
-| Company | ERP records | active membership + company context + resource permission؛ لا تُفتح عمليات multi-company حالياً |
+| Company | ERP records (historical only; cancelled DEC-019) | active membership + company context + resource permission؛ لا تُفتح عمليات multi-company حالياً |
 | Platform-admin | إعدادات النظام/الموصلات العامة | صلاحية محلية للتطبيق؛ لا تمتد عبر المنتجات |
 
 ## 5. خوارزمية قرار مقترحة
@@ -146,12 +152,12 @@
 |---|---|
 | Lumen teacher token إلى AI Chat workspace API | deny ما لم يوجد service identity وdelegation صالحان منفصلان |
 | AI Chat personal API key إلى ERP | deny كاعتماد خدمة؛ المفتاح لا يمثل service principal |
-| ERP user JWT إلى Lumen | deny كهوية عبر منتج؛ JWT لا يُعاد تفسيره خارج ERP |
+| ERP user JWT إلى المشروع التعليمي الملغى | deny كهوية عبر منتج؛ JWT لا يُعاد تفسيره خارج ERP |
 | تبديل user_id أو company_id أو workspace_id في body | لا يغيّر principal أو النطاق؛ server-side lookup يحسم |
 | نفس الرقم في قاعدتين مختلفتين | لا تطابق تلقائي بسبب اختلاف issuer/namespace |
 | عضو workspace بلا project membership | لا وصول project إلا وفق ACL صريح أو projects.manage |
 | Lumen student خارج enrollment | لا بيانات صف أو تقدم طالب آخر |
-| ERP membership revoked أو suspended company | deny في الطلب التالي |
+| ERP membership revoked أو suspended company (historical only; no active tenant) | deny في الطلب التالي |
 | service scope صحيح مع user permission مفقود | deny |
 | user permission صحيح لكن service audience خطأ | deny |
 | T3 action دون approval reference | approval_required/deny، لا تنفيذ |
@@ -163,16 +169,16 @@
 - لا دمج RBAC catalogs بين المنتجات أو نقل user/company IDs.
 - لا token issuer أو signing keys أو service principals فعلية.
 - لا تجاوز ERP `TENANT_DATA_SCOPING_ENABLED=False`.
-- لا منح AI Core وصولاً مباشراً إلى قواعد Lumen أو AI Chat App أو ERP.
+- لا منح AI Core وصولاً مباشراً إلى قواعد بيانات المشاريع الملغاة؛ يقتصر النطاق النشط على AI Chat App.
 - لا تفعيل أدوات T2/T3 أو MCP خارجي عبر منتجات أخرى.
 
-## 12. بوابات إتمام S5-04
+## 12. بوابات S5-04 التاريخية — ملغاة
 
-1. موافقة مالكي المنتجات على mapping المحلي للـroles/resources/actions.
-2. ربط service/delegation contract بـS5-03 وAPI contract IDs في S5-02.
-3. توثيق ABAC attributes ومصادر موثوقيتها لكل scope.
-4. PEP داخل كل منتج مالك مع revalidation/revocation.
-5. contract tests وcross-tenant/IDOR negative tests في المستودعات المالكة.
-6. اختبار disposable/staging مع replay/expiry/key rotation ومراجعة بشرية للأفعال الحساسة.
+كل البنود التالية كانت معايير تصميم مقترحة لحزمة S5-04 العابرة للمنتجات؛ أُلغيت الحزمة بموجب DEC-018/DEC-019 ولا تمثل متطلبات أو بوابات حالية.
+- [بوابة تاريخية ملغاة] ربط service/delegation contract بـS5-03 وAPI contract IDs في S5-02.
+- [بوابة تاريخية ملغاة] توثيق ABAC attributes ومصادر موثوقيتها لكل scope.
+- [بوابة تاريخية ملغاة] PEP داخل كل منتج مالك مع revalidation/revocation.
+- [بوابة تاريخية ملغاة] contract tests وcross-tenant/IDOR negative tests في المستودعات المالكة.
+- [بوابة تاريخية ملغاة] اختبار disposable/staging مع replay/expiry/key rotation ومراجعة بشرية للأفعال الحساسة.
 
-**الخلاصة:** نموذج التفويض الموحد هو تنسيق للمعايير وتبادل القرار، وليس سلطة مركزية تتجاوز تطبيقات المنتجات. كل منتج يقرر حق الوصول إلى موارده، مع إبقاء service identity وuser delegation وresource ownership منفصلة.
+**الخلاصة التاريخية:** كان نموذج التفويض تنسيقاً للمعايير وتبادل القرار، لا سلطة مركزية. أُلغيت حزمة S5-04؛ لا ينشأ عنها تنفيذ أو تفويض أو تكامل مع Lumen أو ERP.

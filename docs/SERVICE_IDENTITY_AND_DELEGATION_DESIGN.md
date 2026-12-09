@@ -1,7 +1,13 @@
+> **تحديث حاكم — DEC-018 وDEC-019 (2026-12-05):** أُلغي Lumen وERP نهائياً. أي ظهور لهما في هذه الوثيقة تاريخي/أرشيفي فقط؛ لا مشروع نشط أو مسار أو تبعية أو عقد أو هوية أو جهة موافقة أو متابعة مستقبلية. لا تُنفذ أي توصية قديمة تخصهما ولا يُعدّل مستودعاهما أو بياناتهما.
+
+---
+
+---
+
 # تصميم هوية الخدمات والتفويض بين المنتجات
 
-- **المعرف:** S5-03 ضمن خارطة المراحل الخمس.
-- **الحالة:** Design baseline — لا service principal أو token issuer أو SSO مشترك منفذ.
+- **المعرف التاريخي:** S5-03 ضمن خارطة المراحل الخمس الملغاة؛ لا يمثل تكليفاً نشطاً.
+- **الحالة:** تصميم تاريخي؛ لا service principal أو token issuer أو SSO مشترك منفذ أو معتمد.
 - **التاريخ:** 2026-11-17.
 - **القاعدة:** هوية الخدمة تثبت هوية التطبيق المستهلك، ولا تمنحه تلقائياً صلاحية الوصول إلى موارد المستخدم أو الطالب أو الشركة.
 
@@ -19,9 +25,9 @@
 
 | المنتج | آلية المستخدم الحالية | ما لا يثبت وجوده |
 |---|---|---|
-| Lumen | Bearer access token أو browser session cookie؛ CSRF لطلبات cookie غير الآمنة؛ أدوار user/teacher/admin | لا يوجد في المسارات التي تمت مراجعتها service principal مخصص للاستهلاك بين المنتجات |
+| المشروع التعليمي الملغى (سجل تاريخي) | Bearer access token أو browser session cookie؛ CSRF لطلبات cookie غير الآمنة؛ أدوار user/teacher/admin | لا توجد هوية أو صلاحية أو service principal نشطة بعد DEC-018 |
 | AI Chat App | جلسات المستخدم وJWT، API keys لواجهة Developer API، OAuth connections لموصلات المستخدم | Developer API key المرتبط بمستخدم ليس بديلاً عن هوية خدمة بين المنتجات، ولا يمنح وصولاً تلقائياً إلى بيانات منتج آخر |
-| ERP Global Pro | JWT مع claims مرتبطة بالشركة/العضوية `cid/mid` بعد التحقق من membership؛ الدور والصلاحيات مرتبطان بعضوية الشركة | لا يوجد حتى الآن service identity مشترك؛ لا يرسل JWT المستخدم إلى منتج آخر |
+| ERP Global Pro — cancelled DEC-019 (historical only) | JWT مع claims مرتبطة بالشركة/العضوية `cid/mid` في التصميم التاريخي | لا هوية أو service principal أو صلاحيات أو تكامل نشط بعد DEC-019 |
 
 هذه الآليات تظل محلية لكل منتج. لا مشاركة لمفاتيح توقيع الجلسات أو Cookies أو refresh tokens.
 
@@ -30,9 +36,9 @@
 ### 3.1 Service principal
 
 لكل منتج مستهلك معرف خدمة مستقل، مثلاً:
-- `lumen-adapter`
+- `retired-educational-adapter`
 - `ai-chat-adapter`
-- `erp-adapter`
+- `retired-erp-adapter`
 - `ai-core-gateway` عند إنشائه
 
 سجل الهوية المقترح:
@@ -73,11 +79,11 @@ Protected JOSE Header:
 JWT Claims Payload:
 ```json
 {
-  "iss": "https://identity.lumen.example",
-  "sub": "urn:lumen:user:opaque-subject",
+  "iss": "https://identity.invalid",
+  "sub": "urn:retired:education:user:opaque-subject",
   "aud": "erp-business-api",
-  "azp": "lumen-adapter",
-  "act": {"sub": "lumen-adapter"},
+  "azp": "retired-educational-adapter",
+  "act": {"sub": "retired-educational-adapter"},
   "scope": "business.read.limited",
   "purpose": "approved-learning-workflow",
   "iat": 0,
@@ -134,9 +140,9 @@ JWT Claims Payload:
 
 ## 8. حدود صلاحية المنتج المالك
 
-- Lumen هو الوحيد الذي يقرر وصولاً تعليمياً إلى مقرر أو واجب أو طالب أو درجة؛ service principal لا يتحول إلى teacher/admin.
+- قاعدة تاريخية للمشروع الملغى فقط؛ لا يوجد حالياً منتج تعليمي أو مورد أو service principal لهذا النطاق.
 - AI Chat App هو الذي يقرر ملكية المحادثة والملف والـWorkspace والـProject وحقوق تشغيل Agent/Tool.
-- ERP هو الذي يتحقق من عضوية الشركة وصلاحية العملية في سياق الشركة؛ أي بيانات تشغيل متعددة الشركات تبقى محجوبة حتى إغلاق release gates.
+- [قيد تاريخي ملغى] كان ERP يتحقق من عضوية الشركة وصلاحية العملية في سياق الشركة؛ لا هوية أو مورد أو تفويض أو بيانات تشغيل متعددة الشركات بعد DEC-019.
 - AI Core لا يحتفظ بهوية أعمال أو user database مشتركة؛ يتحقق من هوية المستهلك ويطلب من مالك المورد صلاحية العملية.
 - لا قراءة مباشرة لقواعد المنتجات، ولا impersonation غير مسجل، ولا SSO شامل ضمن S5-03.
 
@@ -146,7 +152,7 @@ JWT Claims Payload:
 - رفض scope مفقود أو زائد أو لمورد خارج النطاق.
 - انتهاء token، clock skew، replay، token revoked، key rotation.
 - رفض service principal من بيئة مختلفة (staging مقابل production).
-- إثبات أن user subject من Lumen لا يُفسر كـuser ID في ERP أو AI Chat App.
+- قاعدة تاريخية: لا تُفسر هويات المشروع التعليمي الملغى كمعرفات في أي مسار نشط.
 - إلغاء العضوية أو تغيير role يؤثر في العملية التالية وفق سياسة المنتج المصدر.
 - محاولة cross-workspace/cross-project/cross-company IDOR.
 - منع استخدام service principal كبديل عن owner/admin أو لتشغيل أداة بلا موافقة.
@@ -178,36 +184,36 @@ JWT Claims Payload:
 
 هذه أمثلة flow مرشحة لتوجيه التنفيذ والاختبارات؛ لا تنشئ صلاحيات فعلية ولا تعني أن المستهلكين الحاليين يستطيعون استخدام المسارات.
 
-### 12.1 Lumen — LUM-LEARN-001
+### 12.1 عقد التعلم LUM-LEARN-001 — ملغى بموجب DEC-018 (مرجع تاريخي فقط؛ لا flow أو scope قابل للتنفيذ)
 
-المسارات الحالية: `/curriculum/subjects`, `/curriculum/path`, `/curriculum/topics/{topic_id}`, `/curriculum/topics/{topic_id}/mastery`, `/curriculum/topics/{topic_id}/lessons`.
+المسارات التالية هي عينات تاريخية فُحصت في Lumen؛ لا تمثل مسارات حالية في المنظومة ولا تمنح مستهلكاً صلاحية استخدامها.
 
-- `/curriculum/subjects` وبعض محتوى الموضوعات لا يطلب هوية المستخدم في التنفيذ الحالي؛ يمكن أن يبقى محتوى منهجياً عاماً حسب سياسة النشر في Lumen.
-- `/curriculum/path`, `/mastery` و`/lessons` تعتمد `get_current_user` وتعيد معلومات تقدم الطالب أو إتمام الدروس الخاصة بالمستخدم المصادق عليه.
-- لا يرسل AI Core `user_id` رقمياً من AI Chat App على أنه هوية Lumen. يحدد Lumen آلية mapping بين `issuer + subject` والطالب المحلي، أو يطلب تفويضاً من Lumen نفسه.
-- **Flow مقترح:** خدمة تعليمية مسجلة في Lumen → طلب delegated token محدود إلى audience Lumen → تحقق Lumen من issuer/audience/scope/expiry → يحدد الطالب المرتبط بالـsubject من قاعدة Lumen → يعيد فقط الحقول المسموحة لمسار/موضوع محدد.
-- scopes candidate: `learning.catalog.read`, `learning.path.read.self`, `learning.mastery.read.self`, `learning.lessons.read`. هذه أسماء تصميمية وليست صلاحيات معرفة في كود Lumen حالياً.
-- لا يسمح هذا التفويض بإدارة الصفوف أو كشف بيانات زملاء الفصل أو الوصول إلى `teacher/admin` APIs. تفاصيل المعلم والصف تحتاج scope منفصل وموافقة Lumen.
+- [لقطة تاريخية] كان `/curriculum/subjects` وبعض محتوى الموضوعات لا يطلب هوية المستخدم؛ لا توجد سياسة نشر أو قراءة حالية لـLumen بعد إلغاء المشروع.
+- [لقطة تاريخية] كانت `/curriculum/path` و`/mastery` و`/lessons` تعتمد `get_current_user`؛ لا تنشأ عنها صلاحية أو تكامل.
+- لا يرسل AI Core `user_id` إلى Lumen؛ هذا القيد التاريخي محفوظ للتدقيق فقط، ولا توجد آلية mapping أو طلب تفويض قيد التطوير.
+- أُلغي أي Flow تعليمي مقترح بموجب DEC-018؛ لا delegated token أو audience أو subject mapping أو إعادة حقول إلى Lumen.
+- أسماء scopes التعليمية القديمة محفوظة تاريخياً فقط؛ لا صلاحيات أو scopes candidate قيد الاعتماد أو التنفيذ.
+- لا يوجد تفويض أو تكامل أو موافقة مستقبلية للمشروع التعليمي الملغى.
 
 ### 12.2 AI Chat App — AIC-DEV-CHAT-001
 
 المسار الحالي: `POST /v1/chat`, authentication عبر `X-API-Key: ak_live_...`.
 
 - نموذج `APIKey` الحالي يحمل `user_id` ويخضع لحصص المستخدم ومساحات العمل؛ لا يوجد `client_id`, `audience`, service principal أو delegation grant في نموذج المفتاح.
-- **ممنوع:** تخزين مفتاح مطور شخصي خاص بمستخدم داخل AI Core أو Lumen أو ERP واستخدامه كاعتماد خدمة دائم. هذا يخلط هوية المستخدم بهوية المستهلك ويجعل استهلاك AI باسم مالك المفتاح.
+- **ممنوع:** تخزين مفتاح مطور شخصي خاص بمستخدم داخل AI Core أو ERP واستخدامه كاعتماد خدمة دائم. هذا يخلط هوية المستخدم بهوية المستهلك ويجعل استهلاك AI باسم مالك المفتاح.
 - **Flow مقترح منفصل:** AI Core service principal موثوق → token قصير العمر audience=`ai-chat-internal-api` وscope لعملية واحدة → AI Chat API يتحقق من client identity ثم delegated user subject عند الحاجة → AI Chat يعيد التحقق من Conversation/Workspace/Project ownership والصلاحيات الحالية → ينفذ العملية ضمن الحدود المسموحة.
 - scopes candidate: `chat.invoke`, `agent.job.create`, `workspace.resource.read.limited`. لا تعطِ `tools.execute.*` أو MCP server access عام أو صلاحيات إدارة المستخدم.
 - إذا لم يتوفر delegated subject موثوق أو لم تثبت ملكية المحادثة/Workspace/Project، يفشل الطلب مغلقاً. لا يُنشأ conversation تحت مالك الخدمة إلا لسيناريو machine-owned صريح ومراجع.
 
-### 12.3 ERP Global Pro — ERP-COMPANY-CONTEXT-001
+### 12.3 ERP Global Pro — ERP-COMPANY-CONTEXT-001 (Cancelled — DEC-019; historical only; no flow)
 
-المسارات الحالية: `/api/auth/login`, `/api/auth/companies`, `/api/auth/switch-company`, ثم business APIs تحت `/api/...`.
+المسارات التالية عينات تاريخية من ERP؛ لا تمثل واجهات حالية في المنظومة ولا تمنح أي مستهلك صلاحية استخدامها.
 
 - JWT الحالي هو JWT مستخدم تفاعلي يحمل `sub` و`cid` و`mid` عند اختيار الشركة؛ لا يثبت هوية خدمة خارجية ولا يملك audience خاصاً بمستهلك.
 - **ممنوع:** تمرير bearer JWT الخاص بمستخدم ERP إلى AI Core أو اعتبار `company_id` في body/header إثبات عضوية.
-- **Flow المقترح بعد إغلاق release gate فقط:** service principal يحصل على delegated request موجه إلى ERP API → ERP يثبت service audience/scope → ERP يربط subject بالـuser mapping المعتمد → ERP يتحقق من عضوية الشركة والصلاحية الحالية على سجلاته → كل query تتم داخل company context موثوق وتحت العزل المعتمد.
-- scopes candidate: `erp.customer.read.limited`, `erp.inventory.read.limited`, `erp.report.read.limited`; لا scopes مالية/كتابية عامة ضمن pilot.
-- **Release gate مغلق حالياً:** SQLite v8 هي DB النشطة و`TENANT_DATA_SCOPING_ENABLED=False`؛ app factory يمنع العمليات التشغيلية عند وجود أكثر من شركة. لذلك لا ينفذ AI Core أي read/write تشغيلي على ERP حتى إثبات Stage25C وtenant isolation وPostgreSQL/RLS والنسخ/الاستعادة والrollback.
+- أُلغي أي Flow ERP مقترح بموجب DEC-019؛ لا service principal أو delegated request أو user mapping أو company context أو تكامل.
+- أسماء scopes المالية/المخزون/التقارير القديمة محفوظة تاريخياً فقط؛ لا scopes candidate أو pilot.
+- أُلغي ERP نهائياً؛ لا release gate أو SQLite/Stage25C/tenant isolation/restore/rollback عمل قائم أو مطلوب.
 
 ### 12.4 قواعد claims والـcontext المشتركة
 
@@ -218,7 +224,7 @@ JWT Claims Payload:
 | workspace | AI Chat App | لا كدليل عضوية | إعادة lookup للعضوية وresource ACL في AI Chat |
 | project | AI Chat App | يمكن أن يكون locator فقط | إعادة فحص project ACL داخل handler |
 | company | ERP | لا كدليل تفويض | ERP يتحقق من cid/mid/membership وtenant context |
-| student/class/grade | Lumen | لا كدليل ملكية أو access | Lumen يتحقق من user/class enrollment/teacher ownership |
+| student/class/grade | مشروع تعليمي ملغى | Historical only — لا وصول أو تفويض نشط | لا مالك مورد أو تحقق أو تكامل بعد DEC-018 |
 
 ### 12.5 قرار آلية التنفيذ — ما زال مفتوحاً
 
