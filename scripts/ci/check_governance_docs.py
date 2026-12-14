@@ -87,7 +87,10 @@ def check_internal_links(root: Path = ROOT) -> list[str]:
                     errors.append(f"{source.relative_to(root)}:{line_number}: link escapes repository: {destination}")
                     continue
                 if target.is_dir():
-                    target = next((p for p in (target / "README.md", target / "index.md") if p.is_file()), target)
+                    index_file = next((p for p in (target / "README.md", target / "index.md") if p.is_file()), None)
+                    if index_file is None and not parsed.fragment:
+                        continue
+                    target = index_file or target
                 if not target.is_file():
                     errors.append(f"{source.relative_to(root)}:{line_number}: missing target: {destination}")
                     continue
