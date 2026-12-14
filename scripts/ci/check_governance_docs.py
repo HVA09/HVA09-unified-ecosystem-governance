@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 REQUIRED_FILES = (
     "README.md",
     "docs/UNIFIED_SCOPE_3_WORKSTREAMS_2026-12-05.md",
