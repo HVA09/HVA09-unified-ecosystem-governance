@@ -40,6 +40,16 @@ class GovernanceDocsCheckerTests(unittest.TestCase):
             self.assertTrue(any("missing target" in error for error in errors))
             self.assertTrue(any("missing anchor" in error for error in errors))
 
+    def test_existing_directory_link_is_valid_without_index_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "README.md").write_text("[archive](archive/)
+", encoding="utf-8")
+            (root / "archive").mkdir()
+            (root / "archive" / "snapshot.txt").write_text("historical
+", encoding="utf-8")
+            self.assertEqual(check_internal_links(root), [])
+
     def test_links_inside_fenced_code_are_ignored(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
