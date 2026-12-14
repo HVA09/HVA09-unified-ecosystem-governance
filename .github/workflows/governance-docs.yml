@@ -1,5 +1,6 @@
 name: governance-docs
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths: ["**/*.md", "scripts/ci/**", "tests/ci/**", ".github/workflows/governance-docs.yml"]
