@@ -1,0 +1,42 @@
+name: governance-docs
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths: ["**/*.md", "scripts/ci/**", "tests/ci/**", ".github/workflows/governance-docs.yml"]
+  push:
+    branches: [main]
+    paths: ["**/*.md", "scripts/ci/**", "tests/ci/**", ".github/workflows/governance-docs.yml"]
+permissions:
+  contents: read
+jobs:
+  required-files:
+    name: required-files
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify required governance references
+        run: python3 scripts/ci/check_governance_docs.py --required-files
+  internal-links:
+    name: internal-links
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify Markdown file and heading links
+        run: python3 scripts/ci/check_governance_docs.py --internal-links
+  checker-tests:
+    name: checker-tests
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run positive and negative checker tests
+        run: python3 -m unittest discover -s tests/ci -v
