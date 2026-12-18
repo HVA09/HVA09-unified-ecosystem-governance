@@ -26,7 +26,7 @@ def maintained_markdown_files(root: Path = ROOT) -> list[Path]:
         if ".git" not in path.parts and "source-snapshots" not in path.parts
         and not any(part.startswith(".") for part in path.relative_to(root).parts))
 
-def without_code(text: str) -> str:
+def without_fenced_code(text: str) -> str:
     lines, active, char, length = [], False, "", 0
     for line in text.splitlines():
         match = re.match(r"^\s*(\x60{3,}|~{3,})", line)
@@ -41,6 +41,61 @@ def without_code(text: str) -> str:
             lines.append(line)
     return "\n".join(lines)
 
+def without_inline_code(text: str) -> str:
+    """Remove Markdown inline-code spans so example syntax is not parsed."""
+    output: list[str] = []
+    index = 0
+    while index < len(text):
+        if text[index] != "`":
+            output.append(text[index])
+            index += 1
+            continue
+
+        end = index
+        while end < len(text) and text[end] == "`":
+            end += 1
+        delimiter = text[index:end]
+        preceding_slashes = 0
+        cursor = index - 1
+        while cursor >= 0 and text[cursor] == "\\":
+            preceding_slashes += 1
+            cursor -= 1
+        if preceding_slashes % 2:
+            output.append(delimiter)
+            index = end
+            continue
+
+        search_from = end
+        closing = -1
+        while True:
+            candidate = text.find(delimiter, search_from)
+            if candidate < 0:
+                break
+            after = candidate + len(delimiter)
+            before_is_tick = candidate > 0 and text[candidate - 1] == "`"
+            after_is_tick = after < len(text) and text[after] == "`"
+            preceding_slashes = 0
+            cursor = candidate - 1
+            while cursor >= 0 and text[cursor] == "\\":
+                preceding_slashes += 1
+                cursor -= 1
+            if not before_is_tick and not after_is_tick and preceding_slashes % 2 == 0:
+                closing = candidate
+                break
+            search_from = candidate + 1
+
+        if closing < 0:
+            output.append(delimiter)
+            index = end
+        else:
+            span = text[index:closing + len(delimiter)]
+            output.append("".join("\n" if char == "\n" else " " for char in span))
+            index = closing + len(delimiter)
+    return "".join(output)
+
+def without_code(text: str) -> str:
+    return without_inline_code(without_fenced_code(text))
+
 def slug_heading(heading: str) -> str:
     tick = chr(96)
     heading = re.sub(tick + r"([^" + tick + r"]*)" + tick, r"\1", heading)
@@ -49,7 +104,7 @@ def slug_heading(heading: str) -> str:
     return re.sub(r"\s+", "-", heading)
 
 def anchors_for(path: Path) -> set[str]:
-    text = without_code(path.read_text(encoding="utf-8"))
+    text = without_fenced_code(path.read_text(encoding="utf-8"))
     anchors = set(HTML_ID_RE.findall(text))
     counts: dict[str, int] = {}
     for line in text.splitlines():
