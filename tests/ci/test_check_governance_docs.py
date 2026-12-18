@@ -59,6 +59,16 @@ class GovernanceDocsCheckerTests(unittest.TestCase):
             (root / "guide.md").write_text("# Guide\n", encoding="utf-8")
             self.assertEqual(check_internal_links(root), [])
 
+    def test_inline_code_closer_after_literal_backslash_is_recognized(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "README.md").write_text(
+                "`[example](missing.md)\\` and [real](guide.md)\n",
+                encoding="utf-8",
+            )
+            (root / "guide.md").write_text("# Guide\n", encoding="utf-8")
+            self.assertEqual(check_internal_links(root), [])
+
     def test_links_inside_fenced_code_are_ignored(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

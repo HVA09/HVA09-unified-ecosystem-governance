@@ -74,12 +74,9 @@ def without_inline_code(text: str) -> str:
             after = candidate + len(delimiter)
             before_is_tick = candidate > 0 and text[candidate - 1] == "`"
             after_is_tick = after < len(text) and text[after] == "`"
-            preceding_slashes = 0
-            cursor = candidate - 1
-            while cursor >= 0 and text[cursor] == "\\":
-                preceding_slashes += 1
-                cursor -= 1
-            if not before_is_tick and not after_is_tick and preceding_slashes % 2 == 0:
+            # Backslashes are literal inside code spans, so they do not
+            # escape a matching closing backtick delimiter.
+            if not before_is_tick and not after_is_tick:
                 closing = candidate
                 break
             search_from = candidate + 1
