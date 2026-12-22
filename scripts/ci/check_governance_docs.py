@@ -132,7 +132,12 @@ def check_internal_links(root: Path = ROOT) -> list[str]:
                 parsed = urlsplit(destination)
                 if parsed.scheme or parsed.netloc:
                     continue
-                target = source if not parsed.path else (source.parent / unquote(parsed.path)).resolve()
+                if not parsed.path:
+                    target = source
+                elif parsed.path.startswith("/"):
+                    target = (root / unquote(parsed.path).lstrip("/")).resolve()
+                else:
+                    target = (source.parent / unquote(parsed.path)).resolve()
                 try:
                     target.relative_to(root.resolve())
                 except ValueError:
