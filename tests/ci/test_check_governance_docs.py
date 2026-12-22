@@ -30,6 +30,26 @@ class GovernanceDocsCheckerTests(unittest.TestCase):
             (root / "docs/guide.md").write_text("# Valid heading\n\nContent.\n", encoding="utf-8")
             self.assertEqual(check_internal_links(root), [])
 
+    def test_root_relative_file_and_anchor_pass(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "docs").mkdir()
+            (root / "README.md").write_text(
+                "[guide](/docs/guide.md#valid-heading)\\n", encoding="utf-8"
+            )
+            (root / "docs/guide.md").write_text("# Valid heading\\n", encoding="utf-8")
+            self.assertEqual(check_internal_links(root), [])
+
+    def test_root_relative_traversal_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "repository"
+            root.mkdir()
+            (root / "README.md").write_text("[escape](/../outside.md)\\n", encoding="utf-8")
+            (root.parent / "outside.md").write_text("outside\\n", encoding="utf-8")
+            errors = check_internal_links(root)
+            self.assertEqual(len(errors), 1)
+            self.assertIn("link escapes repository", errors[0])
+
     def test_missing_file_and_anchor_fail(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
