@@ -152,3 +152,50 @@
 - يلزم تحديد وربط مصدر attestation موثوق قبل أتمتة stale-reader recovery.
 - لا تزال compile, Ruff, targeted pytest, migration upgrade/downgrade validation, PostgreSQL independent-session race tests وCI غير منفذة على exact HEAD. الحالة **In Progress — Unvalidated / Not Merge-Ready**.
 - لا يوجد implementation PR لـG2-B؛ لا يُفتح حتى توفر بيئة تحقق مجانية وتشغيل جميع بوابات القبول. PR #832 وTPM/HSM/KMS يبقيان ضمن hold منفصل.
+
+
+---
+
+## 10. تحديث متابعة G2-B — post-provider ACL serialization (24 ديسمبر 2026)
+
+**مصدر الحالة:** GitHub AI Chat App branch/file reads + compare + Issue #845 comment 8010521054. هذا تحديث مصدري/توثيقي؛ ليس نتيجة تشغيل اختبارات.
+
+- AI Chat App main: 018720d457f7391348d3fa341c01114cce7a11e3.
+- فرع G2-B الوحيد: fix/g2b-project-attachment-reader-acl-20261223.
+- HEAD الحالي: 37ba3a2b76914d5358447a37ea7b8803935368af؛ المقارنة: 87 commits ahead / 0 behind.
+- لا يوجد PR تنفيذ G2-B مفتوح. PR #832 مستقل ويبقى Open + Draft + Unmerged وفق قرار المالك.
+
+### تحديثات المصدر على الفرع
+- image_rag.index_image_file: بعد عودة Vision يحفظ وصف الصورة، ويجري embeddings خارج معاملة DB؛ بعد provider I/O يعيد قفل Workspace ثم FileAttachment، ويحدّث scope/ACL قبل حفظ chunks. هذا يغلق فجوة persistence بعد انتظار embeddings على مستوى المصدر، مع اختبار authored يحاكي revoke أثناء embeddings ويثبت أن persist لا يُستدعى.
+- files.py::reindex_file_for_rag: يقرأ workspace lock target دون قفل attachment، ثم يأخذ Workspace lock قبل FileAttachment row lock، ويعيد فحص ACL وحالة الملف وبصمة المصدر قبل حفظ المقاطع.
+- هذه التغييرات source-confirmed من GitHub، لكن لم تُنفذ الاختبارات بعد؛ لا يُدّعى إثبات deadlock freedom أو concurrency behavior.
+
+### الحالة والبوابات
+- CHAT-011 يبقى In Progress — Unvalidated / Not Merge-Ready.
+- لا compile أو Ruff أو pytest أو PostgreSQL independent-session run أو migration validation أو CI على HEAD الحالي.
+- Migration 0092_reader_lease_recovery_fencing authored فقط وغير مطبقة.
+- لا deployment أو production migration أو تشغيل بيانات عملاء أو paid runner.
+- البوابات المتبقية: تشغيل compile/Ruff/targeted pytest على exact HEAD في بيئة مجانية؛ اختبارات PostgreSQL مستقلة تثبت Workspace → FileAttachment serialization وrevoke-vs-renew/index persistence وcleanup/acquire races؛ إثبات drain/termination لكل Web/Worker قديم؛ وتحديد مصدر supervisor attestation موثوق قبل recovery automation.
+- لا تفتح PR تنفيذي ولا تدمج قبل استيفاء التحقق وقواعد حماية GitHub. لا تغيّر PR #832 أو نطاق TPM/HSM/KMS.
+
+
+## 11. متابعة G2-B — privatization heartbeat guard (24 ديسمبر 2026)
+
+- AI Chat App branch `fix/g2b-project-attachment-reader-acl-20261223` أصبح عند HEAD `3ecab6f01d2535564a07e33eb24663d39fe8d38f`، أي 89 ahead / 0 behind `main` (`018720d457f7391348d3fa341c01114cce7a11e3`).
+- تدقيق project retention كشف أن `privatize_project_attachments` ينقل ملفات المشروع إلى private uploader-only scope (`workspace_id=NULL`, `project_id=NULL`). كان heartbeat reader-bound يسمح بتجديد lease بعد هذا الانتقال دون إثبات أن القارئ هو uploader.
+- عُدّل `renew_file_read_lease` ليفرض uploader identity عند private scope قبل التجديد؛ بقيت سياسة workspace-only منفصلة. أضيف اختبار تكاملي يستعمل `privatize_project_attachments` الحقيقي ويؤكد رفض heartbeat للعضو السابق.
+- اختبار regression authored فقط وغير منفذ. لا compile/Ruff/pytest/PostgreSQL/Alembic/CI على exact HEAD؛ الحالة تبقى In Progress — Unvalidated / Not Merge-Ready.
+- Finding مفتوح غير منفذ: `projects.py::delete_project` ينفذ حذف preview artifact objects خارجياً قبل Workspace lock وقبل DB commit، ولا يستخدم durable preview-cleanup outbox. لا تنقل I/O الخارجي تحت DB lock؛ يلزم تصميم intent/outbox idempotent منفصل قبل الإصلاح.
+- Migration 0092 authored فقط وغير مطبقة. لا PR تنفيذ G2-B ولا deployment أو paid runner. Issue #845 comment 8010682822 يسجل التفصيل.
+
+
+## 12. متابعة G2-B — transactional preview cleanup + storage provenance (24 ديسمبر 2026)
+
+- AI Chat App G2-B branch `fix/g2b-project-attachment-reader-acl-20261223` وصل إلى HEAD `dbde3550266613d5f988cb6217e4c6de2edfcd84`، 99 ahead / 0 behind `main` (`018720d457f7391348d3fa341c01114cce7a11e3`).
+- `projects.py::delete_project` لم يعد ينفذ Object Storage I/O قبل Workspace lock. بعد إعادة التفويض وقفل Workspace، يقفل preview metadata rows ويضيف `delete_file` outbox intent لكل manifest object ضمن نفس معاملة حذف المشروع؛ commit يسبق best-effort dispatch. عامل outbox الحالي يوفر idempotent delete، storage-profile check، retries/backoff وlease-token fencing.
+- manifest paths يعاد التحقق منها عبر `_safe_zip_path`، وfallback paths تبقى تحت `UPLOAD_DIR` باستخدام helper الموجود.
+- أضيف `ProjectPreviewArtifact.storage_profile_id` ومهاجرة `0093_preview_artifact_storage_provenance` (nullable FK إلى `storage_profiles`). `register_preview_artifact` يسجل backend identity عند النشر؛ cleanup يستخدم provenance المحفوظ ولا يخمن من إعدادات اليوم.
+- legacy preview rows بلا storage provenance تفشل مغلقة: حذف المشروع يعيد 503 ولا يحذف المشروع؛ أضيف regression test لهذا السلوك. وأضيف اختبار outbox يؤكد وجود intent لكل object بعد حذف المشروع. الاختبارات authored فقط وغير منفذة.
+- الحالة CHAT-011: In Progress — Unvalidated / Not Merge-Ready. لا compile/Ruff/pytest/PostgreSQL/Alembic upgrade/downgrade/CI على exact HEAD. Migration 0092 و0093 authored فقط وغير مطبقتين. لا deployment أو paid runner.
+- يلزم قبل الدمج: خطة reconcile للـlegacy preview rows بلا storage profile؛ تشغيل اختبارات التطبيق وPostgreSQL المستقلة؛ التحقق من migration chain على قاعدة اختبار؛ drain/termination للنسخ القديمة ومصدر supervisor attestation. لا PR تنفيذ G2-B حتى استكمال التحقق.
+- Issue #845 comment 8010794047 يسجل implementation status والتفاصيل.
