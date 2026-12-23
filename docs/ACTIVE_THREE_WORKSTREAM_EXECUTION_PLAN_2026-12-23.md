@@ -17,19 +17,25 @@
 
 ### الحالة والأدلة
 - PR #832 ما زال Open + Draft على HEAD `2815405c4c2c38e3cc9548070ada9dadd96bac97`. تعليمات المالك تقصره على التصميم؛ لا مزامنة أو تنفيذ parser/runtime/workers أو تغييرات release.
-- Issue #845 / G2-B مصنفة صراحةً **BLOCKED — NOT IMPLEMENTATION-READY**. القرارات الستة موثقة في سجل القضية، ولا يوجد تفويض لكود أو اختبارات تنفيذية أو migrations أو runtime.
-- التحديثات في main منذ baseline السابق تتطلب الحفاظ على دقة SHA عند أي تحليل لاحق؛ لا يُعامل Snapshot قديم كحالة حية.
+- Issue #845 / G2-B مفوضة لتنفيذ محدود بموجب تعليق المالك `7973040383` بتاريخ 2026-12-23. كما أكد المالك في رده بتاريخ 2026-12-23 أن رفع ملف داخل مشروع يتطلب `can_edit_project`، وليس عضوية Workspace وحدها.
+- فرع التنفيذ الوحيد: `fix/g2b-project-attachment-reader-acl-20261223`، HEAD `7277749e9050ad100be885695080ce39fb42c4d7`; مقارنة `main` عند `018720d457f7391348d3fa341c01114cce7a11e3`: 41 commits ahead / 0 behind.
+- `files.py::upload_file` يفرض `can_edit_project` قبل Storage I/O، ويعيد التحقق بعد Storage I/O تحت Workspace lock قبل تثبيت المرفق. أضيف اختبار رفض viewer قبل الكتابة واختبار downgrade من editor إلى viewer أثناء Storage I/O مع التحقق من cleanup. كما توجد تغييرات ACL/Reader Lease ومسارات العضوية وRBAC واختبارات مصدرية أخرى.
+- **التحقق لم يُنفذ على HEAD الحالي:** لا `py_compile` أو pytest أو Ruff أو PostgreSQL أو CI. الحالة **In Progress — Unvalidated / Not Merge-Ready**، ولا يوجد PR تنفيذ G2-B أو تفعيل إنتاجي.
+- ظهرت بوابتان إضافيتان في مراجعة المصدر: انتهاء TTL يحذف Reader Lease ويتيح cleanup دون دليل مستقل على توقف القارئ؛ وفشل `source.close()` قد يظل يحرر Lease من `leased_materialize_file`. لا تعديل عليهما لأن الحل قد يتطلب عقداً دائماً/تغيير schema خارج التفويض الحالي. وُثقتا في Issue #845 comment `8004966506`.
+- يبقى إثبات lock-order الشامل، تصريف نسخ Web/Worker القديمة، واختبارات PostgreSQL مستقلة بوابات قبل PR/merge/activation. لا يُستنتج غياب deadlocks أو نجاح التنفيذ من مراجعة المصدر.
 
 ### الترتيب
-1. الاستمرار في مراجعة المصدر والتصميم فقط ضمن القيود الحالية.
-2. إبقاء Project ACL وReader Lease وcleanup race كحدود أمنية غير محلولة حتى وجود قرار تنفيذ منفصل يحدد النطاق والاختبارات والملكية.
-3. عند رفع الحظر فقط: إنشاء تغيير واحد صغير لكل مشكلة مستقلة، اختبارات سلبية/إيجابية، واختبارات PostgreSQL بجلسات مستقلة لمسارات السباق، ثم CI على exact HEAD.
-4. لا تشغيل إنتاجي، ولا تعديل تخزين أو بيانات، ولا secrets أو migrations، ولا تفعيل worker ضمن التفويض الحالي.
+1. إبقاء PR #832 منفصلاً ومقيداً بالتصميم فقط.
+2. استكمال مراجعة reindex/image indexing وحفظ نتائج مزودي الذكاء الاصطناعي بعد انتظار external I/O، مع Workspace-serialized ACL revalidation.
+3. الحصول على قرار مالك منفصل لتصميم reader unresolved/fencing وإغلاق المصدر؛ لا migrations أو تغييرات schema ضمن التفويض الحالي.
+4. تشغيل compile + targeted pytest + Ruff + PostgreSQL independent-session tests على exact HEAD في بيئة مجانية فقط.
+5. فتح PR تنفيذ واحد فقط بعد التحقق؛ لا دمج أو تفعيل قبل نجاح CI واستيفاء قواعد الحماية والقبول.
 
 ### بوابة القبول
-- قرار مالك يرفع القيد المحدد.
-- توثيق العقد وسلسلة الأقفال وACL وfailure semantics.
-- اختبارات تثبت الرفض fail-closed وعدم إجراء Storage I/O في الحالات غير الصالحة.
+- عقد ACL واضح: project upload يتطلب `can_edit_project`; project download/Reader Lease renewal يتطلب `can_read_project`.
+- إثبات fail-closed قبل Storage I/O عند invalid scope أو فقد الصلاحية.
+- إثبات cleanup الآمن وعدم تحرير Lease قبل تحقق الإغلاق، مع معالجة TTL/unresolved reader وفق قرار مالك.
+- اختبارات PostgreSQL مستقلة تثبت serialization/deadlock behavior على المسارات المتنافسة.
 - CI ناجح على SHA المراد دمجه، وحماية GitHub مستوفاة.
 
 ## 3. المسار CORE — AI Core
