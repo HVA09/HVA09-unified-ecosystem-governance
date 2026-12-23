@@ -211,3 +211,22 @@
 - أضيفت/حُدثت اختبارات regression لتغطية supersession وexpiration والحذف اليدوي وحذف المشروع، لكنها authored فقط وغير منفذة.
 - CHAT-011 يبقى In Progress — Unvalidated / Not Merge-Ready. لا compile/Ruff/pytest/PostgreSQL/Alembic validation/CI على exact HEAD؛ migrations 0092/0093 authored وغير مطبقة. لا production deployment أو paid runner.
 - بوابات إضافية: تسوية legacy preview rows، تفعيل/مراقبة outbox في بيئة اختبار/تشغيل معتمدة، اختبارات concurrency مستقلة، واختبار ترحيلات قاعدة البيانات. Issue #845 comment 8010937072 يسجل التغيير.
+
+
+## 14. تدقيق storage-profile binding وDependabot blockers (24 ديسمبر 2026)
+
+- أُعيد فحص مصدر G2-B مباشرة على HEAD `a5b1164a24b0a62ccfa2535f2f38f275291f58a7`؛ الفرع ما زال 107 ahead / 0 behind `main` عند `018720d457f7391348d3fa341c01114cce7a11e3`.
+- `PublishedPreview` لا يحتوي `storage_profile_id`، و`publish_preview_artifact` يستدعي `put_bytes` لكل ملف. `put_bytes/get_bytes/delete_file` تحل backend/bucket من إعدادات العملية الحالية بدلاً من adapter ثابت مربوط إلى profile محدد.
+- `register_preview_artifact` يستدعي `get_or_create_active_storage_profile` بعد اكتمال الرفع؛ بالتالي profile المسجل ليس دليلاً مضموناً على backend الذي استقبل كل write.
+- `serve_preview_artifact` يقرأ metadata ثم يستدعي `read_preview_file` دون تمرير profile ID؛ `get_bytes` يقرأ من backend النشط حالياً. بعد storage config rotation قد تصبح المعاينة غير قابلة للقراءة أو يجري توجيه القراءة إلى backend مختلف.
+- cleanup outbox يحفظ `storage_profile_id`، والعامل يرفض التنفيذ إذا اختلف عن active profile ثم يستدعي `delete_file` بإعدادات البيئة الحالية. هذا fail-closed ضد حذف object من bucket خاطئ، لكنه لا ينفذ cleanup على backend القديم بعد rotation، وقد تبقى intents معلقة/تفشل.
+- التصحيح المطلوب: immutable profile-bound adapter؛ capture/persist profile قبل أول write؛ تمرير الهوية عبر PublishedPreview وregistry؛ resolve profile ذاته للقراءة والحذف باستخدام credential reference معتمد دون تخزين الأسرار في DB؛ وفشل مغلق مع reconciliation واضح عند غياب profile أو credential. اختبارات مطلوبة لتدوير الإعدادات بين publish/read/delete ولـACL revoke أثناء upload مع durable compensation. لا DB locks عبر Object Storage I/O.
+- تم توثيق findings في Issue #845 comment 8011917291. لا source changes أو migrations أو runtime changes في هذه الجولة.
+
+## 15. Dependabot security/CI blockers (24 ديسمبر 2026)
+
+- PRs #854–#861 و#863 تفشل في `pip-audit` بسبب `pillow 13.0.0` و`CVE-2026-137940` / `GHSA-rr9w-vmjp-9cg9`، عبر `qrcode[pil]>=8.2` المستخدم لتوليد PNG QR في مسار 2FA. لا يوجد fixed PyPI release منشور وفق GHSA/OSV وقت الفحص؛ upstream fix commit موجود، لكنه لا يثبت نشر حزمة ثابتة. لا تخفض أو تتجاوز audit.
+- لم يُعثر على استدعاء `ImageMath` في التطبيق، لكن Pillow لازالت تبعية مثبتة؛ هذا يقلل دليل قابلية الوصول المحدد ولا يزيل الثغرة من dependency audit. إزالة `[pil]` تتطلب تغيير عقد QR من PNG إلى SVG وتحديث الواجهة والاختبارات؛ لم ينفذ هذا التغيير.
+- Issue #864 تتبع التحقق والمعالجة.
+- PR #862 يفشل لأن workflow يثبت/يتوقع Ruff `0.17.7` بينما Dependabot branch يرفع `requirements-dev.txt` إلى `0.17.8`. هذا mismatch في assertion وليس Ruff lint failure. يلزم توحيد version source أو التراجع المقصود عن bump؛ لا bypass.
+- لم تُشغل hosted CI إضافية ولم يتم دمج أي من #854–#863. تبقى جميعها مفتوحة حتى اكتمال الشروط.
