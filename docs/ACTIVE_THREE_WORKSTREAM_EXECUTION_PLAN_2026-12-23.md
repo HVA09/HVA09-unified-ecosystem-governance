@@ -18,7 +18,7 @@
 ### الحالة والأدلة
 - PR #832 ما زال Open + Draft على HEAD `2815405c4c2c38e3cc9548070ada9dadd96bac97`. تعليمات المالك تقصره على التصميم؛ لا مزامنة أو تنفيذ parser/runtime/workers أو تغييرات release.
 - Issue #845 / G2-B مفوضة لتنفيذ محدود بموجب تعليق المالك `7973040383` بتاريخ 2026-12-23. كما أكد المالك في رده بتاريخ 2026-12-23 أن رفع ملف داخل مشروع يتطلب `can_edit_project`، وليس عضوية Workspace وحدها.
-- فرع التنفيذ الوحيد: `fix/g2b-project-attachment-reader-acl-20261223`، HEAD `4b4c928e1c212c46496d7c0ec921840747633f89`; مقارنة `main` عند `018720d457f7391348d3fa341c01114cce7a11e3`: 68 commits ahead / 0 behind.
+- فرع التنفيذ الوحيد: `fix/g2b-project-attachment-reader-acl-20261223`، HEAD `7ce5eec5e293edcf06b455a1f5dac0885b1c2ef3`; مقارنة `main` عند `018720d457f7391348d3fa341c01114cce7a11e3`: 76 commits ahead / 0 behind.
 - `files.py::upload_file` يفرض `can_edit_project` قبل Storage I/O، ويعيد التحقق بعد Storage I/O تحت Workspace lock قبل تثبيت المرفق. أضيف اختبار رفض viewer قبل الكتابة واختبار downgrade من editor إلى viewer أثناء Storage I/O مع التحقق من cleanup. كما تشمل التغييرات ACL/Reader Lease ومسارات العضوية وRBAC.
 - **التحقق لم يُنفذ على HEAD الحالي:** لا `py_compile` أو pytest أو Ruff أو PostgreSQL أو CI. الحالة **In Progress — Unvalidated / Not Merge-Ready**، ولا يوجد PR تنفيذ G2-B أو تفعيل إنتاجي.
 - أضيف على الفرع إصلاح محافظ بلا schema migration: `has_active_file_read_leases` و`has_active_user_read_leases` يحتفظان بالسجلات المنتهية كـunresolved ولا يسمحان بالتنظيف حتى release صريح؛ `stream_file_with_lease` و`leased_materialize_file` لا يحرران Lease عند فشل إغلاق القارئ/المصدر؛ و`storage.materialize_file` يحاول unlink للملف المؤقت حتى عند فشل `source.close()`. أضيفت اختبارات لهذه الحالات، مع تنظيف fixture اختبار lease المنتهي في finally؛ لكنها authored فقط ولم تُشغّل. النتيجة التشغيلية المقصودة هي defer غير محدود عند reader مجهول؛ لا توجد آلية reconciliation تلقائية.
@@ -137,11 +137,11 @@
 
 ### التغيير المصرح به على الفرع الوحيد
 - الفرع: `fix/g2b-project-attachment-reader-acl-20261223`.
-- HEAD: `4b4c928e1c212c46496d7c0ec921840747633f89`; مقارنة `main` `018720d457f7391348d3fa341c01114cce7a11e3`: 68 commits ahead / 0 behind.
+- HEAD: `7ce5eec5e293edcf06b455a1f5dac0885b1c2ef3`; مقارنة `main` `018720d457f7391348d3fa341c01114cce7a11e3`: 76 commits ahead / 0 behind.
 - Migration authored فقط: `0092_reader_lease_recovery_fencing`، parent `0091_posthog_analytics_consent`. لم تُطبق على أي قاعدة بيانات.
 - حقول الحالة: `active | unresolved | released`، heartbeat/unresolved/close evidence، reader instance identity يتجدد بعد PID change لتغطية Celery prefork، fencing token متزايد لكل attachment، وجدول counters بلا FK ليبقى الجيل بعد حذف metadata.
 - كل leases الموجودة قبل migration تُحوّل إلى `unresolved` مع سبب `legacy_lease_requires_termination_attestation`; لا يُستنتج توقف القارئ من TTL.
-- كل heartbeat/release/unresolved transition يتطلب fencing generation مطابقاً. انتهاء heartbeat يحول السجل إلى unresolved ولا يحذفه. cleanup يظل محظوراً عند وجود active/unresolved.
+- القراء المتزامنون على الملف نفسه يشتركون في epoch واحد، والـleases الجديدة ترث epoch الحالي. طلب حذف الملف يرفع epoch في المعاملة نفسها التي تثبت `deletion_pending` وoutbox intent؛ لذلك تفشل heartbeats لكل قارئ من epoch سابق بعد commit. release/unresolved transitions تتحقق من token الخاص بسجل lease نفسه حتى يستطيع القارئ fenced تسجيل إغلاقه دون تجديد الصلاحية. انتهاء heartbeat يحول السجل إلى unresolved ولا يحذفه. cleanup يظل محظوراً عند وجود active/unresolved.
 - إغلاق stream/materialization لا يحرر lease إلا مع close evidence؛ فشل الإغلاق أو بقاء heartbeat worker حياً ينقل السجل إلى unresolved.
 - أضيف internal `record_verified_reader_termination` لتسجيل مرجع attestation خارجي واسم المسؤول ووقت التحقق. ليس HTTP endpoint، ولا يجوز استدعاؤه إلا بعد تحقق مستقل من supervisor/container termination. لا يوجد حالياً supervisor adapter أو reconciliation آلي متصل.
 - downgrade يرفض التنفيذ ما دامت سجلات lease موجودة، لتجنب فقد دليل lifecycle.
