@@ -18,11 +18,11 @@
 ### الحالة والأدلة
 - PR #832 ما زال Open + Draft على HEAD `2815405c4c2c38e3cc9548070ada9dadd96bac97`. تعليمات المالك تقصره على التصميم؛ لا مزامنة أو تنفيذ parser/runtime/workers أو تغييرات release.
 - Issue #845 / G2-B مفوضة لتنفيذ محدود بموجب تعليق المالك `7973040383` بتاريخ 2026-12-23. كما أكد المالك في رده بتاريخ 2026-12-23 أن رفع ملف داخل مشروع يتطلب `can_edit_project`، وليس عضوية Workspace وحدها.
-- فرع التنفيذ الوحيد: `fix/g2b-project-attachment-reader-acl-20261223`، HEAD `7277749e9050ad100be885695080ce39fb42c4d7`; مقارنة `main` عند `018720d457f7391348d3fa341c01114cce7a11e3`: 41 commits ahead / 0 behind.
-- `files.py::upload_file` يفرض `can_edit_project` قبل Storage I/O، ويعيد التحقق بعد Storage I/O تحت Workspace lock قبل تثبيت المرفق. أضيف اختبار رفض viewer قبل الكتابة واختبار downgrade من editor إلى viewer أثناء Storage I/O مع التحقق من cleanup. كما توجد تغييرات ACL/Reader Lease ومسارات العضوية وRBAC واختبارات مصدرية أخرى.
+- فرع التنفيذ الوحيد: `fix/g2b-project-attachment-reader-acl-20261223`، HEAD `0eece8c1982ea199b7b97cbd1b5e960ddf199b0b`; مقارنة `main` عند `018720d457f7391348d3fa341c01114cce7a11e3`: 46 commits ahead / 0 behind.
+- `files.py::upload_file` يفرض `can_edit_project` قبل Storage I/O، ويعيد التحقق بعد Storage I/O تحت Workspace lock قبل تثبيت المرفق. أضيف اختبار رفض viewer قبل الكتابة واختبار downgrade من editor إلى viewer أثناء Storage I/O مع التحقق من cleanup. كما تشمل التغييرات ACL/Reader Lease ومسارات العضوية وRBAC.
 - **التحقق لم يُنفذ على HEAD الحالي:** لا `py_compile` أو pytest أو Ruff أو PostgreSQL أو CI. الحالة **In Progress — Unvalidated / Not Merge-Ready**، ولا يوجد PR تنفيذ G2-B أو تفعيل إنتاجي.
-- ظهرت بوابتان إضافيتان في مراجعة المصدر: انتهاء TTL يحذف Reader Lease ويتيح cleanup دون دليل مستقل على توقف القارئ؛ وفشل `source.close()` قد يظل يحرر Lease من `leased_materialize_file`. لا تعديل عليهما لأن الحل قد يتطلب عقداً دائماً/تغيير schema خارج التفويض الحالي. وُثقتا في Issue #845 comment `8004966506`.
-- يبقى إثبات lock-order الشامل، تصريف نسخ Web/Worker القديمة، واختبارات PostgreSQL مستقلة بوابات قبل PR/merge/activation. لا يُستنتج غياب deadlocks أو نجاح التنفيذ من مراجعة المصدر.
+- أضيف على الفرع إصلاح محافظ بلا schema migration: `has_active_file_read_leases` و`has_active_user_read_leases` يحتفظان بالسجلات المنتهية كـunresolved ولا يسمحان بالتنظيف حتى release صريح؛ `stream_file_with_lease` و`leased_materialize_file` لا يحرران Lease عند فشل إغلاق القارئ/المصدر؛ و`storage.materialize_file` يحاول unlink للملف المؤقت حتى عند فشل `source.close()`. أضيفت اختبارات لهذه الحالات، مع تنظيف fixture اختبار lease المنتهي في finally؛ لكنها authored فقط ولم تُشغّل. النتيجة التشغيلية المقصودة هي defer غير محدود عند reader مجهول؛ لا توجد آلية reconciliation تلقائية.
+- يبقى إثبات lock-order الشامل، تصريف كل نسخ Web/Worker القديمة التي قد تحذف leases منتهية أو تحررها وفق العقد القديم، واختبارات PostgreSQL مستقلة بوابات قبل PR/merge/activation. أي سجل reader منتهي أو مجهول يبقى مانع cleanup حتى يثبت الإنهاء؛ قد يتراكم Outbox/objects، ولا يوجد recovery آلي معتمد حالياً. لا يُستنتج غياب deadlocks أو نجاح التنفيذ من مراجعة المصدر.
 
 ### الترتيب
 1. إبقاء PR #832 منفصلاً ومقيداً بالتصميم فقط.
