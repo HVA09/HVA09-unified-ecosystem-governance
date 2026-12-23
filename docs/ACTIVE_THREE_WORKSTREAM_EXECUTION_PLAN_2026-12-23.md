@@ -177,3 +177,13 @@
 - لا deployment أو production migration أو تشغيل بيانات عملاء أو paid runner.
 - البوابات المتبقية: تشغيل compile/Ruff/targeted pytest على exact HEAD في بيئة مجانية؛ اختبارات PostgreSQL مستقلة تثبت Workspace → FileAttachment serialization وrevoke-vs-renew/index persistence وcleanup/acquire races؛ إثبات drain/termination لكل Web/Worker قديم؛ وتحديد مصدر supervisor attestation موثوق قبل recovery automation.
 - لا تفتح PR تنفيذي ولا تدمج قبل استيفاء التحقق وقواعد حماية GitHub. لا تغيّر PR #832 أو نطاق TPM/HSM/KMS.
+
+
+## 11. متابعة G2-B — privatization heartbeat guard (24 ديسمبر 2026)
+
+- AI Chat App branch `fix/g2b-project-attachment-reader-acl-20261223` أصبح عند HEAD `3ecab6f01d2535564a07e33eb24663d39fe8d38f`، أي 89 ahead / 0 behind `main` (`018720d457f7391348d3fa341c01114cce7a11e3`).
+- تدقيق project retention كشف أن `privatize_project_attachments` ينقل ملفات المشروع إلى private uploader-only scope (`workspace_id=NULL`, `project_id=NULL`). كان heartbeat reader-bound يسمح بتجديد lease بعد هذا الانتقال دون إثبات أن القارئ هو uploader.
+- عُدّل `renew_file_read_lease` ليفرض uploader identity عند private scope قبل التجديد؛ بقيت سياسة workspace-only منفصلة. أضيف اختبار تكاملي يستعمل `privatize_project_attachments` الحقيقي ويؤكد رفض heartbeat للعضو السابق.
+- اختبار regression authored فقط وغير منفذ. لا compile/Ruff/pytest/PostgreSQL/Alembic/CI على exact HEAD؛ الحالة تبقى In Progress — Unvalidated / Not Merge-Ready.
+- Finding مفتوح غير منفذ: `projects.py::delete_project` ينفذ حذف preview artifact objects خارجياً قبل Workspace lock وقبل DB commit، ولا يستخدم durable preview-cleanup outbox. لا تنقل I/O الخارجي تحت DB lock؛ يلزم تصميم intent/outbox idempotent منفصل قبل الإصلاح.
+- Migration 0092 authored فقط وغير مطبقة. لا PR تنفيذ G2-B ولا deployment أو paid runner. Issue #845 comment 8010682822 يسجل التفصيل.
