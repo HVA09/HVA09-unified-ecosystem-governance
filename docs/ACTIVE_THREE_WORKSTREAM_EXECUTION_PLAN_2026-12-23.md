@@ -203,7 +203,7 @@
 
 ## 13. متابعة G2-B — توحيد دورة حياة تنظيف المعاينات (24 ديسمبر 2026)
 
-- AI Chat App G2-B branch `fix/g2b-project-attachment-reader-acl-20261223` وصل إلى HEAD `b07370090426a4763c82cbcee9dedf2a0545cb58`، 105 ahead / 0 behind `main` (`018720d457f7391348d3fa341c01114cce7a11e3`).
+- AI Chat App G2-B branch `fix/g2b-project-attachment-reader-acl-20261223` وصل إلى HEAD `6e606c1134e559e2c7518e53ebb3a9e990dafabc`، 106 ahead / 0 behind `main` (`018720d457f7391348d3fa341c01114cce7a11e3`).
 - تم توحيد المسارات الثلاثة المتبقية لتنظيف المعاينات عبر `StorageCleanupOutbox`: supersession عند نشر معاينة جديدة، expiration عند قراءة قائمة المعاينات، والحذف اليدوي. انتقال حالة metadata وكتابة intents أصبحا ضمن transaction واحدة؛ dispatch يأتي بعد commit.
 - أزيل helper الحذف المتزامن القديم من registry لمنع إعادة استخدام مسار Object Storage I/O المباشر.
 - السجلات القديمة بلا `storage_profile_id` لا يجري تخمين backend لها: تبقى expired/superseded للتسوية، والحذف اليدوي يفشل مغلقاً.
