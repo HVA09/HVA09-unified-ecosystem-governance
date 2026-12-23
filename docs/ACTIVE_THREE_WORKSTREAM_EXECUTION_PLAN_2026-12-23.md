@@ -206,7 +206,7 @@
 - AI Chat App G2-B branch `fix/g2b-project-attachment-reader-acl-20261223` وصل إلى HEAD `a5b1164a24b0a62ccfa2535f2f38f275291f58a7`، 107 ahead / 0 behind `main` (`018720d457f7391348d3fa341c01114cce7a11e3`).
 - تم توحيد المسارات الثلاثة المتبقية لتنظيف المعاينات عبر `StorageCleanupOutbox`: supersession عند نشر معاينة جديدة، expiration عند قراءة قائمة المعاينات، والحذف اليدوي. انتقال حالة metadata وكتابة intents أصبحا ضمن transaction واحدة؛ dispatch يأتي بعد commit.
 - أزيل helper الحذف المتزامن القديم من registry لمنع إعادة استخدام مسار Object Storage I/O المباشر. كما أصبح الحذف اليدوي يقفل Workspace ويعيد تحميل المشروع والعضوية ويعيد التفويض قبل قفل artifact row، لمنع سباق تغيير العضوية.
-- السجلات القديمة بلا `storage_profile_id` لا يجري تخمين backend لها: تبقى expired/superseded للتسوية، والحذف اليدوي يفشل مغلقاً.
+- السجلات القديمة بلا `storage_profile_id` لا يجري تخمين backend لها. تدقيق المصدر اللاحق كشف أن مسار expiration/supersession يتجاوز هذه السجلات بصمت، بينما الحذف اليدوي وحذف المشروع يفشلان مغلقاً؛ لذا قد تنتقل الحالة إلى expired/superseded بلا cleanup intent. انظر القسم 16.
 - عامل polling `process_storage_cleanup_outbox` مضاف إلى Celery Beat فقط عند `STORAGE_CLEANUP_OUTBOX_ENABLED=true`. dispatch الفوري best-effort؛ polling fallback يتطلب ضبط المتغير في Beat وتشغيل worker. لم يتم تفعيل إعداد إنتاجي أو تغيير deployment.
 - أضيفت/حُدثت اختبارات regression لتغطية supersession وexpiration والحذف اليدوي وحذف المشروع، لكنها authored فقط وغير منفذة.
 - CHAT-011 يبقى In Progress — Unvalidated / Not Merge-Ready. لا compile/Ruff/pytest/PostgreSQL/Alembic validation/CI على exact HEAD؛ migrations 0092/0093 authored وغير مطبقة. لا production deployment أو paid runner.
@@ -230,3 +230,14 @@
 - Issue #864 تتبع التحقق والمعالجة.
 - PR #862 يفشل لأن workflow يثبت/يتوقع Ruff `0.17.7` بينما Dependabot branch يرفع `requirements-dev.txt` إلى `0.17.8`. هذا mismatch في assertion وليس Ruff lint failure. يلزم توحيد version source أو التراجع المقصود عن bump؛ لا bypass.
 - لم تُشغل hosted CI إضافية ولم يتم دمج أي من #854–#863. تبقى جميعها مفتوحة حتى اكتمال الشروط.
+
+
+## 16. تدقيق نهائي لمسار حذف المعاينات وتزامن القراءة (24 ديسمبر 2026، توقيت ليبيا UTC+02:00؛ 23 ديسمبر 2026 UTC)
+
+- أعيد تتبع `project_preview_artifact_registry.py` و`storage_cleanup_outbox.py` و`tasks.py` و`projects.py` على G2-B HEAD `a5b1164a24b0a62ccfa2535f2f38f275291f58a7`.
+- **حذف غير مربوط فعلياً بملف التخزين المحفوظ:** عامل outbox يقارن `storage_profile_id` مع الملف النشط، ثم يستدعي `delete_file()` التي تعيد قراءة إعدادات S3/client/bucket العامة وقت الحذف. لذلك لا يمثل check-then-use ربطاً ثابتاً؛ قد يتغير الإعداد بين المقارنة والحذف. عند اختلاف profile قد يعيد العامل المحاولة حتى الفشل النهائي، بدلاً من تنفيذ الحذف على backend الأصلي. مسار user-prefix cleanup يحتاج أيضاً profile binding.
+- **سباق قراءة المعاينة مع التنظيف:** `serve_preview_artifact()` يتحقق من metadata الفعالة وmanifest ثم يستدعي `read_preview_file()` دون preview-reader lease أو تنسيق مشترك مع cleanup. يمكن أن يزيل عامل التنظيف object بعد التحقق وقبل/أثناء القراءة. FileAttachment reader leases لا تحمي PreviewArtifact.
+- **فجوة legacy مثبتة:** `_enqueue_preview_cleanup()` يتجاوز السجل بلا `storage_profile_id` باستخدام `continue`; expiration/supersession يمكن أن يثبتا انتقال الحالة دون cleanup intent أو durable reconciliation hold. في المقابل، الحذف اليدوي وحذف المشروع يفشلان مغلقاً عند غياب provenance.
+- **المعالجة المطلوبة كوحدة واحدة:** profile-bound immutable storage adapter لعمليات put/get/delete؛ capture للملف قبل أول write وحفظه في `PublishedPreview` وmetadata؛ resolve profile/credential reference الأصلي لكل read/delete دون تخزين الأسرار؛ preview-artifact read lease/fencing أو بروتوكول تنسيق مكافئ مع cleanup؛ وحالة reconciliation/hold دائمة للسجلات القديمة بلا provenance. لا DB locks أثناء object-store I/O.
+- اختبارات حتمية مطلوبة: تبديل active config بين compare/delete، read متزامن مع expiry/supersession، legacy row في expiration وsupersession/manual/project deletion، وفشل credentials أو profile resolution. Issue #845 comment 8012251646 يحتوي evidence والتصميم المطلوب.
+- لا تغييرات في كود المنتج أو migrations أو إعدادات runtime في هذه الجولة. CHAT-011 يبقى In Progress — Unvalidated / Not Merge-Ready؛ لا اختبارات أو CI أو Alembic على exact HEAD، ولا deployment أو paid runner.
