@@ -97,3 +97,29 @@
 ## 7. تحديث الخطة
 
 يُحدّث هذا المستند عند تغير main SHA أو حالة PR/Issue أو قرار مالك أو نتيجة CI. كل تحديث يذكر وقت الفحص، المرجع الدقيق، وما إذا كانت المعلومة مصدرية أو اختباراً منفذاً أو تحققاً إنتاجياً. لا يُعد هذا المستند بحد ذاته موافقة على التنفيذ أو الدمج.
+
+
+---
+
+## 8. تحديث تنفيذي لاحق — G2-B / Issue #845 (23 ديسمبر 2026)
+
+**هذا التحديث يستبدل وصف «لا يوجد تفويض للتنفيذ» في القسم 2 فقط؛ ولا يغيّر حدود PR #832 أو قرارات المالك الستة أو شروط التفعيل.**
+
+### قرار المالك ونطاقه
+- تعليق المالك في AI Chat App Issue #845، رقم `7973040383`، رفع صراحةً الحظر السابق عن أول مسار تنفيذ محدود: Project-scoped binary FileAttachment authorization وReader Lease lifecycle.
+- يشمل التفويض: فرض `can_read_project` على التنزيل وكل heartbeat للمرفقات ذات `project_id`؛ إبقاء سياسات Workspace-only وPrivate مستقلة؛ رفض النطاق غير المتسق قبل Storage I/O؛ إيقاف البث عند أول heartbeat يفشل بعد سحب الصلاحية؛ وتغطية Workspace-role downgrade وcleanup/acquire/renew باختبارات PostgreSQL مستقلة وحتمية.
+- التفويض لا يسمح بنشر إنتاجي أو تفعيل التغيير أو migrations/schema changes أو الأسرار أو مفاتيح TPM/HSM/KMS أو تشغيل بيانات العملاء أو hosted runners مدفوعة. أي migration أو تغيير في قرارات المالك الستة يتطلب قراراً منفصلاً.
+- PR #832 يبقى Open + Draft + Unmerged وفق توجيهاته المستقلة؛ لا مزامنة أو تنفيذ parser/runtime/workers ضمن G2-B.
+
+### الحالة الحية في وقت التحديث
+- AI Chat App `main`: `018720d457f7391348d3fa341c01114cce7a11e3`.
+- فرع التنفيذ الوحيد: `fix/g2b-project-attachment-reader-acl-20261223`.
+- HEAD المرصود: `5cea1b9941a736e8cfe18d11a1a01509841990f8`; المقارنة: 35 commits ahead / 0 behind.
+- لا يوجد PR تنفيذ G2-B مفتوح حتى هذا التحديث، ولا يوجد فرع ثانٍ متداخل.
+- أُضيفت حواجز ACL وReader Lease ومسارات Workspace/RBAC، واختبارات authored لتراجع صلاحية المشروع، وتزامن heartbeat/revocation، ورفض admission بعد `deletion_pending`. هذه تغييرات على الفرع وليست دليلاً على اجتيازها.
+- **التحقق لم يُنفذ:** لا `py_compile` أو pytest أو Ruff أو PostgreSQL execution أو CI على HEAD الحالي. لذلك الحالة **In Progress — Unvalidated / Not Merge-Ready** وليست Verified أو Done.
+- أُجري تدقيق مصدري إضافي لمسار delete/outbox: حذف الملف يسجل outbox intent ويضع `deletion_pending` في معاملة واحدة تحت User → Workspace → FileAttachment، ثم يرسل wake-up بعد commit؛ admission يرفض أي ملف ليس `available`؛ العامل يفحص active leases قبل storage deletion. بقي اختبار مستقل مطلوب لمسار «يوجد active lease بالفعل» وإثبات أن cleanup يؤجل ولا يستدعي storage حتى release/expiry.
+- يبقى إثبات lock-order الشامل، جرد/تصريف نسخ Web/Worker القديمة، وتشغيل الاختبارات على بيئة PostgreSQL مجانية بوابات سابقة لأي PR/merge/activation. لا تُستنتج سلامة deadlock أو نجاح التنفيذ من قراءة المصدر.
+
+### الإجراء التالي
+استكمال الاختبارات الحتمية الناقصة ومراجعة كل مسارات project delete/retention/account delete/assistant snapshot restore/upload/index، ثم تشغيل compile + targeted pytest + Ruff على exact HEAD في بيئة مجانية. بعد نجاح ذلك فقط يُفتح PR واحد، وتُعاد فحوصه على exact SHA؛ لا دمج أو تفعيل قبل استيفاء قواعد الحماية والقبول.
