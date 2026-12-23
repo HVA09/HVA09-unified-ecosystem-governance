@@ -152,3 +152,28 @@
 - يلزم تحديد وربط مصدر attestation موثوق قبل أتمتة stale-reader recovery.
 - لا تزال compile, Ruff, targeted pytest, migration upgrade/downgrade validation, PostgreSQL independent-session race tests وCI غير منفذة على exact HEAD. الحالة **In Progress — Unvalidated / Not Merge-Ready**.
 - لا يوجد implementation PR لـG2-B؛ لا يُفتح حتى توفر بيئة تحقق مجانية وتشغيل جميع بوابات القبول. PR #832 وTPM/HSM/KMS يبقيان ضمن hold منفصل.
+
+
+---
+
+## 10. تحديث متابعة G2-B — post-provider ACL serialization (24 ديسمبر 2026)
+
+**مصدر الحالة:** GitHub AI Chat App branch/file reads + compare + Issue #845 comment 8010521054. هذا تحديث مصدري/توثيقي؛ ليس نتيجة تشغيل اختبارات.
+
+- AI Chat App main: 018720d457f7391348d3fa341c01114cce7a11e3.
+- فرع G2-B الوحيد: fix/g2b-project-attachment-reader-acl-20261223.
+- HEAD الحالي: 37ba3a2b76914d5358447a37ea7b8803935368af؛ المقارنة: 87 commits ahead / 0 behind.
+- لا يوجد PR تنفيذ G2-B مفتوح. PR #832 مستقل ويبقى Open + Draft + Unmerged وفق قرار المالك.
+
+### تحديثات المصدر على الفرع
+- image_rag.index_image_file: بعد عودة Vision يحفظ وصف الصورة، ويجري embeddings خارج معاملة DB؛ بعد provider I/O يعيد قفل Workspace ثم FileAttachment، ويحدّث scope/ACL قبل حفظ chunks. هذا يغلق فجوة persistence بعد انتظار embeddings على مستوى المصدر، مع اختبار authored يحاكي revoke أثناء embeddings ويثبت أن persist لا يُستدعى.
+- files.py::reindex_file_for_rag: يقرأ workspace lock target دون قفل attachment، ثم يأخذ Workspace lock قبل FileAttachment row lock، ويعيد فحص ACL وحالة الملف وبصمة المصدر قبل حفظ المقاطع.
+- هذه التغييرات source-confirmed من GitHub، لكن لم تُنفذ الاختبارات بعد؛ لا يُدّعى إثبات deadlock freedom أو concurrency behavior.
+
+### الحالة والبوابات
+- CHAT-011 يبقى In Progress — Unvalidated / Not Merge-Ready.
+- لا compile أو Ruff أو pytest أو PostgreSQL independent-session run أو migration validation أو CI على HEAD الحالي.
+- Migration 0092_reader_lease_recovery_fencing authored فقط وغير مطبقة.
+- لا deployment أو production migration أو تشغيل بيانات عملاء أو paid runner.
+- البوابات المتبقية: تشغيل compile/Ruff/targeted pytest على exact HEAD في بيئة مجانية؛ اختبارات PostgreSQL مستقلة تثبت Workspace → FileAttachment serialization وrevoke-vs-renew/index persistence وcleanup/acquire races؛ إثبات drain/termination لكل Web/Worker قديم؛ وتحديد مصدر supervisor attestation موثوق قبل recovery automation.
+- لا تفتح PR تنفيذي ولا تدمج قبل استيفاء التحقق وقواعد حماية GitHub. لا تغيّر PR #832 أو نطاق TPM/HSM/KMS.
