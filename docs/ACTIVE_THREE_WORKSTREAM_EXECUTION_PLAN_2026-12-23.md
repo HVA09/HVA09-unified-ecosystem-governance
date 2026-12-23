@@ -199,3 +199,15 @@
 - الحالة CHAT-011: In Progress — Unvalidated / Not Merge-Ready. لا compile/Ruff/pytest/PostgreSQL/Alembic upgrade/downgrade/CI على exact HEAD. Migration 0092 و0093 authored فقط وغير مطبقتين. لا deployment أو paid runner.
 - يلزم قبل الدمج: خطة reconcile للـlegacy preview rows بلا storage profile؛ تشغيل اختبارات التطبيق وPostgreSQL المستقلة؛ التحقق من migration chain على قاعدة اختبار؛ drain/termination للنسخ القديمة ومصدر supervisor attestation. لا PR تنفيذ G2-B حتى استكمال التحقق.
 - Issue #845 comment 8010794047 يسجل implementation status والتفاصيل.
+
+
+## 13. متابعة G2-B — توحيد دورة حياة تنظيف المعاينات (24 ديسمبر 2026)
+
+- AI Chat App G2-B branch `fix/g2b-project-attachment-reader-acl-20261223` وصل إلى HEAD `b07370090426a4763c82cbcee9dedf2a0545cb58`، 105 ahead / 0 behind `main` (`018720d457f7391348d3fa341c01114cce7a11e3`).
+- تم توحيد المسارات الثلاثة المتبقية لتنظيف المعاينات عبر `StorageCleanupOutbox`: supersession عند نشر معاينة جديدة، expiration عند قراءة قائمة المعاينات، والحذف اليدوي. انتقال حالة metadata وكتابة intents أصبحا ضمن transaction واحدة؛ dispatch يأتي بعد commit.
+- أزيل helper الحذف المتزامن القديم من registry لمنع إعادة استخدام مسار Object Storage I/O المباشر.
+- السجلات القديمة بلا `storage_profile_id` لا يجري تخمين backend لها: تبقى expired/superseded للتسوية، والحذف اليدوي يفشل مغلقاً.
+- عامل polling `process_storage_cleanup_outbox` مضاف إلى Celery Beat فقط عند `STORAGE_CLEANUP_OUTBOX_ENABLED=true`. dispatch الفوري best-effort؛ polling fallback يتطلب ضبط المتغير في Beat وتشغيل worker. لم يتم تفعيل إعداد إنتاجي أو تغيير deployment.
+- أضيفت/حُدثت اختبارات regression لتغطية supersession وexpiration والحذف اليدوي وحذف المشروع، لكنها authored فقط وغير منفذة.
+- CHAT-011 يبقى In Progress — Unvalidated / Not Merge-Ready. لا compile/Ruff/pytest/PostgreSQL/Alembic validation/CI على exact HEAD؛ migrations 0092/0093 authored وغير مطبقة. لا production deployment أو paid runner.
+- بوابات إضافية: تسوية legacy preview rows، تفعيل/مراقبة outbox في بيئة اختبار/تشغيل معتمدة، اختبارات concurrency مستقلة، واختبار ترحيلات قاعدة البيانات. Issue #845 comment 8010937072 يسجل التغيير.
