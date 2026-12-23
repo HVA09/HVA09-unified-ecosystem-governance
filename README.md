@@ -15,6 +15,7 @@
 - [النطاق النشط — ثلاثة مسارات فقط](docs/UNIFIED_SCOPE_3_WORKSTREAMS_2026-12-05.md)
 - [المرجع الرئيسي للمنظومة](docs/UNIFIED_ECOSYSTEM_MASTER_PLAN.md)
 - [سجل المهام والتبعيات وحالات الإنجاز](docs/TASK_REGISTER.md)
+- [خطة التنفيذ النشطة للمسارات الثلاثة — 23 ديسمبر 2026](docs/ACTIVE_THREE_WORKSTREAM_EXECUTION_PLAN_2026-12-23.md)
 - [سجل القرارات المعتمدة](docs/DECISION_REGISTER.md)
 - [فهرس الوثائق والنسخ المؤرشفة ومصادرها](docs/SOURCE_DOCUMENT_CATALOG.md)
 - [التعارضات المكتشفة وكيفية التعامل معها](docs/CONFLICTS_AND_RECONCILIATION.md)
