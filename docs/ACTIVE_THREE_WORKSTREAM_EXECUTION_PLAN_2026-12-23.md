@@ -241,3 +241,19 @@
 - **المعالجة المطلوبة كوحدة واحدة:** profile-bound immutable storage adapter لعمليات put/get/delete؛ capture للملف قبل أول write وحفظه في `PublishedPreview` وmetadata؛ resolve profile/credential reference الأصلي لكل read/delete دون تخزين الأسرار؛ preview-artifact read lease/fencing أو بروتوكول تنسيق مكافئ مع cleanup؛ وحالة reconciliation/hold دائمة للسجلات القديمة بلا provenance. لا DB locks أثناء object-store I/O.
 - اختبارات حتمية مطلوبة: تبديل active config بين compare/delete، read متزامن مع expiry/supersession، legacy row في expiration وsupersession/manual/project deletion، وفشل credentials أو profile resolution. Issue #845 comment 8012251646 يحتوي evidence والتصميم المطلوب.
 - لا تغييرات في كود المنتج أو migrations أو إعدادات runtime في هذه الجولة. CHAT-011 يبقى In Progress — Unvalidated / Not Merge-Ready؛ لا اختبارات أو CI أو Alembic على exact HEAD، ولا deployment أو paid runner.
+
+
+## 14. متابعة G2-B — storage provenance and operation-scoped binding audit (25 ديسمبر 2026)
+
+**مصدر الحالة:** فحص مباشر لفرع AI Chat App وملفات المصدر ومقارنة GitHub وIssue #845. هذا تحديث توثيقي ومراجعة مصدر فقط؛ لا يمثل اختباراً أو تحققاً تشغيلياً.
+
+- AI Chat App `main` عند `018720d457f7391348d3fa341c01114cce7a11e3`؛ فرع G2-B `fix/g2b-project-attachment-reader-acl-20261223` عند `a5b1164a24b0a62ccfa2535f2f38f275291f58a7`، 107 ahead / 0 behind.
+- أُعيد تأكيد أن `active_storage_profile_identity()` يستخدم credential reference ثابتاً لا يحدد نسخة الاعتماد الفعلية؛ لذلك لا يثبت هوية العميل/الاعتماد بعد rotation.
+- `enqueue_user_storage_cleanup()` لا يلتقط `storage_profile_id`؛ و`delete_user_prefix` في العامل يستخدم `delete_user_objects()` وإعدادات `UPLOAD_DIR` الحالية دون ربط العملية بالملف الشخصي الأصلي.
+- مسار `delete_file` يقارن profile ID الحالي ثم يستدعي دالة حذف عامة تعيد حل الإعدادات والعميل؛ يبقى check-then-use قائماً.
+- عمليات `put_bytes()` و`get_bytes()` و`delete_file()` و`delete_user_objects()` تحل إعدادات التخزين العامة عند التنفيذ. لذلك لا يكفي حفظ profile ID في سجل metadata دون adapter/عميل operation-scoped ثابت.
+- المعاينات تحتاج publication intent قبل I/O، وإيصالات لكل object، وتعويضاً durable عند فشل الرفع الجزئي أو registry؛ كما يلزم read lease/fencing أو تنسيق مكافئ، وإعادة فحص ACL تحت workspace serialization قبل التفعيل.
+- الأدلة التفصيلية موثقة في AI Chat App Issue #845 comments: `8015030515`, `8015039923`, `8015127457`.
+- **المعالجة المطلوبة قبل merge:** تصميم adapter غير قابل للتبديل أثناء العملية، provenance دقيق للـlocal root وremote endpoint/bucket ونسخة الاعتماد دون تخزين الأسرار، fail-closed للـlegacy rows، reconciliation صريح، واختبارات deterministic لـS3/local rotation وcredential rotation وwrong-target prevention وpartial publication وauthorization revoke during publication.
+- **الحالة:** CHAT-011 / G2-B — In Progress / Unvalidated / Not Merge-Ready. لا اختبارات محلية أو PostgreSQL أو Alembic أو CI على exact HEAD، ولا تطبيق migrations 0092/0093، ولا نشر أو تفعيل إنتاجي. لا hosted/paid CI في هذه الجولة.
+- **الخطوة التالية:** فحص كل call sites لإنشاء cleanup intents وحدود المعاملات، ثم وضع تصميم/patch محدود متكامل على فرع G2-B نفسه فقط بعد إثبات واجهات التخزين وسلامة التوافق؛ لا إنشاء فرع مكرر ولا فتح PR قبل التحقق المجاني من exact HEAD.
