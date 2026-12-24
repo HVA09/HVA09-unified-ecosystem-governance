@@ -259,3 +259,38 @@
 - **الخطوة التالية:** فحص كل call sites لإنشاء cleanup intents وحدود المعاملات، ثم وضع تصميم/patch محدود متكامل على فرع G2-B نفسه فقط بعد إثبات واجهات التخزين وسلامة التوافق؛ لا إنشاء فرع مكرر ولا فتح PR قبل التحقق المجاني من exact HEAD.
 
 - Additional trace on 25 Dec found that both self-service `DELETE /users/me` and admin `DELETE /admin/users/{user_id}` use the same profile-less account-prefix cleanup helper. In `routers/files.py`, `put_file()` executes before `get_or_create_active_storage_profile()`, so FileAttachment provenance is captured after the object write. Upload compensation likewise uses a separate cleanup intent and global delete path rather than the writer's exact adapter. AI Chat App Issue #845 comment `8048804503` records the call-site evidence and required correction. These findings expand the operation-scoped adapter requirement to uploads and upload-compensation intents, not only preview artifacts and outbox cleanup.
+
+
+## 15. Cross-repository follow-up snapshot — 25 December 2026
+
+This snapshot records live GitHub state checked on 25 Dec 2026. It does not supersede the detailed owner constraints in the relevant PRs/issues.
+
+### AI Chat App — G2-B storage provenance
+- Branch `fix/g2b-project-attachment-reader-acl-20261223`: HEAD `a5b1164a24b0a62ccfa2535f2f38f275291f58a7`; main `018720d457f7391348d3fa341c01114cce7a11e3`; comparison 107 ahead / 0 behind.
+- Issue #845 comments `8049990742` and `8050011211` document preview publication gaps and the missing immutable credential-generation resolver.
+- The current `StorageProfile` schema lacks a credential-generation field/provider contract; cleanup outbox profile reference is nullable; account-prefix enqueue leaves it unset; worker resolves the current environment/root at execution time.
+- The current migration creates profile metadata but does not safely reconcile historical attachment/outbox rows. Do not backfill old rows to the current profile by assumption.
+- Disposition: In Progress / Unvalidated / Not Merge-Ready. No code, migrations, CI, storage data, or production changes made in this snapshot.
+
+### AI Evaluation — PR #3
+- PR #3 remains Open + Ready + Unmerged; branch `security/trusted-backup-digest` is 18 ahead / 0 behind at `e0451156ecbf61e788b29bb8c667463bff692e4a`.
+- Exact-head GitHub Actions CI run #51192259476 is completed successfully.
+- Current submitted review is COMMENTED, not APPROVED. PR acceptance criteria still require approval from someone other than the last pusher and owner acceptance.
+- Disposition: do not bypass repository protection; keep open until the required approval is available.
+
+### Unified Developer Control Plane — PR #1
+- PR #1 remains Open + Ready + Unmerged; branch `feat/local-control-plane-foundation` is 16 ahead / 0 behind at `53272da2754ab78d467dfbb7835a0b93bd306069`.
+- Exact-head workflow run #50936119943 is completed with failure; both jobs had zero steps, runner_id 0 and no retrievable logs. Root cause remains unknown; do not attribute it to billing or code without evidence.
+- Disposition: no merge until usable CI evidence and required review evidence are available. No paid retry initiated.
+
+### Containment Lab — PR #2
+- Remains Open + Draft + Unmerged at `f5ae9df36b35b5c2b0e9a6f704310ab8024bd8c9`.
+- Preserve owner instruction: no workflow/test edits, no self-hosted runner, no execution, no paid CI, no runtime/production wiring absent separate explicit approval.
+
+### AI Core
+- No open PRs observed in `HVA09/a-core` at this snapshot. No code change initiated.
+
+### Operating disposition
+- Continue one active PR per workstream/phase; do not create duplicate security branches.
+- Merge only after exact-head required checks and repository rules are satisfied. The owner's preference to avoid unnecessary independent review does not waive a required GitHub approval or a recorded owner gate.
+- No hosted/paid CI, migration application, secrets changes, or production operations were initiated in this snapshot.
