@@ -294,3 +294,18 @@ This snapshot records live GitHub state checked on 25 Dec 2026. It does not supe
 - Continue one active PR per workstream/phase; do not create duplicate security branches.
 - Merge only after exact-head required checks and repository rules are satisfied. The owner's preference to avoid unnecessary independent review does not waive a required GitHub approval or a recorded owner gate.
 - No hosted/paid CI, migration application, secrets changes, or production operations were initiated in this snapshot.
+
+
+## 16. AI Chat App PR #832 — durable parser-hold/storage guard coordination (29 December 2026)
+
+**Live evidence checked:** GitHub PR metadata, exact-head workflow runs, source reads from AI Chat App `main` and PR #832 HEAD.
+
+- PR: https://github.com/HVA09/ai-chat-app/pull/832 — Open, Draft, Unmerged; branch `security/durable-parser-hold-foundation-20261204`; HEAD `47abd121a65e67057a7e3ccddb0d0caad855cea4`; 69 commits ahead / 0 behind per current PR metadata. The branch has not changed since the prior recorded evidence.
+- Exact-head CI run #52213908006 and CodeQL run #52213907849 are completed successfully. These results apply only to the exact HEAD above; they do not validate later changes because none have yet been pushed.
+- Owner-approved architecture is recorded in PR comments #8170041548 and #8170042995: durable PostgreSQL resource-guard rows, canonical hierarchical user-prefix/object keys, monotonic generation, states open/deleting/blocked, race-safe insert-on-conflict followed by SELECT FOR UPDATE, deterministic multi-key locking, and fail-closed handling of stale workers. A database fencing token does not fence an already-running external delete; lease expiry alone must never reopen a deleting guard.
+- Source inventory identified the required integration points: upload admission and lease transitions; file-reader admission/stream lifecycle; durable parser-hold create/activate/finalize/source-open; file and account-prefix cleanup enqueue/barrier; and cleanup outbox claim/retry/completion. Existing User → Workspace serialization must be preserved, with guard acquisition after those locks and before lifecycle rows.
+- Current cleanup has a check-then-delete window: reader/upload/compensation checks occur in a barrier session that closes before external storage deletion. Outbox lease-token fencing protects database completion writes but does not stop a stale worker from continuing external I/O.
+- **Implementation status:** source audit and architecture refinement only. No shared guard model/table, service API, migration, runtime wiring, or concurrency tests have been committed. No tests are claimed as executed. PR #832 remains Open + Draft + Unmerged.
+- **Acceptance gates:** implement all admission and cleanup paths cohesively on PR #832; verify full Alembic revision graph; test independent PostgreSQL sessions for upload-vs-prefix cleanup, reader/hold-vs-file cleanup, source-open-vs-cleanup, worker crash/reclaim, multiple workers, lock ordering, and stale-worker fencing. External delete recovery requires backend-enforced conditional/versioned deletion or a durable blocked/reconciliation state.
+- No production migration, deployment, release activation, customer data, production credentials, or paid CI was used. Do not merge until exact-head CI/CodeQL and all repository acceptance rules pass.
+- This is a separate task (CHAT-012), not the older G2-B / CHAT-011 branch. Do not combine their branch histories or duplicate their work.
