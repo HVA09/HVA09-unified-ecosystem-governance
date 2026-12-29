@@ -230,3 +230,6 @@
 
 
 CHAT-012 source-audit refresh (2026-12-30): PR #868 head `f0f2d958da395e1f5e498756a01af8f47336f235` records two additional confirmed control-flow findings: direct upload body staging precedes User-row admission/UploadLease creation, and cleanup outbox stale-running reclaim after 15 minutes fences database state but not already-running provider I/O. These are source-audit findings, not reproduced runtime races. No runtime guard implementation, PostgreSQL concurrency proof, or production change is claimed. Exact-head workflow results must be recorded only after GitHub reports them.
+
+
+CHAT-012 exact-head validation (2026-12-30): On AI Chat App PR #868 HEAD `f0f2d958da395e1f5e498756a01af8f47336f235`, GitHub Actions CI run `52639753282` completed successfully (preview-builder, backend, SDK, production-compose, frontend); CodeQL run `52639752955` completed successfully (JavaScript/TypeScript and Python). This validates the documentation-only PR head and repository CI suite; it does not implement or prove PostgreSQL resource guards, global lock ordering, or provider-I/O serialization. PR #868 remains Draft/Unmerged pending implementation and independent-session concurrency evidence.
