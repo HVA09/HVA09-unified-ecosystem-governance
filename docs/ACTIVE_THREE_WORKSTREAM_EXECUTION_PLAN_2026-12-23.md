@@ -320,6 +320,7 @@ This snapshot records live GitHub state checked on 25 Dec 2026. It does not supe
 - PR #832 HEAD `66804cc3e9e9228d5184a569fa3a2e005db4dec1`: Open + Draft + Unmerged. CI `52879305756` وCodeQL `52879305692` نتيجتهما `action_required` ولا توجد Jobs؛ نجاح SHA أقدم لا يثبت هذا الرأس.
 - PR #868 HEAD `50746325c0a018b84d2f1f36d6a534c1c0a4828f`: Open + Draft + Unmerged. CI `52879286353` وCodeQL `52879286332` نتيجتهما `action_required` ولا توجد Jobs؛ نجاح SHA أقدم لا يثبت هذا الرأس.
 - إعادة فحص المصدر على main أثبتت استمرار مسارين غير آمنين: reclaim لعملية outbox من `running` بعد 15 دقيقة دون إثبات انتهاء provider I/O، وتجديد Workspace-only Reader Lease دون إعادة التحقق من عضوية Workspace. أضيفت أدلة المصدر ومتطلبات الإصلاح إلى PR #868؛ لم يُنفذ إصلاح runtime أو migration أو اختبار سباق فعلي في هذه المتابعة.
+- تدقيق Preview إضافي: قراءة artifact بلا reader lease؛ نشر artifact بلا durable admission قبل provider I/O وبلا ACL recheck بعده قبل التسجيل؛ expiry يتخطى cleanup intent للصفوف legacy ذات `storage_profile_id=NULL` مع إبقاء الصف `expired`. تم تصحيح السجل: publisher الحالي يلتقط `storage_profile_id` وoperation-scoped binding فعلياً؛ هذا الجزء ليس فجوة حالية. التفاصيل في PR #868 comments `8241396176` و`8241400771`.
 - تبقى بوابة التنفيذ هي إثبات ترتيب User → Workspace → StorageResourceGuard(s) → lifecycle rows على جميع المسارات، ثم اختبارات PostgreSQL متعددة الاتصالات المستقلة. لا تفعل parser أو workers أو storage guards جزئياً، ولا تعتبر `action_required` نجاحاً.
 
 ### CORE — CORE-004 / Mock Gateway
