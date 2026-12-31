@@ -309,3 +309,24 @@ This snapshot records live GitHub state checked on 25 Dec 2026. It does not supe
 - **Acceptance gates:** implement all admission and cleanup paths cohesively on PR #832; verify full Alembic revision graph; test independent PostgreSQL sessions for upload-vs-prefix cleanup, reader/hold-vs-file cleanup, source-open-vs-cleanup, worker crash/reclaim, multiple workers, lock ordering, and stale-worker fencing. External delete recovery requires backend-enforced conditional/versioned deletion or a durable blocked/reconciliation state.
 - No production migration, deployment, release activation, customer data, production credentials, or paid CI was used. Do not merge until exact-head CI/CodeQL and all repository acceptance rules pass.
 - This is a separate task (CHAT-012), not the older G2-B / CHAT-011 branch. Do not combine their branch histories or duplicate their work.
+
+
+## 10. تحديث تحقق حي — 31 ديسمبر 2026
+
+هذا القسم يضيف حالة GitHub الحية إلى خطة 23 ديسمبر دون إعادة كتابة السجل التاريخي أو الادعاء بأن الوثائق تثبت التشغيل.
+
+### CHAT — CHAT-012
+- AI Chat App `main` كما ظهر في `base_sha` لطلبات #832 و#868: `5f39daa248275c3cad19778c3c7f47f8447a652e`.
+- PR #832 HEAD `66804cc3e9e9228d5184a569fa3a2e005db4dec1`: Open + Draft + Unmerged. CI `52879305756` وCodeQL `52879305692` نتيجتهما `action_required` ولا توجد Jobs؛ نجاح SHA أقدم لا يثبت هذا الرأس.
+- PR #868 HEAD `50746325c0a018b84d2f1f36d6a534c1c0a4828f`: Open + Draft + Unmerged. CI `52879286353` وCodeQL `52879286332` نتيجتهما `action_required` ولا توجد Jobs؛ نجاح SHA أقدم لا يثبت هذا الرأس.
+- إعادة فحص المصدر على main أثبتت استمرار مسارين غير آمنين: reclaim لعملية outbox من `running` بعد 15 دقيقة دون إثبات انتهاء provider I/O، وتجديد Workspace-only Reader Lease دون إعادة التحقق من عضوية Workspace. أضيفت أدلة المصدر ومتطلبات الإصلاح إلى PR #868؛ لم يُنفذ إصلاح runtime أو migration أو اختبار سباق فعلي في هذه المتابعة.
+- تبقى بوابة التنفيذ هي إثبات ترتيب User → Workspace → StorageResourceGuard(s) → lifecycle rows على جميع المسارات، ثم اختبارات PostgreSQL متعددة الاتصالات المستقلة. لا تفعل parser أو workers أو storage guards جزئياً، ولا تعتبر `action_required` نجاحاً.
+
+### CORE — CORE-004 / Mock Gateway
+- A Core PR #20 مدمج عند `b54d77d08fade2a3f64cba562e49c91ecb4fff8d` من HEAD `cadf9222d894dfe0b3a3510c1272c997c207bf42`.
+- وظائف TypeScript Mock Gateway وPython Gateway Parity وCodeQL اكتملت بنجاح على الرأس نفسه؛ جميع خطوات الوظائف التي فُحصت ناجحة.
+- التغيير يرفض عناصر capability/model الفارغة ويمنع JSON constants غير القياسية NaN/Infinity في كلا التنفيذين. يظل CORE Gateway mock-only؛ لم تنفذ مصادقة خدمة أو توقيع grant أو registry enforcement أو تكامل مزود أو تفعيل runtime.
+- CORE-004 تبقى In Progress حتى فرض `agent_profile` و`permission_level` و`resource_scope` و`approval` في registry مع اختبارات سلبية. لا T2/T3 أو MCP.
+
+### GOV
+- لا توجد PRs أو Issues مفتوحة في مستودع الحوكمة وقت الفحص؛ هذا التحديث نفسه يُدار عبر PR واحد غير متداخل وتظل قواعد main وCI واجبة.
