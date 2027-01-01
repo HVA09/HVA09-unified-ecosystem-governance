@@ -267,3 +267,12 @@ CI diagnosis — AI Chat App PR #868 (2027-01-01):
 - Classification: Test Gap / test fixture boundary assumption. No runtime finding. The test should seed a usage timestamp inside the current UTC month (e.g. current UTC time) or use an explicit frozen clock with aligned month start.
 - The failure is outside CHAT-012 source-audit scope. No test/code change was made in PR #868; keep the documentation PR scope isolated. Search found no open AI Chat App PR covering workspace monthly-budget boundary tests. Track as a separate test-only follow-up before relying on a future exact-head CI pass.
 - This exact-head CI failure remains a failed required check; CodeQL success does not override it. Do not merge PR #868 until required CI passes on the exact current HEAD. No workflow rerun was initiated.
+
+
+متابعة CHAT-012 — Cleanup worker finalization وWorkspace ProjectMember bulk DML (2027-01-01):
+- راجعت storage cleanup batch بالكامل. بعد provider I/O يقفل صف StorageCleanupOutbox بـ FOR UPDATE وبشرط lease token، ثم قد يحذف FileAttachment، يقرأ UploadCleanupIntent pending دون FOR UPDATE، ثم يعمل bulk UPDATE لـ UploadLease إلى cleaned، وبعدها يعدّل UploadCleanupIntent إلى completed ويكمل outbox. ترتيب الأقفال الملحوظ: Outbox → FileAttachment/cascades → UploadLease → UploadCleanupIntent.
+- مسار immediate compensation الناجح في files.py يعكس الحافتين الأخيرتين: record_upload_cleanup_attempt() يحدث UploadCleanupIntent ثم mark_upload_lease_cleaned() يحدث UploadLease، أي Intent → Lease مقابل Lease → Intent في worker.
+- هذا زوج حواف معكوسة محتمل إذا أمكن للمسارين التعامل بالتزامن مع نفس intent/lease generation. لكن immediate-success لا ينشئ outbox بنفسه، بينما فشل الحذف الفوري ينشئ outbox؛ لذلك قابلية الوصول لنفس الحالة المشتركة غير مثبتة. لا deadlock reproduced ولا SQLSTATE 40P01.
+- التصنيف: Extended لفجوة UploadLease/UploadCleanupIntent lock graph السابقة؛ أضيف اختبار PostgreSQL للتحقق أولاً من إمكانية إنشاء الحالة عبر lifecycle صالح، ثم interleaving session A (Intent→Lease) مقابل session B (Outbox→Lease→Intent)، مع pg_blocking_pids/pg_locks/PIDs/40P01 وحالة نهائية من session ثالثة. إذا كانت المسارات mutually exclusive يجب إثبات ذلك وتوثيقه.
+- Workspace member removal يقفل Workspace ثم bulk-deletes ProjectMember rows، وProjectMember FK CASCADE إلى WorkspaceProject وUser. أضيفت interleavings مطلوبة: member removal vs project deletion، member removal vs account deletion، project deletion vs account deletion. لم يثبت cycle جديد.
+- لا runtime/migration/tests/provider/production changes.
