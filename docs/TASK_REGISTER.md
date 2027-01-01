@@ -322,3 +322,11 @@ CI diagnosis — AI Chat App PR #868 (2027-01-01):
 - حذف الحساب self-service/admin يقفل User أولاً، ثم يصل إلى حذف User الذي يفعّل FK upload_leases.user_id ON DELETE SET NULL ويحتاج تحديث صف UploadLease نفسه.
 - بذلك أصبحت دورة UploadLease → User مقابل User → UploadLease قابلة للوصول من مسارات فعلية بعد commit admission، وليست مجرد حواف مستنتجة من دوال منفصلة. المسار نفسه موجود في cleanup_unfinalized_upload بعد db.rollback.
 - التصنيف Extended للاكتشاف New السابق: source-level inversion reachable، لكن لا deadlock reproduced ولا SQLSTATE 40P01. الاختبار المطلوب PostgreSQL independent sessions/barriers مع route الحقيقي ومزود mocked ومراقبة pg_blocking_pids/pg_locks والحالة النهائية من جلسة ثالثة.
+
+
+تحديد فجوة الاختبار دون تكرار:
+- `test_account_delete_holds_user_lock_until_audit_commit_on_postgres` يثبت بقاء User lock خلال حذف الحساب.
+- `test_account_delete_waits_for_inflight_reader_lease_acquisition_on_postgres` يختبر Reader Lease مقابل حذف الحساب.
+- `test_successful_upload_compensation_outbox_releases_lease_and_intent` يختبر worker finalization بحالة seeded، وليس lock inversion بجلسات مستقلة.
+- `test_upload_lock_failure_attempts_cleanup_without_masking_original_error` يستخدم mocks ولا يراقب PostgreSQL lock waits.
+بالتالي لا يوجد تكرار لاختبار UploadLease/User inversion؛ يلزم اختبار جديد بجلسات PostgreSQL مستقلة وbarriers وقراءة الحالة النهائية من جلسة ثالثة. لم يتم تعديل أو تشغيل أي اختبار.
