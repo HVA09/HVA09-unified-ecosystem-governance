@@ -306,3 +306,12 @@ CI diagnosis — AI Chat App PR #868 (2027-01-01):
 - فحصت migration `0097_durable_parser_holds` في فرع PR #832؛ تنشئ جدول `durable_parser_holds` بعد baseline 0081 دون تفعيل RLS. هذه حالة pending وليست جزءاً من main الحالي، لذلك لا تُضاف إلى عدّ الأربع جداول الحالية.
 - الجدول يحتوي owner/file IDs وobject-key hash وclaim-token hash وhost/boot/cgroup identity وnonce. يجب أن تتضمن بوابة RLS في Issue #879 هذا الجدول قبل دمج #832.
 - PR #832 ما زال Draft/Open/Unmerged عند HEAD `e82b21199b0f923e2cf4d6bc503f5cb07dfcbe0c`; CI `52889217268` وCodeQL `52889217252` نجحا على هذا الرأس، لكن نجاحهما لا يغلق CHAT-012 global lock proof ولا بوابة RLS. لا تعديل كود/مهاجرة على PR #832 في هذه المتابعة.
+
+
+متابعة تدقيق مسارات الحذف الفعلية (2027-01-01):
+- راجعت مساري حذف الحساب self-service وadmin. كلاهما يقفل User FOR UPDATE ثم ينفذ privatize_account_workspace_attachments؛ helper يقفل Workspaces المرتبطة مرتبة تصاعدياً ثم Assistant rows ثم AssistantVersion rows ثم AssistantFileLink bulk DELETE وFileAttachment bulk UPDATE.
+- مسار حذف المشروع يقفل Workspace ويعيد التحقق من الصلاحيات، ثم ProjectPreviewArtifact rows، ويسجل cleanup intents، ويحدث Conversation.project_id، ثم يطبق privatize attachments قبل حذف WorkspaceProject وFK cascades.
+- إزالة عضو Workspace تقفل Workspace ثم تعيد التحقق ثم bulk DELETE لـ ProjectMember قبل حذف WorkspaceMember. ProjectMember له CASCADE إلى WorkspaceProject وUser؛ هذا يؤكد حافة Workspace → ProjectMember المسجلة سابقاً ولا يثبت دورة عكسية.
+- مسارا حذف project file وproject memory يحذفان صفوفهما بعد authorization دون Workspace lock صريح في handler؛ لا نعتبر ذلك خللاً مستقلاً دون إثبات تعارض lifecycle/FK.
+- التصنيف: Extended لسجلات FK/cascade/bulk-DML وWorkspace ProjectMember Test Gap؛ لا deadlock أو فساد بيانات معاد إنتاجه.
+- لا اختبارات PostgreSQL جديدة ولا تغييرات Runtime/Migration/DB. CHAT-012 ما زال Global Lock Proof Pending.
