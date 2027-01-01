@@ -244,3 +244,12 @@ CHAT-012 exact-head validation refresh (2026-12-30): AI Chat App PR #868 HEAD `8
 - Preview: build يحرر DB قبل builder/publish، يعيد فحص ACL، يلتقط storage profile، ثم يكتب objects قبل registry metadata. register يقفل artifact rows القديمة دون Workspace/Project lock مشترك مع delete. serve يقرأ metadata ثم provider object دون durable reader lease، ويبقي DB session checked out أثناء القراءة. هذا توسيع لفجوة Preview lifecycle القائمة، لا سباق مثبت.
 - Agent archive: upload مباشر إلى user prefix بلا UploadLease/durable admission؛ ACL revoke أو DB failure بعد الرفع يؤدي إلى direct delete compensation مع تجاهل فشل الحذف، ولا يضمن durable cleanup intent. هذا توسيع لفجوة archive/upload compensation السابقة.
 - المطلوب: PostgreSQL multi-session tests مستقلة للـprefix admission، stale worker overlap، preview publish/register/read/delete/expiry، archive upload/ACL revoke/account deletion والـcompensation failure. Provider محاكى فقط. لم تُضف أو تُشغّل اختبارات في هذه المرحلة؛ المصدر فقط.
+
+
+متابعة CHAT-012 — Assistant share-set وGlobal Lock Graph (2027-01-01):
+- _lock_assistant_version_context() يقرأ workspace share-set دون أقفال، ثم يقفل Workspaces المكتشفة بترتيب تصاعدي، ثم Assistant.
+- share/unshare يقفل Workspace ثم Assistant قبل insert/delete. حذف المشروع يقفل Workspace قبل retention.
+- توجد نافذة بين اكتشاف share-set واكتساب أقفال Workspace؛ يمكن أن يكتمل إدخال مشاركة جديدة خلالها، ثم يحصل snapshot writer على Assistant مع مجموعة workspace قديمة. لا يثبت المصدر وحده deadlock أو corruption. الاختبارات الموجودة تغطي snapshot-vs-retention عند وجود lock context معروف، وrestore-vs-retention، لكنها لا تثبت interleaving إدخال share جديد مع snapshot writer/retention.
+- التصنيف: Extended للفجوة السابقة الخاصة بـ Assistant workspace share-set discovery؛ لا اكتشاف مكرر ولا خلل reproduced.
+- أضيف إلى وثيقة PR #868 partial observed lock graph يربط Account deletion, Project deletion, Assistant snapshot/restore/share, Upload compensation, Cleanup outbox, Preview lifecycle, File deletion. هذه خريطة جزئية وليست إثبات global acyclic order؛ implicit FK/cascade/trigger/bulk-DML/provider edges ما زالت غير محسومة.
+- المطلوب PostgreSQL tests مستقلة لسيناريوهات share-set insertion أثناء snapshot writer، وshare/unshare مقابل project deletion، مع مراقبة أقفال Workspace/Assistant والتحقق من النتائج من جلسة ثالثة. لا تنفيذ إصلاح قبل إثبات الرسم العالمي.
