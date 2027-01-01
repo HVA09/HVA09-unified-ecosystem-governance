@@ -285,3 +285,10 @@ CI diagnosis — AI Chat App PR #868 (2027-01-01):
 - تصنيف RLS وworkflow: New، منفصلان عن CHAT-012 lock graph. لا يوجد إثبات runtime exposure أو تنفيذ workflow فعلي.
 - الإجراء التالي: فصل معالجة migration/RLS وStage verifier في نطاق CHAT/Security مناسب بعد مراجعة PRs الحالية، مع إبقاء PR #868 docs-only وعدم إدخال runtime أو migration فيه. لا migration أو workflow أو production changes في هذه المرحلة.
 - تحديث تحقق PR #868: HEAD `151317301fdb8a581f0f60f344748ed467111fa9` — CI run `53071164917` success وCodeQL run `53071164915` success. PR #60 governance HEAD `ede6cb65d33622195d4d1ef8b05766c35e932949` — governance-docs run `53071167858` success (3/3). هذه النتائج تخص الرؤوس المذكورة قبل تحديث هذه الوثائق فقط؛ أي commit جديد يتطلب فحوصات exact-head جديدة.
+
+
+توسعة اكتشاف RLS — جرد جميع migrations اللاحقة لـ0081 (2027-01-01):
+- اتضح أن فجوة RLS لا تخص storage_cleanup_outbox وحده. migrations 0085/0087/0089/0093 تنشئ على التوالي: storage_cleanup_outbox وstorage_profiles وfile_attachment_read_leases وfile_read_lease_fence_counters دون تفعيل RLS في migration الإنشاء، ولم يظهر تفعيل لاحق لها في source search.
+- بالمقابل 0083_upload_leases و0084_upload_cleanup_intents تفعّلان RLS صراحةً. هذا يجعل الاستنتاج فجوة تغطية واحدة ممتدة لأربع جداول داخلية، وليس أربعة Findings مستقلة.
+- الجداول تحمل metadata تشغيلية حساسة (storage endpoint/root/object paths، user/file IDs، cleanup status، reader identity/fencing). لكن grants وSupabase Data API exposure وحالة DB المستضافة لم تُفحص؛ لا ندّعي تسريباً أو وصولاً غير مصرح به.
+- التصنيف: Extended لاكتشاف RLS الجديد السابق؛ لا تكرار ولا exposure confirmed. المطلوب additive RLS enablement دون policies، ثم تحقق grants وrelrowsecurity في disposable DB.
