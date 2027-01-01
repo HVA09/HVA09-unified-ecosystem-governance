@@ -315,3 +315,10 @@ CI diagnosis — AI Chat App PR #868 (2027-01-01):
 - مسارا حذف project file وproject memory يحذفان صفوفهما بعد authorization دون Workspace lock صريح في handler؛ لا نعتبر ذلك خللاً مستقلاً دون إثبات تعارض lifecycle/FK.
 - التصنيف: Extended لسجلات FK/cascade/bulk-DML وWorkspace ProjectMember Test Gap؛ لا deadlock أو فساد بيانات معاد إنتاجه.
 - لا اختبارات PostgreSQL جديدة ولا تغييرات Runtime/Migration/DB. CHAT-012 ما زال Global Lock Proof Pending.
+
+
+توسعة إثبات قابلية الوصول لتعارض UploadLease/User (2027-01-01):
+- تتبع المسار الفعلي: upload admission يقفل User ثم ينشئ UploadLease ويعمل commit قبل provider I/O. عند فشل put_file، مسار التعويض ينفذ UPDATE لـ UploadLease عبر mark_upload_lease_cleanup_pending أولاً، ثم enqueue_upload_cleanup_intent التي تقفل User FOR UPDATE.
+- حذف الحساب self-service/admin يقفل User أولاً، ثم يصل إلى حذف User الذي يفعّل FK upload_leases.user_id ON DELETE SET NULL ويحتاج تحديث صف UploadLease نفسه.
+- بذلك أصبحت دورة UploadLease → User مقابل User → UploadLease قابلة للوصول من مسارات فعلية بعد commit admission، وليست مجرد حواف مستنتجة من دوال منفصلة. المسار نفسه موجود في cleanup_unfinalized_upload بعد db.rollback.
+- التصنيف Extended للاكتشاف New السابق: source-level inversion reachable، لكن لا deadlock reproduced ولا SQLSTATE 40P01. الاختبار المطلوب PostgreSQL independent sessions/barriers مع route الحقيقي ومزود mocked ومراقبة pg_blocking_pids/pg_locks والحالة النهائية من جلسة ثالثة.
