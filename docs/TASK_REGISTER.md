@@ -300,3 +300,9 @@ CI diagnosis — AI Chat App PR #868 (2027-01-01):
 - لا يوجد PR مفتوح يغطي هذا الإصلاح؛ PR #868 يبقى توثيق CHAT-012 فقط وPR #832 مسار Parser Hold منفصل. Issue #741 يغطي Stage runtime acceptance للـcleanup outbox وليس RLS/migration-head verification، لذلك لا يكرر #879.
 - الحالة In Progress لأن الاكتشاف المصدرّي والتتبع اكتمل، بينما remediation والاختبارات لم تبدأ.
 - لا كود أو migration أو workflow أو Stage/production operation تم تنفيذه.
+
+
+ملاحظة بوابة قبل الدمج — PR #832 / migration 0097 (2027-01-01):
+- فحصت migration `0097_durable_parser_holds` في فرع PR #832؛ تنشئ جدول `durable_parser_holds` بعد baseline 0081 دون تفعيل RLS. هذه حالة pending وليست جزءاً من main الحالي، لذلك لا تُضاف إلى عدّ الأربع جداول الحالية.
+- الجدول يحتوي owner/file IDs وobject-key hash وclaim-token hash وhost/boot/cgroup identity وnonce. يجب أن تتضمن بوابة RLS في Issue #879 هذا الجدول قبل دمج #832.
+- PR #832 ما زال Draft/Open/Unmerged عند HEAD `e82b21199b0f923e2cf4d6bc503f5cb07dfcbe0c`; CI `52889217268` وCodeQL `52889217252` نجحا على هذا الرأس، لكن نجاحهما لا يغلق CHAT-012 global lock proof ولا بوابة RLS. لا تعديل كود/مهاجرة على PR #832 في هذه المتابعة.
